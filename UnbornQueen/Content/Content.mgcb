@@ -1,9 +1,9 @@
 
 #----------------------------- Global Properties ----------------------------#
 
-/outputDir:bin/$(Platform)
-/intermediateDir:obj/$(Platform)
-/platform:DesktopGL
+/outputDir:bin
+/intermediateDir:obj
+/platform:Windows
 /config:
 /profile:Reach
 /compress:False
@@ -12,4 +12,674 @@
 
 
 #---------------------------------- Content ---------------------------------#
+
+#begin Fonts/font.spritefont
+/importer:FontDescriptionImporter
+/processor:FontDescriptionProcessor
+/processorParam:PremultiplyAlpha=True
+/processorParam:TextureFormat=Compressed
+/build:Fonts/font.spritefont
+
+#begin Fonts/OpenDyslexic-Regular.otf
+/copy:Fonts/OpenDyslexic-Regular.otf
+
+#begin GumUI/.gumfcs
+/copy:GumUI/.gumfcs
+
+#begin GumUI/Behaviors/ButtonBehavior.behx
+/copy:GumUI/Behaviors/ButtonBehavior.behx
+
+#begin GumUI/Behaviors/CheckBoxBehavior.behx
+/copy:GumUI/Behaviors/CheckBoxBehavior.behx
+
+#begin GumUI/Behaviors/ColorPickerBehavior.behx
+/copy:GumUI/Behaviors/ColorPickerBehavior.behx
+
+#begin GumUI/Behaviors/ComboBoxBehavior.behx
+/copy:GumUI/Behaviors/ComboBoxBehavior.behx
+
+#begin GumUI/Behaviors/DialogBoxBehavior.behx
+/copy:GumUI/Behaviors/DialogBoxBehavior.behx
+
+#begin GumUI/Behaviors/ExpanderBehavior.behx
+/copy:GumUI/Behaviors/ExpanderBehavior.behx
+
+#begin GumUI/Behaviors/InputDeviceSelectionItemBehavior.behx
+/copy:GumUI/Behaviors/InputDeviceSelectionItemBehavior.behx
+
+#begin GumUI/Behaviors/InputDeviceSelectorBehavior.behx
+/copy:GumUI/Behaviors/InputDeviceSelectorBehavior.behx
+
+#begin GumUI/Behaviors/ItemsControlBehavior.behx
+/copy:GumUI/Behaviors/ItemsControlBehavior.behx
+
+#begin GumUI/Behaviors/LabelBehavior.behx
+/copy:GumUI/Behaviors/LabelBehavior.behx
+
+#begin GumUI/Behaviors/ListBoxBehavior.behx
+/copy:GumUI/Behaviors/ListBoxBehavior.behx
+
+#begin GumUI/Behaviors/ListBoxItemBehavior.behx
+/copy:GumUI/Behaviors/ListBoxItemBehavior.behx
+
+#begin GumUI/Behaviors/MenuBehavior.behx
+/copy:GumUI/Behaviors/MenuBehavior.behx
+
+#begin GumUI/Behaviors/MenuItemBehavior.behx
+/copy:GumUI/Behaviors/MenuItemBehavior.behx
+
+#begin GumUI/Behaviors/OnScreenKeyboardBehavior.behx
+/copy:GumUI/Behaviors/OnScreenKeyboardBehavior.behx
+
+#begin GumUI/Behaviors/PanelBehavior.behx
+/copy:GumUI/Behaviors/PanelBehavior.behx
+
+#begin GumUI/Behaviors/PasswordBoxBehavior.behx
+/copy:GumUI/Behaviors/PasswordBoxBehavior.behx
+
+#begin GumUI/Behaviors/PlayerJoinViewBehavior.behx
+/copy:GumUI/Behaviors/PlayerJoinViewBehavior.behx
+
+#begin GumUI/Behaviors/PlayerJoinViewItemBehavior.behx
+/copy:GumUI/Behaviors/PlayerJoinViewItemBehavior.behx
+
+#begin GumUI/Behaviors/RadioButtonBehavior.behx
+/copy:GumUI/Behaviors/RadioButtonBehavior.behx
+
+#begin GumUI/Behaviors/ScrollBarBehavior.behx
+/copy:GumUI/Behaviors/ScrollBarBehavior.behx
+
+#begin GumUI/Behaviors/ScrollViewerBehavior.behx
+/copy:GumUI/Behaviors/ScrollViewerBehavior.behx
+
+#begin GumUI/Behaviors/SettingsViewBehavior.behx
+/copy:GumUI/Behaviors/SettingsViewBehavior.behx
+
+#begin GumUI/Behaviors/SliderBehavior.behx
+/copy:GumUI/Behaviors/SliderBehavior.behx
+
+#begin GumUI/Behaviors/SplitterBehavior.behx
+/copy:GumUI/Behaviors/SplitterBehavior.behx
+
+#begin GumUI/Behaviors/StackPanelBehavior.behx
+/copy:GumUI/Behaviors/StackPanelBehavior.behx
+
+#begin GumUI/Behaviors/TextBoxBehavior.behx
+/copy:GumUI/Behaviors/TextBoxBehavior.behx
+
+#begin GumUI/Behaviors/ToastBehavior.behx
+/copy:GumUI/Behaviors/ToastBehavior.behx
+
+#begin GumUI/Behaviors/ToggleBehavior.behx
+/copy:GumUI/Behaviors/ToggleBehavior.behx
+
+#begin GumUI/Behaviors/TreeViewBehavior.behx
+/copy:GumUI/Behaviors/TreeViewBehavior.behx
+
+#begin GumUI/Behaviors/TreeViewItemBehavior.behx
+/copy:GumUI/Behaviors/TreeViewItemBehavior.behx
+
+#begin GumUI/Behaviors/UserControlBehavior.behx
+/copy:GumUI/Behaviors/UserControlBehavior.behx
+
+#begin GumUI/Behaviors/WindowBehavior.behx
+/copy:GumUI/Behaviors/WindowBehavior.behx
+
+#begin GumUI/Components/Controls/ButtonClose.gucx
+/copy:GumUI/Components/Controls/ButtonClose.gucx
+
+#begin GumUI/Components/Controls/ButtonConfirm.gucx
+/copy:GumUI/Components/Controls/ButtonConfirm.gucx
+
+#begin GumUI/Components/Controls/ButtonDeny.gucx
+/copy:GumUI/Components/Controls/ButtonDeny.gucx
+
+#begin GumUI/Components/Controls/ButtonIcon.gucx
+/copy:GumUI/Components/Controls/ButtonIcon.gucx
+
+#begin GumUI/Components/Controls/ButtonStandard.gucx
+/copy:GumUI/Components/Controls/ButtonStandard.gucx
+
+#begin GumUI/Components/Controls/ButtonStandardIcon.gucx
+/copy:GumUI/Components/Controls/ButtonStandardIcon.gucx
+
+#begin GumUI/Components/Controls/ButtonTab.gucx
+/copy:GumUI/Components/Controls/ButtonTab.gucx
+
+#begin GumUI/Components/Controls/CheckBox.gucx
+/copy:GumUI/Components/Controls/CheckBox.gucx
+
+#begin GumUI/Components/Controls/ColorPickerStandard.gucx
+/copy:GumUI/Components/Controls/ColorPickerStandard.gucx
+
+#begin GumUI/Components/Controls/ComboBox.gucx
+/copy:GumUI/Components/Controls/ComboBox.gucx
+
+#begin GumUI/Components/Controls/DialogBox.gucx
+/copy:GumUI/Components/Controls/DialogBox.gucx
+
+#begin GumUI/Components/Controls/ExpanderStandard.gucx
+/copy:GumUI/Components/Controls/ExpanderStandard.gucx
+
+#begin GumUI/Components/Controls/ItemsControl.gucx
+/copy:GumUI/Components/Controls/ItemsControl.gucx
+
+#begin GumUI/Components/Controls/Keyboard.gucx
+/copy:GumUI/Components/Controls/Keyboard.gucx
+
+#begin GumUI/Components/Controls/KeyboardKey.gucx
+/copy:GumUI/Components/Controls/KeyboardKey.gucx
+
+#begin GumUI/Components/Controls/Label.gucx
+/copy:GumUI/Components/Controls/Label.gucx
+
+#begin GumUI/Components/Controls/ListBox.gucx
+/copy:GumUI/Components/Controls/ListBox.gucx
+
+#begin GumUI/Components/Controls/ListBoxItem.gucx
+/copy:GumUI/Components/Controls/ListBoxItem.gucx
+
+#begin GumUI/Components/Controls/Menu.gucx
+/copy:GumUI/Components/Controls/Menu.gucx
+
+#begin GumUI/Components/Controls/MenuItem.gucx
+/copy:GumUI/Components/Controls/MenuItem.gucx
+
+#begin GumUI/Components/Controls/Panel.gucx
+/copy:GumUI/Components/Controls/Panel.gucx
+
+#begin GumUI/Components/Controls/PasswordBox.gucx
+/copy:GumUI/Components/Controls/PasswordBox.gucx
+
+#begin GumUI/Components/Controls/RadioButton.gucx
+/copy:GumUI/Components/Controls/RadioButton.gucx
+
+#begin GumUI/Components/Controls/ScrollBar.gucx
+/copy:GumUI/Components/Controls/ScrollBar.gucx
+
+#begin GumUI/Components/Controls/ScrollViewer.gucx
+/copy:GumUI/Components/Controls/ScrollViewer.gucx
+
+#begin GumUI/Components/Controls/SettingsView.gucx
+/copy:GumUI/Components/Controls/SettingsView.gucx
+
+#begin GumUI/Components/Controls/Slider.gucx
+/copy:GumUI/Components/Controls/Slider.gucx
+
+#begin GumUI/Components/Controls/SplitterStandard.gucx
+/copy:GumUI/Components/Controls/SplitterStandard.gucx
+
+#begin GumUI/Components/Controls/StackPanel.gucx
+/copy:GumUI/Components/Controls/StackPanel.gucx
+
+#begin GumUI/Components/Controls/TextBox.gucx
+/copy:GumUI/Components/Controls/TextBox.gucx
+
+#begin GumUI/Components/Controls/Toast.gucx
+/copy:GumUI/Components/Controls/Toast.gucx
+
+#begin GumUI/Components/Controls/TreeView.gucx
+/copy:GumUI/Components/Controls/TreeView.gucx
+
+#begin GumUI/Components/Controls/TreeViewItem.gucx
+/copy:GumUI/Components/Controls/TreeViewItem.gucx
+
+#begin GumUI/Components/Controls/TreeViewToggle.gucx
+/copy:GumUI/Components/Controls/TreeViewToggle.gucx
+
+#begin GumUI/Components/Controls/UserControl.gucx
+/copy:GumUI/Components/Controls/UserControl.gucx
+
+#begin GumUI/Components/Controls/Window.gucx
+/copy:GumUI/Components/Controls/Window.gucx
+
+#begin GumUI/Components/Elements/CautionLines.gucx
+/copy:GumUI/Components/Elements/CautionLines.gucx
+
+#begin GumUI/Components/Elements/Divider.gucx
+/copy:GumUI/Components/Elements/Divider.gucx
+
+#begin GumUI/Components/Elements/DividerHorizontal.gucx
+/copy:GumUI/Components/Elements/DividerHorizontal.gucx
+
+#begin GumUI/Components/Elements/DividerVertical.gucx
+/copy:GumUI/Components/Elements/DividerVertical.gucx
+
+#begin GumUI/Components/Elements/Icon.gucx
+/copy:GumUI/Components/Elements/Icon.gucx
+
+#begin GumUI/Components/Elements/PercentBar.gucx
+/copy:GumUI/Components/Elements/PercentBar.gucx
+
+#begin GumUI/Components/Elements/PercentBarIcon.gucx
+/copy:GumUI/Components/Elements/PercentBarIcon.gucx
+
+#begin GumUI/Components/Elements/VerticalLines.gucx
+/copy:GumUI/Components/Elements/VerticalLines.gucx
+
+#begin GumUI/Components/Styles.gucx
+/copy:GumUI/Components/Styles.gucx
+
+#begin GumUI/EventExport/.gitignore
+/copy:GumUI/EventExport/.gitignore
+
+#begin GumUI/EventExport/gum_events.json
+/copy:GumUI/EventExport/gum_events.json
+
+#begin GumUI/ExampleSpriteFrame.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:GumUI/ExampleSpriteFrame.png
+
+#begin GumUI/FontCache/Font10Arial_0.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:GumUI/FontCache/Font10Arial_0.png;GumUI/FontCache/Font10Arial_0
+
+#begin GumUI/FontCache/Font10Arial.bmfc
+/copy:GumUI/FontCache/Font10Arial.bmfc
+
+#begin GumUI/FontCache/Font10Arial.fnt
+/copy:GumUI/FontCache/Font10Arial.fnt
+
+#begin GumUI/FontCache/Font12Arial_0.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:GumUI/FontCache/Font12Arial_0.png;GumUI/FontCache/Font12Arial_0
+
+#begin GumUI/FontCache/Font12Arial.bmfc
+/copy:GumUI/FontCache/Font12Arial.bmfc
+
+#begin GumUI/FontCache/Font12Arial.fnt
+/copy:GumUI/FontCache/Font12Arial.fnt
+
+#begin GumUI/FontCache/Font14Arial_0.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:GumUI/FontCache/Font14Arial_0.png;GumUI/FontCache/Font14Arial_0
+
+#begin GumUI/FontCache/Font14Arial_Bold_0.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:GumUI/FontCache/Font14Arial_Bold_0.png;GumUI/FontCache/Font14Arial_Bold_0
+
+#begin GumUI/FontCache/Font14Arial_Bold.bmfc
+/copy:GumUI/FontCache/Font14Arial_Bold.bmfc
+
+#begin GumUI/FontCache/Font14Arial_Bold.fnt
+/copy:GumUI/FontCache/Font14Arial_Bold.fnt
+
+#begin GumUI/FontCache/Font14Arial_Italic_0.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:GumUI/FontCache/Font14Arial_Italic_0.png;GumUI/FontCache/Font14Arial_Italic_0
+
+#begin GumUI/FontCache/Font14Arial_Italic.bmfc
+/copy:GumUI/FontCache/Font14Arial_Italic.bmfc
+
+#begin GumUI/FontCache/Font14Arial_Italic.fnt
+/copy:GumUI/FontCache/Font14Arial_Italic.fnt
+
+#begin GumUI/FontCache/Font14Arial.bmfc
+/copy:GumUI/FontCache/Font14Arial.bmfc
+
+#begin GumUI/FontCache/Font14Arial.fnt
+/copy:GumUI/FontCache/Font14Arial.fnt
+
+#begin GumUI/FontCache/Font16Arial_Bold_0.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:GumUI/FontCache/Font16Arial_Bold_0.png;GumUI/FontCache/Font16Arial_Bold_0
+
+#begin GumUI/FontCache/Font16Arial_Bold.bmfc
+/copy:GumUI/FontCache/Font16Arial_Bold.bmfc
+
+#begin GumUI/FontCache/Font16Arial_Bold.fnt
+/copy:GumUI/FontCache/Font16Arial_Bold.fnt
+
+#begin GumUI/FontCache/Font18Arial_0.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:GumUI/FontCache/Font18Arial_0.png;GumUI/FontCache/Font18Arial_0
+
+#begin GumUI/FontCache/Font18Arial_Bold_0.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:GumUI/FontCache/Font18Arial_Bold_0.png;GumUI/FontCache/Font18Arial_Bold_0
+
+#begin GumUI/FontCache/Font18Arial_Bold.bmfc
+/copy:GumUI/FontCache/Font18Arial_Bold.bmfc
+
+#begin GumUI/FontCache/Font18Arial_Bold.fnt
+/copy:GumUI/FontCache/Font18Arial_Bold.fnt
+
+#begin GumUI/FontCache/Font18Arial.bmfc
+/copy:GumUI/FontCache/Font18Arial.bmfc
+
+#begin GumUI/FontCache/Font18Arial.fnt
+/copy:GumUI/FontCache/Font18Arial.fnt
+
+#begin GumUI/FontCache/Font22Arial_Bold_0.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:GumUI/FontCache/Font22Arial_Bold_0.png;GumUI/FontCache/Font22Arial_Bold_0
+
+#begin GumUI/FontCache/Font22Arial_Bold.bmfc
+/copy:GumUI/FontCache/Font22Arial_Bold.bmfc
+
+#begin GumUI/FontCache/Font22Arial_Bold.fnt
+/copy:GumUI/FontCache/Font22Arial_Bold.fnt
+
+#begin GumUI/FontCache/Font28Arial_Bold_0.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:GumUI/FontCache/Font28Arial_Bold_0.png;GumUI/FontCache/Font28Arial_Bold_0
+
+#begin GumUI/FontCache/Font28Arial_Bold.bmfc
+/copy:GumUI/FontCache/Font28Arial_Bold.bmfc
+
+#begin GumUI/FontCache/Font28Arial_Bold.fnt
+/copy:GumUI/FontCache/Font28Arial_Bold.fnt
+
+#begin GumUI/GumProject.gumx
+/copy:GumUI/GumProject.gumx
+
+#begin GumUI/ProjectCodeSettings.codsj
+/copy:GumUI/ProjectCodeSettings.codsj
+
+#begin GumUI/Screens/MainScreen.codsj
+/copy:GumUI/Screens/MainScreen.codsj
+
+#begin GumUI/Screens/MainScreen.gusx
+/copy:GumUI/Screens/MainScreen.gusx
+
+#begin GumUI/Standards/Circle.gutx
+/copy:GumUI/Standards/Circle.gutx
+
+#begin GumUI/Standards/Component.gutx
+/copy:GumUI/Standards/Component.gutx
+
+#begin GumUI/Standards/Container.gutx
+/copy:GumUI/Standards/Container.gutx
+
+#begin GumUI/Standards/NineSlice.gutx
+/copy:GumUI/Standards/NineSlice.gutx
+
+#begin GumUI/Standards/Polygon.gutx
+/copy:GumUI/Standards/Polygon.gutx
+
+#begin GumUI/Standards/Rectangle.gutx
+/copy:GumUI/Standards/Rectangle.gutx
+
+#begin GumUI/Standards/Sprite.gutx
+/copy:GumUI/Standards/Sprite.gutx
+
+#begin GumUI/Standards/StandardGraphics/Red_BottomCenter.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:GumUI/Standards/StandardGraphics/Red_BottomCenter.png;GumUI/Standards/StandardGraphics/Red_BottomCenter
+
+#begin GumUI/Standards/StandardGraphics/Red_BottomLeft.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:GumUI/Standards/StandardGraphics/Red_BottomLeft.png;GumUI/Standards/StandardGraphics/Red_BottomLeft
+
+#begin GumUI/Standards/StandardGraphics/Red_BottomRight.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:GumUI/Standards/StandardGraphics/Red_BottomRight.png;GumUI/Standards/StandardGraphics/Red_BottomRight
+
+#begin GumUI/Standards/StandardGraphics/Red_Center.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:GumUI/Standards/StandardGraphics/Red_Center.png;GumUI/Standards/StandardGraphics/Red_Center
+
+#begin GumUI/Standards/StandardGraphics/Red_Left.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:GumUI/Standards/StandardGraphics/Red_Left.png;GumUI/Standards/StandardGraphics/Red_Left
+
+#begin GumUI/Standards/StandardGraphics/Red_Right.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:GumUI/Standards/StandardGraphics/Red_Right.png;GumUI/Standards/StandardGraphics/Red_Right
+
+#begin GumUI/Standards/StandardGraphics/Red_TopCenter.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:GumUI/Standards/StandardGraphics/Red_TopCenter.png;GumUI/Standards/StandardGraphics/Red_TopCenter
+
+#begin GumUI/Standards/StandardGraphics/Red_TopLeft.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:GumUI/Standards/StandardGraphics/Red_TopLeft.png;GumUI/Standards/StandardGraphics/Red_TopLeft
+
+#begin GumUI/Standards/StandardGraphics/Red_TopRight.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:GumUI/Standards/StandardGraphics/Red_TopRight.png;GumUI/Standards/StandardGraphics/Red_TopRight
+
+#begin GumUI/Standards/Text.gutx
+/copy:GumUI/Standards/Text.gutx
+
+#begin GumUI/UISpriteSheet.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:GumUI/UISpriteSheet.png
+
+#begin Images/atlas-definition.xml
+/copy:Images/atlas-definition.xml
+
+#begin Images/atlas.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:Images/atlas.png
+
+#begin Images/BasicTileColor.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:Images/BasicTileColor.png
+
+#begin Images/IsoBlockBasic.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:Images/IsoBlockBasic.png
+
+#begin Images/logo.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:Images/logo.png
+
+#begin Images/StationTile.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:Images/StationTile.png
+
+#begin Images/tilemap-definition.xml
+/copy:Images/tilemap-definition.xml
+
+#begin Images/tilemap-walk-definition.xml
+/copy:Images/tilemap-walk-definition.xml
 

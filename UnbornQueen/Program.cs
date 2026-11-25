@@ -1,2 +1,2 @@
-﻿using var game = new UnbornQueen.Game1();
+﻿using var game = new UnbornQueen.UnbornQueenGame();
 game.Run();

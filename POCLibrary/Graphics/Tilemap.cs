@@ -15,7 +15,7 @@ public class Tilemap
 {
     private readonly Tileset _tileset;
     private readonly int[] _tiles;
-    private static Dictionary<int, bool> _walkableTiles = new();
+    private readonly Dictionary<int, bool> _walkableTiles = new();
     /// <summary>
     /// Gets the total number of rows in this tilemap.
     /// </summary>
@@ -68,12 +68,7 @@ public class Tilemap
     }
     public bool GetTileWalkable(int index)
     {
-        if (!_walkableTiles.ContainsKey(_tiles[index]))
-        {
-            return true;
-        }
-        else
-            return false;
+        return !_walkableTiles.TryGetValue(_tiles[index], out bool walkable) || walkable;
     }
     public string GetTileID(int column, int row)
     {
@@ -243,12 +238,12 @@ public class Tilemap
                         tilemap.SetTile(column, row, tilesetIndex);
                     }
                 }
-                _walkableTiles = new Dictionary<int, bool>();
+                tilemap._walkableTiles.Clear();
                 foreach (var tile in root.Element("Tiles").Elements("Tile"))
                 {
                     int id = int.Parse(tile.Attribute("id").Value);
                     bool walkable = bool.Parse(tile.Attribute("walkable").Value);
-                    _walkableTiles[id] = walkable;
+                    tilemap._walkableTiles[id] = walkable;
                 }
 
                 return tilemap;

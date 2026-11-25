@@ -1,5 +1,4 @@
 <Solution>
-  <Project Path="CombatPOC/CombatPOC.csproj" />
   <Project Path="POCLibrary/POCLibrary.csproj" />
   <Project Path="UnbornQueen/UnbornQueen.csproj" />
 </Solution>

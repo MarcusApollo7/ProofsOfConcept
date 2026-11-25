@@ -54,14 +54,14 @@
           "framework": "net8.0",
           "targetAlias": "net8.0",
           "dependencies": {
-            "Gum.MonoGame": {
-              "target": "Package",
-              "version": "[2026.10.1.1, )"
-            },
             "MonoGame.Framework.DesktopGL": {
               "suppressParent": "All",
               "target": "Package",
               "version": "[3.8.*, )"
+            },
+            "Steropes.Tiles.Monogame": {
+              "target": "Package",
+              "version": "[2.1.0, )"
             }
           },
           "imports": [
