@@ -231,3 +231,5 @@ C:\Users\ccwar\OneDrive\Documents\unborn_queen_rpg\ProofsOfConcept\UnbornQueen\b
 C:\Users\ccwar\OneDrive\Documents\unborn_queen_rpg\ProofsOfConcept\UnbornQueen\bin\Debug\net8.0\Content\CustomContent\Economics\EconNodes.xml
 C:\Users\ccwar\OneDrive\Documents\unborn_queen_rpg\ProofsOfConcept\UnbornQueen\bin\Debug\net8.0\Content\CustomContent\Economics\EconNodes.json
 C:\Users\ccwar\OneDrive\Documents\unborn_queen_rpg\ProofsOfConcept\UnbornQueen\bin\Debug\net8.0\Content\CustomContent\Economics\TradeGoods.json
+C:\Users\ccwar\OneDrive\Documents\unborn_queen_rpg\ProofsOfConcept\UnbornQueen\bin\Debug\net8.0\Content\CustomContent\Economics\ProductionMethods.json
+C:\Users\ccwar\OneDrive\Documents\unborn_queen_rpg\ProofsOfConcept\UnbornQueen\bin\Debug\net8.0\UnbornQueen.runtimeconfig.dev.json

@@ -4,7 +4,21 @@
             "Name": "Ara",
             "X": 2.3,
             "Y": -1.5,
-            "Z": -0.8
+            "Z": -0.8,
+            "Buildings": {
+                "FarmBasic": {
+                    "Level": 5,
+                    "pm": "FarmBasic"
+                }, 
+                "FarmLivestockBasic": {
+                    "Level": 5,
+                    "pm": "FarmLivestockBasic"
+                },
+                "OrchardBasic": {
+                    "Level": 5,
+                    "pm": "OrchardBasic"
+                }
+            }
         },
         {
             "Name": "Khural",

@@ -153,5 +153,15 @@
     "GoodType": "Slaves",
     "BasePrice": 3,
     "CargoCost": 1
+  },
+  {
+    "GoodType": "Water",
+    "BasePrice": 1,
+    "CargoCost": 2
+  },
+  {
+    "GoodType": "Oxygen",
+    "BasePrice": 1,
+    "CargoCost": 2
   }
 ]
