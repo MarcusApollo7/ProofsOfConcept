@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("UnbornQueen")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0eb5df230e09bd3aa7c48afb78ece81b8a812e99")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
 [assembly: System.Reflection.AssemblyProductAttribute("UnbornQueen")]
 [assembly: System.Reflection.AssemblyTitleAttribute("UnbornQueen")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

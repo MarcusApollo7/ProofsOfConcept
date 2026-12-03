@@ -11,3 +11,4 @@ C:\Users\ccwar\OneDrive\Documents\unborn_queen_rpg\ProofsOfConcept\POCLibrary\ob
 C:\Users\ccwar\OneDrive\Documents\unborn_queen_rpg\ProofsOfConcept\POCLibrary\obj\Debug\net8.0\refint\POCLibrary.dll
 C:\Users\ccwar\OneDrive\Documents\unborn_queen_rpg\ProofsOfConcept\POCLibrary\obj\Debug\net8.0\POCLibrary.pdb
 C:\Users\ccwar\OneDrive\Documents\unborn_queen_rpg\ProofsOfConcept\POCLibrary\obj\Debug\net8.0\ref\POCLibrary.dll
+C:\Users\ccwar\OneDrive\Documents\unborn_queen_rpg\ProofsOfConcept\POCLibrary\obj\Debug\net8.0\POCLibrary.csproj.Up2Date

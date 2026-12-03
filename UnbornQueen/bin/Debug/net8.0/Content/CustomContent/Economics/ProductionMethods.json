@@ -1,0 +1,28 @@
+{
+"ProductionMethods":[
+    {
+        "Name": "FarmBasic",
+        "Inputs": [
+            {"TradeGood": "Tools", "qty": 2.5}, 
+            {"TradeGood": "Fertilizer", "qty": 1.25}],
+        "Outputs": [
+            {"TradeGood": "Grain", "qty": 10}]
+    },
+    {
+        "Name": "FarmLivestockBasic",
+        "Inputs": [
+            {"TradeGood": "Tools", "qty": 2.5}, 
+            {"TradeGood": "Fertilizer", "qty": 1.25}],
+        "Outputs": [
+            {"TradeGood": "Meat", "qty": 5}]
+    },
+    {
+        "Name": "OrchardBasic",
+        "Inputs": [
+            {"TradeGood": "Tools", "qty": 2.5}, 
+            {"TradeGood": "Fertilizer", "qty": 1.25}],
+        "Outputs": [
+            {"TradeGood": "Fruit", "qty": 2.5}]
+    }
+]
+}

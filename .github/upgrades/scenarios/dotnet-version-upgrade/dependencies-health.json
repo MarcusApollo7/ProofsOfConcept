@@ -1,0 +1,1071 @@
+{
+  "packageGovernance": {
+    "totalDistinctPackages": 27,
+    "totalVersionDriftInstances": 0,
+    "targetFramework": "net10.0",
+    "packages": [
+      {
+        "name": "BrotliSharpLib",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "0.3.3",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "0.3.3",
+            "projects": [
+              "UnbornQueen"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "CsvHelper",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "33.1.0",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "33.1.0",
+            "projects": [
+              "UnbornQueen"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "FlatRedBall.GumCommon",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "2026.10.1.1",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "2026.10.1.1",
+            "projects": [
+              "UnbornQueen"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "FlatRedBall.InterpolationCore",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "2025.4.22.1",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "2025.4.22.1",
+            "projects": [
+              "UnbornQueen"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Gum.MonoGame",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "2026.10.1.1",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "2026.10.1.1",
+            "projects": [
+              "UnbornQueen"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "JetBrains.Annotations",
+        "totalProjectCount": 2,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "2020.1.0",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "2020.1.0",
+            "projects": [
+              "POCLibrary",
+              "UnbornQueen"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Microsoft.CSharp",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "4.7.0",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "4.7.0",
+            "projects": [
+              "UnbornQueen"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Microsoft.Extensions.Configuration",
+        "totalProjectCount": 2,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "5.0.0",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "5.0.0",
+            "projects": [
+              "POCLibrary",
+              "UnbornQueen"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Microsoft.Extensions.Configuration.Abstractions",
+        "totalProjectCount": 2,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "5.0.0",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "5.0.0",
+            "projects": [
+              "POCLibrary",
+              "UnbornQueen"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Microsoft.Extensions.Configuration.Binder",
+        "totalProjectCount": 2,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "5.0.0",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "5.0.0",
+            "projects": [
+              "POCLibrary",
+              "UnbornQueen"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Microsoft.Extensions.DependencyInjection.Abstractions",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "7.0.0",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "7.0.0",
+            "projects": [
+              "UnbornQueen"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Microsoft.Extensions.Primitives",
+        "totalProjectCount": 2,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "5.0.0",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "5.0.0",
+            "projects": [
+              "POCLibrary",
+              "UnbornQueen"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "MonoGame.Content.Builder.Task",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "3.8.6.1",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "3.8.6.1",
+            "projects": [
+              "UnbornQueen"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "MonoGame.Framework.DesktopGL",
+        "totalProjectCount": 2,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "3.8.6.1",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "3.8.6.1",
+            "projects": [
+              "POCLibrary",
+              "UnbornQueen"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "MonoGame.Library.OpenAL",
+        "totalProjectCount": 2,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "1.24.3.4",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "1.24.3.4",
+            "projects": [
+              "POCLibrary",
+              "UnbornQueen"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "MonoGame.Library.SDL",
+        "totalProjectCount": 2,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "2.32.10.2",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "2.32.10.2",
+            "projects": [
+              "POCLibrary",
+              "UnbornQueen"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "NVorbis",
+        "totalProjectCount": 2,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "0.10.4",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "0.10.4",
+            "projects": [
+              "POCLibrary",
+              "UnbornQueen"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Serilog",
+        "totalProjectCount": 2,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "2.9.0",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "2.9.0",
+            "projects": [
+              "POCLibrary",
+              "UnbornQueen"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "SharpCompress",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "0.48.0",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "0.48.0",
+            "projects": [
+              "UnbornQueen"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Steropes.Tiles",
+        "totalProjectCount": 2,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "2.1.0",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "2.1.0",
+            "projects": [
+              "POCLibrary",
+              "UnbornQueen"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "Steropes.Tiles.Monogame",
+        "totalProjectCount": 2,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "2.1.0",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "2.1.0",
+            "projects": [
+              "POCLibrary",
+              "UnbornQueen"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "System.Data.DataSetExtensions",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "4.5.0",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "4.5.0",
+            "projects": [
+              "UnbornQueen"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "System.Memory",
+        "totalProjectCount": 2,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "4.5.3",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "4.5.3",
+            "projects": [
+              "POCLibrary",
+              "UnbornQueen"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "System.Numerics.Vectors",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "4.5.0",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "4.5.0",
+            "projects": [
+              "UnbornQueen"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "System.Runtime.CompilerServices.Unsafe",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "4.5.2",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "4.5.2",
+            "projects": [
+              "UnbornQueen"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "System.ValueTuple",
+        "totalProjectCount": 2,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "4.5.0",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "4.5.0",
+            "projects": [
+              "POCLibrary",
+              "UnbornQueen"
+            ],
+            "isRecommended": true
+          }
+        ]
+      },
+      {
+        "name": "TextCopy",
+        "totalProjectCount": 1,
+        "distinctVersionCount": 1,
+        "recommendedVersion": "6.2.1",
+        "isCompatible": true,
+        "description": "",
+        "versions": [
+          {
+            "version": "6.2.1",
+            "projects": [
+              "UnbornQueen"
+            ],
+            "isRecommended": true
+          }
+        ]
+      }
+    ]
+  },
+  "projects": [
+    {
+      "name": "POCLibrary",
+      "path": "POCLibrary\\POCLibrary.csproj",
+      "isSdk": true,
+      "currentFrameworks": [
+        "net8.0"
+      ],
+      "targetFramework": "net10.0",
+      "dependencies": {
+        "packages": [
+          {
+            "name": "JetBrains.Annotations",
+            "version": "2020.1.0",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Steropes.Tiles.Monogame \u003E JetBrains.Annotations"
+            ]
+          },
+          {
+            "name": "Microsoft.Extensions.Configuration",
+            "version": "5.0.0",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Steropes.Tiles.Monogame \u003E Microsoft.Extensions.Configuration"
+            ]
+          },
+          {
+            "name": "Microsoft.Extensions.Configuration.Abstractions",
+            "version": "5.0.0",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Steropes.Tiles.Monogame \u003E Microsoft.Extensions.Configuration \u003E Microsoft.Extensions.Configuration.Abstractions"
+            ]
+          },
+          {
+            "name": "Microsoft.Extensions.Configuration.Binder",
+            "version": "5.0.0",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Steropes.Tiles.Monogame \u003E Microsoft.Extensions.Configuration.Binder"
+            ]
+          },
+          {
+            "name": "Microsoft.Extensions.Primitives",
+            "version": "5.0.0",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Steropes.Tiles.Monogame \u003E Microsoft.Extensions.Configuration \u003E Microsoft.Extensions.Primitives"
+            ]
+          },
+          {
+            "name": "MonoGame.Framework.DesktopGL",
+            "version": "3.8.6.1",
+            "isTransitive": false,
+            "isGlobal": false,
+            "isImplicit": false,
+            "definedIn": [
+              {
+                "path": "POCLibrary\\POCLibrary.csproj"
+              }
+            ],
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": ""
+          },
+          {
+            "name": "MonoGame.Library.OpenAL",
+            "version": "1.24.3.4",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "MonoGame.Framework.DesktopGL \u003E MonoGame.Library.OpenAL"
+            ]
+          },
+          {
+            "name": "MonoGame.Library.SDL",
+            "version": "2.32.10.2",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "MonoGame.Framework.DesktopGL \u003E MonoGame.Library.SDL"
+            ]
+          },
+          {
+            "name": "NVorbis",
+            "version": "0.10.4",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "MonoGame.Framework.DesktopGL \u003E NVorbis"
+            ]
+          },
+          {
+            "name": "Serilog",
+            "version": "2.9.0",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Steropes.Tiles.Monogame \u003E Serilog"
+            ]
+          },
+          {
+            "name": "Steropes.Tiles",
+            "version": "2.1.0",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Steropes.Tiles.Monogame \u003E Steropes.Tiles"
+            ]
+          },
+          {
+            "name": "Steropes.Tiles.Monogame",
+            "version": "2.1.0",
+            "isTransitive": false,
+            "isGlobal": false,
+            "isImplicit": false,
+            "definedIn": [
+              {
+                "path": "POCLibrary\\POCLibrary.csproj"
+              }
+            ],
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": ""
+          },
+          {
+            "name": "System.Memory",
+            "version": "4.5.3",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "MonoGame.Framework.DesktopGL \u003E NVorbis \u003E System.Memory"
+            ]
+          },
+          {
+            "name": "System.ValueTuple",
+            "version": "4.5.0",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "MonoGame.Framework.DesktopGL \u003E NVorbis \u003E System.ValueTuple"
+            ]
+          }
+        ],
+        "assemblies": [],
+        "projectReferences": [],
+        "frameworkReferences": []
+      }
+    },
+    {
+      "name": "UnbornQueen",
+      "path": "UnbornQueen\\UnbornQueen.csproj",
+      "isSdk": true,
+      "currentFrameworks": [
+        "net8.0"
+      ],
+      "targetFramework": "net10.0",
+      "dependencies": {
+        "packages": [
+          {
+            "name": "BrotliSharpLib",
+            "version": "0.3.3",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Gum.MonoGame \u003E FlatRedBall.GumCommon \u003E BrotliSharpLib"
+            ]
+          },
+          {
+            "name": "CsvHelper",
+            "version": "33.1.0",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Gum.MonoGame \u003E FlatRedBall.GumCommon \u003E CsvHelper"
+            ]
+          },
+          {
+            "name": "FlatRedBall.GumCommon",
+            "version": "2026.10.1.1",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Gum.MonoGame \u003E FlatRedBall.GumCommon"
+            ]
+          },
+          {
+            "name": "FlatRedBall.InterpolationCore",
+            "version": "2025.4.22.1",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Gum.MonoGame \u003E FlatRedBall.GumCommon \u003E FlatRedBall.InterpolationCore"
+            ]
+          },
+          {
+            "name": "Gum.MonoGame",
+            "version": "2026.10.1.1",
+            "isTransitive": false,
+            "isGlobal": false,
+            "isImplicit": false,
+            "definedIn": [
+              {
+                "path": "UnbornQueen\\UnbornQueen.csproj"
+              }
+            ],
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": ""
+          },
+          {
+            "name": "JetBrains.Annotations",
+            "version": "2020.1.0",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "POCLibrary \u003E Steropes.Tiles.Monogame \u003E JetBrains.Annotations"
+            ]
+          },
+          {
+            "name": "Microsoft.CSharp",
+            "version": "4.7.0",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Gum.MonoGame \u003E FlatRedBall.GumCommon \u003E FlatRedBall.InterpolationCore \u003E Microsoft.CSharp"
+            ]
+          },
+          {
+            "name": "Microsoft.Extensions.Configuration",
+            "version": "5.0.0",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "POCLibrary \u003E Steropes.Tiles.Monogame \u003E Microsoft.Extensions.Configuration"
+            ]
+          },
+          {
+            "name": "Microsoft.Extensions.Configuration.Abstractions",
+            "version": "5.0.0",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "POCLibrary \u003E Steropes.Tiles.Monogame \u003E Microsoft.Extensions.Configuration \u003E Microsoft.Extensions.Configuration.Abstractions"
+            ]
+          },
+          {
+            "name": "Microsoft.Extensions.Configuration.Binder",
+            "version": "5.0.0",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "POCLibrary \u003E Steropes.Tiles.Monogame \u003E Microsoft.Extensions.Configuration.Binder"
+            ]
+          },
+          {
+            "name": "Microsoft.Extensions.DependencyInjection.Abstractions",
+            "version": "7.0.0",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Gum.MonoGame \u003E TextCopy \u003E Microsoft.Extensions.DependencyInjection.Abstractions"
+            ]
+          },
+          {
+            "name": "Microsoft.Extensions.Primitives",
+            "version": "5.0.0",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "POCLibrary \u003E Steropes.Tiles.Monogame \u003E Microsoft.Extensions.Configuration \u003E Microsoft.Extensions.Primitives"
+            ]
+          },
+          {
+            "name": "MonoGame.Content.Builder.Task",
+            "version": "3.8.6.1",
+            "isTransitive": false,
+            "isGlobal": false,
+            "isImplicit": false,
+            "definedIn": [
+              {
+                "path": "UnbornQueen\\UnbornQueen.csproj"
+              }
+            ],
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": ""
+          },
+          {
+            "name": "MonoGame.Framework.DesktopGL",
+            "version": "3.8.6.1",
+            "isTransitive": false,
+            "isGlobal": false,
+            "isImplicit": false,
+            "definedIn": [
+              {
+                "path": "UnbornQueen\\UnbornQueen.csproj"
+              }
+            ],
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": ""
+          },
+          {
+            "name": "MonoGame.Library.OpenAL",
+            "version": "1.24.3.4",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "MonoGame.Framework.DesktopGL \u003E MonoGame.Library.OpenAL"
+            ]
+          },
+          {
+            "name": "MonoGame.Library.SDL",
+            "version": "2.32.10.2",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "MonoGame.Framework.DesktopGL \u003E MonoGame.Library.SDL"
+            ]
+          },
+          {
+            "name": "NVorbis",
+            "version": "0.10.4",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "MonoGame.Framework.DesktopGL \u003E NVorbis"
+            ]
+          },
+          {
+            "name": "Serilog",
+            "version": "2.9.0",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "POCLibrary \u003E Steropes.Tiles.Monogame \u003E Serilog"
+            ]
+          },
+          {
+            "name": "SharpCompress",
+            "version": "0.48.0",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Gum.MonoGame \u003E FlatRedBall.GumCommon \u003E SharpCompress"
+            ]
+          },
+          {
+            "name": "Steropes.Tiles",
+            "version": "2.1.0",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "POCLibrary \u003E Steropes.Tiles.Monogame \u003E Steropes.Tiles"
+            ]
+          },
+          {
+            "name": "Steropes.Tiles.Monogame",
+            "version": "2.1.0",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "POCLibrary \u003E Steropes.Tiles.Monogame"
+            ]
+          },
+          {
+            "name": "System.Data.DataSetExtensions",
+            "version": "4.5.0",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Gum.MonoGame \u003E FlatRedBall.GumCommon \u003E FlatRedBall.InterpolationCore \u003E System.Data.DataSetExtensions"
+            ]
+          },
+          {
+            "name": "System.Memory",
+            "version": "4.5.3",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "MonoGame.Framework.DesktopGL \u003E NVorbis \u003E System.Memory"
+            ]
+          },
+          {
+            "name": "System.Numerics.Vectors",
+            "version": "4.5.0",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Gum.MonoGame \u003E FlatRedBall.GumCommon \u003E System.Numerics.Vectors"
+            ]
+          },
+          {
+            "name": "System.Runtime.CompilerServices.Unsafe",
+            "version": "4.5.2",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Gum.MonoGame \u003E FlatRedBall.GumCommon \u003E BrotliSharpLib \u003E System.Runtime.CompilerServices.Unsafe"
+            ]
+          },
+          {
+            "name": "System.ValueTuple",
+            "version": "4.5.0",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "MonoGame.Framework.DesktopGL \u003E NVorbis \u003E System.ValueTuple"
+            ]
+          },
+          {
+            "name": "TextCopy",
+            "version": "6.2.1",
+            "isTransitive": true,
+            "isGlobal": false,
+            "isImplicit": false,
+            "description": "",
+            "compatibility": "valid",
+            "recommendedVersion": "",
+            "transitiveChain": [
+              "Gum.MonoGame \u003E TextCopy"
+            ]
+          }
+        ],
+        "assemblies": [],
+        "projectReferences": [
+          {
+            "name": "POCLibrary",
+            "isTransitive": false,
+            "definedIn": [
+              {
+                "path": "UnbornQueen\\UnbornQueen.csproj"
+              }
+            ],
+            "referencedProjectPath": "POCLibrary\\POCLibrary.csproj",
+            "compatibility": "valid"
+          }
+        ],
+        "frameworkReferences": []
+      }
+    }
+  ]
+}

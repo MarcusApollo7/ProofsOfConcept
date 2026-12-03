@@ -71,9 +71,6 @@ public class Core : Game
         Graphics.PreferredBackBufferHeight = height;
         Graphics.IsFullScreen = fullScreen;
 
-        // Apply the graphic presentation changes.
-        Graphics.ApplyChanges();
-
         // Set the window title.
         Window.Title = title;
 
