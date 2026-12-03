@@ -22,7 +22,6 @@ C:\Users\ccwar\OneDrive\Documents\unborn_queen_rpg\ProofsOfConcept\UnbornQueen\b
 C:\Users\ccwar\OneDrive\Documents\unborn_queen_rpg\ProofsOfConcept\UnbornQueen\bin\Debug\net8.0\MonoGameGum.dll
 C:\Users\ccwar\OneDrive\Documents\unborn_queen_rpg\ProofsOfConcept\UnbornQueen\bin\Debug\net8.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll
 C:\Users\ccwar\OneDrive\Documents\unborn_queen_rpg\ProofsOfConcept\UnbornQueen\bin\Debug\net8.0\MonoGame.Framework.dll
-C:\Users\ccwar\OneDrive\Documents\unborn_queen_rpg\ProofsOfConcept\UnbornQueen\bin\Debug\net8.0\NuGet.Frameworks.dll
 C:\Users\ccwar\OneDrive\Documents\unborn_queen_rpg\ProofsOfConcept\UnbornQueen\bin\Debug\net8.0\NVorbis.dll
 C:\Users\ccwar\OneDrive\Documents\unborn_queen_rpg\ProofsOfConcept\UnbornQueen\bin\Debug\net8.0\SharpCompress.dll
 C:\Users\ccwar\OneDrive\Documents\unborn_queen_rpg\ProofsOfConcept\UnbornQueen\bin\Debug\net8.0\TextCopy.dll
@@ -228,3 +227,7 @@ C:\Users\ccwar\OneDrive\Documents\unborn_queen_rpg\ProofsOfConcept\UnbornQueen\b
 C:\Users\ccwar\OneDrive\Documents\unborn_queen_rpg\ProofsOfConcept\UnbornQueen\bin\Debug\net8.0\Steropes.Tiles.Monogame.dll
 C:\Users\ccwar\OneDrive\Documents\unborn_queen_rpg\ProofsOfConcept\UnbornQueen\bin\Debug\net8.0\Content\Images\BasicTileColor.xnb
 C:\Users\ccwar\OneDrive\Documents\unborn_queen_rpg\ProofsOfConcept\UnbornQueen\bin\Debug\net8.0\Content\Images\StationTile.xnb
+C:\Users\ccwar\OneDrive\Documents\unborn_queen_rpg\ProofsOfConcept\UnbornQueen\bin\Debug\net8.0\Content\JSONs\Economic\Settlements.json
+C:\Users\ccwar\OneDrive\Documents\unborn_queen_rpg\ProofsOfConcept\UnbornQueen\bin\Debug\net8.0\Content\CustomContent\Economics\EconNodes.xml
+C:\Users\ccwar\OneDrive\Documents\unborn_queen_rpg\ProofsOfConcept\UnbornQueen\bin\Debug\net8.0\Content\CustomContent\Economics\EconNodes.json
+C:\Users\ccwar\OneDrive\Documents\unborn_queen_rpg\ProofsOfConcept\UnbornQueen\bin\Debug\net8.0\Content\CustomContent\Economics\TradeGoods.json

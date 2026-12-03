@@ -13,6 +13,17 @@
 
 #---------------------------------- Content ---------------------------------#
 
+#begin CustomContent/Economics/EconNodes.json
+/copy:CustomContent/Economics/EconNodes.json
+
+#begin CustomContent/Economics/ProductionMethods.json
+/importer:
+/processor:
+/build:CustomContent/Economics/ProductionMethods.json
+
+#begin CustomContent/Economics/TradeGoods.json
+/copy:CustomContent/Economics/TradeGoods.json
+
 #begin Fonts/font.spritefont
 /importer:FontDescriptionImporter
 /processor:FontDescriptionProcessor

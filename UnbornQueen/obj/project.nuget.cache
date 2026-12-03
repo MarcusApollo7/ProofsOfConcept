@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "PwD7DmNUHPk=",
+  "dgSpecHash": "MBgo6rZO7sc=",
   "success": true,
   "projectFilePath": "C:\\Users\\ccwar\\OneDrive\\Documents\\unborn_queen_rpg\\ProofsOfConcept\\UnbornQueen\\UnbornQueen.csproj",
   "expectedPackageFiles": [
@@ -16,11 +16,10 @@
     "C:\\Users\\ccwar\\.nuget\\packages\\microsoft.extensions.configuration.binder\\5.0.0\\microsoft.extensions.configuration.binder.5.0.0.nupkg.sha512",
     "C:\\Users\\ccwar\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\7.0.0\\microsoft.extensions.dependencyinjection.abstractions.7.0.0.nupkg.sha512",
     "C:\\Users\\ccwar\\.nuget\\packages\\microsoft.extensions.primitives\\5.0.0\\microsoft.extensions.primitives.5.0.0.nupkg.sha512",
-    "C:\\Users\\ccwar\\.nuget\\packages\\monogame.content.builder.task\\3.8.6\\monogame.content.builder.task.3.8.6.nupkg.sha512",
-    "C:\\Users\\ccwar\\.nuget\\packages\\monogame.framework.desktopgl\\3.8.6\\monogame.framework.desktopgl.3.8.6.nupkg.sha512",
+    "C:\\Users\\ccwar\\.nuget\\packages\\monogame.content.builder.task\\3.8.6.1\\monogame.content.builder.task.3.8.6.1.nupkg.sha512",
+    "C:\\Users\\ccwar\\.nuget\\packages\\monogame.framework.desktopgl\\3.8.6.1\\monogame.framework.desktopgl.3.8.6.1.nupkg.sha512",
     "C:\\Users\\ccwar\\.nuget\\packages\\monogame.library.openal\\1.24.3.4\\monogame.library.openal.1.24.3.4.nupkg.sha512",
     "C:\\Users\\ccwar\\.nuget\\packages\\monogame.library.sdl\\2.32.10.2\\monogame.library.sdl.2.32.10.2.nupkg.sha512",
-    "C:\\Users\\ccwar\\.nuget\\packages\\nuget.frameworks\\7.9.0\\nuget.frameworks.7.9.0.nupkg.sha512",
     "C:\\Users\\ccwar\\.nuget\\packages\\nvorbis\\0.10.4\\nvorbis.0.10.4.nupkg.sha512",
     "C:\\Users\\ccwar\\.nuget\\packages\\serilog\\2.9.0\\serilog.2.9.0.nupkg.sha512",
     "C:\\Users\\ccwar\\.nuget\\packages\\sharpcompress\\0.48.0\\sharpcompress.0.48.0.nupkg.sha512",

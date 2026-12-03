@@ -195,14 +195,14 @@
           }
         }
       },
-      "MonoGame.Content.Builder.Task/3.8.6": {
+      "MonoGame.Content.Builder.Task/3.8.6.1": {
         "type": "package",
         "build": {
           "build/MonoGame.Content.Builder.Task.props": {},
           "build/MonoGame.Content.Builder.Task.targets": {}
         }
       },
-      "MonoGame.Framework.DesktopGL/3.8.6": {
+      "MonoGame.Framework.DesktopGL/3.8.6.1": {
         "type": "package",
         "dependencies": {
           "MonoGame.Library.OpenAL": "1.24.3.4",
@@ -298,19 +298,6 @@
           "runtimes/win-x64/native/SDL2.dll": {
             "assetType": "native",
             "rid": "win-x64"
-          }
-        }
-      },
-      "NuGet.Frameworks/7.9.0": {
-        "type": "package",
-        "compile": {
-          "lib/net8.0/NuGet.Frameworks.dll": {
-            "related": ".xml"
-          }
-        },
-        "runtime": {
-          "lib/net8.0/NuGet.Frameworks.dll": {
-            "related": ".xml"
           }
         }
       },
@@ -770,24 +757,24 @@
         "version.txt"
       ]
     },
-    "MonoGame.Content.Builder.Task/3.8.6": {
-      "sha512": "YzlwPtEGn5wlxToias3I/dW7ZyRJZLr2uMYKgrkwm/gpYyxWg4eI9f5+ih2CdLoCm5Daqvpf8w5PvwwzGsR1Og==",
+    "MonoGame.Content.Builder.Task/3.8.6.1": {
+      "sha512": "wws1EDor7JEOfQ+YgpOznZyZsl3KD6hdbUG+OfIha6tWiKLwNkz4qPS5+stI5GMfwzuv0QiE32XemLOs7fBoNw==",
       "type": "package",
-      "path": "monogame.content.builder.task/3.8.6",
+      "path": "monogame.content.builder.task/3.8.6.1",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
         "Icon.png",
         "build/MonoGame.Content.Builder.Task.props",
         "build/MonoGame.Content.Builder.Task.targets",
-        "monogame.content.builder.task.3.8.6.nupkg.sha512",
+        "monogame.content.builder.task.3.8.6.1.nupkg.sha512",
         "monogame.content.builder.task.nuspec"
       ]
     },
-    "MonoGame.Framework.DesktopGL/3.8.6": {
-      "sha512": "pVAwFo+wNCco7881v8VAkPcls/jYVyfzxx/eSBMuT45ZqZcTFqptsZxd8KwBEE5PQc5UxbX5erGh0rwtFGsKVg==",
+    "MonoGame.Framework.DesktopGL/3.8.6.1": {
+      "sha512": "jhwekPAUveWBg+qq1hMco0Hc/HKjm65ebEFJAa4BOWVhFEhmQABH0Pmza+/FcVa1PyKo0l0/GLJYPD5Ku+V63A==",
       "type": "package",
-      "path": "monogame.framework.desktopgl/3.8.6",
+      "path": "monogame.framework.desktopgl/3.8.6.1",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
@@ -796,7 +783,7 @@
         "build/MonoGame.Framework.DesktopGL.targets",
         "lib/net8.0/MonoGame.Framework.dll",
         "lib/net8.0/MonoGame.Framework.xml",
-        "monogame.framework.desktopgl.3.8.6.nupkg.sha512",
+        "monogame.framework.desktopgl.3.8.6.1.nupkg.sha512",
         "monogame.framework.desktopgl.nuspec"
       ]
     },
@@ -843,23 +830,6 @@
         "runtimes/osx/native/libSDL2-2.0.0.dylib",
         "runtimes/win-arm64/native/SDL2.dll",
         "runtimes/win-x64/native/SDL2.dll"
-      ]
-    },
-    "NuGet.Frameworks/7.9.0": {
-      "sha512": "w2adPmgUafmW9ON1MzDjuHmViN0vtiPV48Dz3OE6px8BiGSqrnWHOjwFEPOEPAZx20J1c7bxp90Hxo9l4xGWtw==",
-      "type": "package",
-      "path": "nuget.frameworks/7.9.0",
-      "files": [
-        ".nupkg.metadata",
-        ".signature.p7s",
-        "README.md",
-        "icon.png",
-        "lib/net472/NuGet.Frameworks.dll",
-        "lib/net472/NuGet.Frameworks.xml",
-        "lib/net8.0/NuGet.Frameworks.dll",
-        "lib/net8.0/NuGet.Frameworks.xml",
-        "nuget.frameworks.7.9.0.nupkg.sha512",
-        "nuget.frameworks.nuspec"
       ]
     },
     "NVorbis/0.10.4": {
@@ -1137,7 +1107,6 @@
       "Gum.MonoGame >= 2026.10.1.1",
       "MonoGame.Content.Builder.Task >= 3.8.*",
       "MonoGame.Framework.DesktopGL >= 3.8.*",
-      "NuGet.Frameworks >= 7.9.0",
       "POCLibrary >= 1.0.0"
     ]
   },
@@ -1192,7 +1161,7 @@
         "auditLevel": "low",
         "auditMode": "direct"
       },
-      "SdkAnalysisLevel": "10.0.400"
+      "SdkAnalysisLevel": "11.0.100"
     },
     "frameworks": {
       "net8.0": {
@@ -1210,10 +1179,6 @@
           "MonoGame.Framework.DesktopGL": {
             "target": "Package",
             "version": "[3.8.*, )"
-          },
-          "NuGet.Frameworks": {
-            "target": "Package",
-            "version": "[7.9.0, )"
           }
         },
         "imports": [
@@ -1232,7 +1197,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.400/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json"
       }
     }
   }

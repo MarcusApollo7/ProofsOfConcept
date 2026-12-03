@@ -1,0 +1,157 @@
+[
+  {
+    "GoodType": "Iron",
+    "BasePrice": 3,
+    "CargoCost": 1
+  },
+  {
+    "GoodType": "Copper",
+    "BasePrice": 3,
+    "CargoCost": 1
+  },
+  {
+    "GoodType": "Alum",
+    "BasePrice": 3,
+    "CargoCost": 1
+  },
+  {
+    "GoodType": "Sulfur",
+    "BasePrice": 2,
+    "CargoCost": 1
+  },
+  {
+    "GoodType": "RareMetals",
+    "BasePrice": 4,
+    "CargoCost": 1
+  },
+  {
+    "GoodType": "Gold",
+    "BasePrice": 8,
+    "CargoCost": 2
+  },
+  {
+    "GoodType": "Silver",
+    "BasePrice": 6,
+    "CargoCost": 2
+  },
+  {
+    "GoodType": "Litonium",
+    "BasePrice": 4,
+    "CargoCost": 1
+  },
+  {
+    "GoodType": "Gems",
+    "BasePrice": 4,
+    "CargoCost": 0.5
+  },
+  {
+    "GoodType": "Stone",
+    "BasePrice": 1,
+    "CargoCost": 2
+  },
+  {
+    "GoodType": "Grain",
+    "BasePrice": 1,
+    "CargoCost": 1
+  },
+  {
+    "GoodType": "Fruit",
+    "BasePrice": 1,
+    "CargoCost": 2
+  },
+  {
+    "GoodType": "Meat",
+    "BasePrice": 1.5,
+    "CargoCost": 1
+  },
+  {
+    "GoodType": "Voidcatch",
+    "BasePrice": 1,
+    "CargoCost": 1
+  },
+  {
+    "GoodType": "Beer",
+    "BasePrice": 2,
+    "CargoCost": 0.5
+  },
+  {
+    "GoodType": "Wine",
+    "BasePrice": 2,
+    "CargoCost": 1
+  },
+  {
+    "GoodType": "Liquor",
+    "BasePrice": 2.5,
+    "CargoCost": 0.5
+  },
+  {
+    "GoodType": "Tools",
+    "BasePrice": 3,
+    "CargoCost": 0.5
+  },
+  {
+    "GoodType": "Weapons",
+    "BasePrice": 3,
+    "CargoCost": 1
+  },
+  {
+    "GoodType": "Jewelry",
+    "BasePrice": 5,
+    "CargoCost": 0.5
+  },
+  {
+    "GoodType": "FiberCrops",
+    "BasePrice": 2,
+    "CargoCost": 1
+  },
+  {
+    "GoodType": "Wool",
+    "BasePrice": 2.5,
+    "CargoCost": 1
+  },
+  {
+    "GoodType": "Silk",
+    "BasePrice": 4,
+    "CargoCost": 1
+  },
+  {
+    "GoodType": "Cloth",
+    "BasePrice": 3,
+    "CargoCost": 0.5
+  },
+  {
+    "GoodType": "FineCloth",
+    "BasePrice": 4,
+    "CargoCost": 0.5
+  },
+  {
+    "GoodType": "Steel",
+    "BasePrice": 5,
+    "CargoCost": 1
+  },
+  {
+    "GoodType": "Pottery",
+    "BasePrice": 1,
+    "CargoCost": 0.5
+  },
+  {
+    "GoodType": "LuxPottery",
+    "BasePrice": 5,
+    "CargoCost": 0.5
+  },
+  {
+    "GoodType": "Electronics",
+    "BasePrice": 5,
+    "CargoCost": 0.5
+  },
+  {
+    "GoodType": "Leather",
+    "BasePrice": 3,
+    "CargoCost": 1
+  },
+  {
+    "GoodType": "Slaves",
+    "BasePrice": 3,
+    "CargoCost": 1
+  }
+]

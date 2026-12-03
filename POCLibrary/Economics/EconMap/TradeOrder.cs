@@ -5,9 +5,10 @@ namespace POCLibrary.Economics.EconMap;
 
 public struct TradeOrder
 {
-    public Dictionary<GoodType, decimal> OrderDict {get; }
-    public MarketLocation Location {get; }
-    public TradeOrder(Dictionary<GoodType, decimal> orderDict, MarketLocation origin, MarketLocation destination)
+    public Dictionary<TradeGood, decimal> OrderDict {get; }
+    public EconNode Origin {get; }
+    public EconNode Destination {get; }
+    public TradeOrder(Dictionary<TradeGood, decimal> orderDict, EconNode origin, EconNode destination)
     {
 
     }

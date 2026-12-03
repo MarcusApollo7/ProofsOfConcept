@@ -9,8 +9,7 @@
       "UnbornQueen/1.0.0": {
         "dependencies": {
           "Gum.MonoGame": "2026.10.1.1",
-          "MonoGame.Framework.DesktopGL": "3.8.6",
-          "NuGet.Frameworks": "7.9.0",
+          "MonoGame.Framework.DesktopGL": "3.8.6.1",
           "POCLibrary": "1.0.0"
         },
         "runtime": {
@@ -125,7 +124,7 @@
           }
         }
       },
-      "MonoGame.Framework.DesktopGL/3.8.6": {
+      "MonoGame.Framework.DesktopGL/3.8.6.1": {
         "dependencies": {
           "MonoGame.Library.OpenAL": "1.24.3.4",
           "MonoGame.Library.SDL": "2.32.10.2",
@@ -133,8 +132,8 @@
         },
         "runtime": {
           "lib/net8.0/MonoGame.Framework.dll": {
-            "assemblyVersion": "3.8.6.0",
-            "fileVersion": "3.8.6.0"
+            "assemblyVersion": "3.8.6.1",
+            "fileVersion": "3.8.6.1"
           }
         }
       },
@@ -228,14 +227,6 @@
             "rid": "win-x64",
             "assetType": "native",
             "fileVersion": "2.32.10.0"
-          }
-        }
-      },
-      "NuGet.Frameworks/7.9.0": {
-        "runtime": {
-          "lib/net8.0/NuGet.Frameworks.dll": {
-            "assemblyVersion": "7.9.0.0",
-            "fileVersion": "7.9.0.83"
           }
         }
       },
@@ -399,12 +390,12 @@
       "path": "microsoft.extensions.primitives/5.0.0",
       "hashPath": "microsoft.extensions.primitives.5.0.0.nupkg.sha512"
     },
-    "MonoGame.Framework.DesktopGL/3.8.6": {
+    "MonoGame.Framework.DesktopGL/3.8.6.1": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-pVAwFo+wNCco7881v8VAkPcls/jYVyfzxx/eSBMuT45ZqZcTFqptsZxd8KwBEE5PQc5UxbX5erGh0rwtFGsKVg==",
-      "path": "monogame.framework.desktopgl/3.8.6",
-      "hashPath": "monogame.framework.desktopgl.3.8.6.nupkg.sha512"
+      "sha512": "sha512-jhwekPAUveWBg+qq1hMco0Hc/HKjm65ebEFJAa4BOWVhFEhmQABH0Pmza+/FcVa1PyKo0l0/GLJYPD5Ku+V63A==",
+      "path": "monogame.framework.desktopgl/3.8.6.1",
+      "hashPath": "monogame.framework.desktopgl.3.8.6.1.nupkg.sha512"
     },
     "MonoGame.Library.OpenAL/1.24.3.4": {
       "type": "package",
@@ -419,13 +410,6 @@
       "sha512": "sha512-mtnmWr50KgH2Ui9fPscHPMI3sXgb5NBRnPS7igi4ViJ23ROdP+MLi/j9CmLWX47KuXvI3Bp5BElCDVwRUlswgg==",
       "path": "monogame.library.sdl/2.32.10.2",
       "hashPath": "monogame.library.sdl.2.32.10.2.nupkg.sha512"
-    },
-    "NuGet.Frameworks/7.9.0": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-w2adPmgUafmW9ON1MzDjuHmViN0vtiPV48Dz3OE6px8BiGSqrnWHOjwFEPOEPAZx20J1c7bxp90Hxo9l4xGWtw==",
-      "path": "nuget.frameworks/7.9.0",
-      "hashPath": "nuget.frameworks.7.9.0.nupkg.sha512"
     },
     "NVorbis/0.10.4": {
       "type": "package",

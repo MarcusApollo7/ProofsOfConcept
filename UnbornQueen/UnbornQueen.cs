@@ -1,4 +1,8 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Text.Json;
 using Gum;
 using Gum.Forms.Controls;
 using Microsoft.Xna.Framework;
@@ -10,6 +14,9 @@ using POCLibrary.Combat.Graphics;
 using POCLibrary.Combat.Graphics.Basics;
 using POCLibrary.Combat.Logic;
 using POCLibrary.Combat.Managers;
+using POCLibrary.Economics;
+using POCLibrary.Economics.EconMap;
+using POCLibrary.Economics.Market;
 using POCLibrary.SpaceMap;
 using UnbornQueen.Screens;
 
@@ -18,6 +25,8 @@ namespace UnbornQueen;
 
 public class UnbornQueenGame : Core
 {
+    private const int ScreenWidth = 1280;
+    private const int ScreenHeight = 720;
     internal const float MapScreenFraction = 0.7f;
     private const int MapTileSize = 20;
     internal const int MapColumns = 16;
@@ -25,15 +34,13 @@ public class UnbornQueenGame : Core
     private const float ZoomSpeed = 1f;
     internal SpriteFont Font {get; set; }
     private CombatManager _combatManager = new();
+    private EconManager _econManager;
     private StellarMap _stellarMap;
     private GumService GumUI => GumService.Default;
 
-    public UnbornQueenGame() : base("CombatPOC", 1280, 720, false)
+    public UnbornQueenGame() : base("The Unborn Queen", ScreenWidth, ScreenHeight, false)
     {
-        Graphics.PreferredBackBufferWidth = Window.ClientBounds.Width;
-        Graphics.PreferredBackBufferHeight = Window.ClientBounds.Height;
-        Graphics.ApplyChanges();
-        Helper.Scale = GetMapScale(Window.ClientBounds.Width, Window.ClientBounds.Height);
+        Helper.Scale = GetMapScale(ScreenWidth, ScreenHeight);
         _combatManager.Map?.SetScale(Helper.Scale);
         foreach (ScreenElement element in _combatManager._currentState.ScreenElements)
         {
@@ -62,20 +69,21 @@ public class UnbornQueenGame : Core
         var gumProject = GumUI.Initialize(this, "GumUI/GumProject.gumx");
         GumService.Default.EnableZoomToWindow();
         
-        // var screen = new MainScreen();
-        // screen.AddToRoot();
+        var screen = new MainScreen();
+        screen.AddToRoot();
         Window.AllowUserResizing = true;
         Window.ClientSizeChanged += new EventHandler<EventArgs>(Window_ClientSizeChanged);
-        
     }
     protected override void LoadContent()
     {
         Font = Content.Load<SpriteFont>("Fonts/font");
         Texture2D IsoTexture = Content.Load<Texture2D>("Images/BasicTileColor");
-        _stellarMap = new(10, 5, 5, IsoTexture);
+         _stellarMap = new(10, 5, 5, IsoTexture);
+        _econManager = new();
         // Init combatManger
         // _combatManager.Initialize(Graphics.GraphicsDevice);
         // _combatManager.LoadContent("images/atlas-definition.xml");
+        _econManager.LoadContent();
     }
     protected override void Update(GameTime gameTime)
     {
@@ -88,6 +96,11 @@ public class UnbornQueenGame : Core
         // _combatManager.Update(gameTime);
         GumUI.Update(gameTime);
         _stellarMap.Update(gameTime);
+        _econManager.Update(gameTime);
+        if (Input.Mouse.WasButtonJustPressed(POCLibrary.Input.MouseButton.Left))
+        {
+            Debug.Write(_econManager.ToString());
+        }
     }
 
     protected override void Draw(GameTime gameTime)
@@ -96,7 +109,7 @@ public class UnbornQueenGame : Core
         GraphicsDevice.Clear(Color.Black);
         
         
-        // GumUI.Draw();
+        GumUI.Draw();
         // Begin the sprite batch to prepare for rendering.
         SpriteBatch.Begin(SpriteSortMode.FrontToBack, samplerState: SamplerState.PointClamp);
         _stellarMap.Draw(SpriteBatch);
@@ -105,7 +118,7 @@ public class UnbornQueenGame : Core
         // Always end the sprite batch when finished.
         SpriteBatch.End();
     }   
-    void Window_ClientSizeChanged(object sender, EventArgs e)
+    private void Window_ClientSizeChanged(object sender, EventArgs e)
     {
         // Update backbuffer or layout here
         Graphics.PreferredBackBufferWidth = Window.ClientBounds.Width;
@@ -129,3 +142,5 @@ public class UnbornQueenGame : Core
         // }
     }
 }
+
+
