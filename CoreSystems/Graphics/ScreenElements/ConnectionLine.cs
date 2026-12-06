@@ -2,13 +2,14 @@ using System;
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using TheUnbornQueen.CoreSystems.Graphics;
-using TheUnbornQueen.GamePlaySystems.Combat;
+using TheUnbornQueen.CoreSystems.Graphics.GUI;
+using TheUnbornQueen.GamePlaySystems;
+using TheUnbornQueen.GamePlaySystems.Graphics;
 using TheUnbornQueen.GamePlaySystems.OverworldMap;
 
-namespace TheUnbornQueen.GamePlaySystems.Graphics.ScreenElements;
+namespace TheUnbornQueen.CoreSystems.Graphics.ScreenElements;
 
-public class ConnectionLine: ScreenElement
+public class ConnectionLine: GUIComponent
 {
     private List<Rectangle> _segments; 
     private readonly int _lineWidth;
@@ -28,7 +29,7 @@ public class ConnectionLine: ScreenElement
         foreach(Rectangle segment in _segments)
         {
             spriteBatch.Draw(
-                SceneManager._combatManager._CombatUI._whiteRectangle,
+                GUIManager._whiteRectangle,
                 segment,
                 null,
                 _color,
@@ -75,19 +76,5 @@ public class ConnectionLine: ScreenElement
         int height = (int)MathF.Ceiling(bottom) - y;
         return new(x, y, Math.Max(1, width), Math.Max(1, height));
     }
-    public void SetSegments(List<TileLocation> segmentDefinition)
-    {
-        _segments = [];
-        TileLocation previousLocation = null;
-        foreach(TileLocation nextPoint in segmentDefinition)
-        {
-            if (previousLocation == null)
-                previousLocation = nextPoint;
-            else
-            {
-                AddSegment(previousLocation, nextPoint);
-            }
-            previousLocation = nextPoint;
-        }
-    }
+    
 }

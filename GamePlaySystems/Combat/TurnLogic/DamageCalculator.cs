@@ -10,7 +10,7 @@ public class DamageCalculator
         {   
             for(int i = 0; i < attack.DmgToTiles.Length; i++)
             {
-                if (defender.TileLocation == act.TilesActedUpon[i])
+                if (defender.TileLocation.Equals(act.TilesActedUpon[i]))
                 {
                     float dmg = (attacker.AttackRating - defender.DefenseRating) * attack.DmgToTiles[i];
                     defender.ChangeHealth(-dmg);

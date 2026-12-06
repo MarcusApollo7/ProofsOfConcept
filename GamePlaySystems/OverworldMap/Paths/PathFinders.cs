@@ -154,6 +154,6 @@ public class AStar: IPathfinder
     }
     public Location ConvertTileLocationToLocation(TileLocation location)
     {
-        return new(location.x, location.y);
+        return new(location.X, location.Y);
     }
 }

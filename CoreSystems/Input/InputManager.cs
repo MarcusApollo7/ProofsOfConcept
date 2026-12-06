@@ -9,7 +9,6 @@ public class InputManager
     /// </summary>
     public KeyboardInfo Keyboard { get; private set; }
     public MouseInfo Mouse { get; private set; }
-    public bool _waitingForInput {get; set;}
 
     /// <summary>
     /// Creates a new InputManager.

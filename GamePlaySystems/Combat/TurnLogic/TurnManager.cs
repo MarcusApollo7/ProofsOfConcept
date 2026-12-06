@@ -1,9 +1,7 @@
 using Microsoft.Xna.Framework;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
 using TheUnbornQueen.CoreSystems.Graphics;
-using TheUnbornQueen.GamePlaySystems.OverworldMap;
 
 namespace TheUnbornQueen.GamePlaySystems.Combat.TurnLogic;
 
@@ -47,9 +45,9 @@ public class TurnManager
     private int DownedPlayers = 0;
     public Queue<Act> ActionQueue { get;  }
     // Public Methods
-    public void Initialize(List<ScreenElement> screenElements)
+    public void Initialize(List<CombatElement> combatElements)
     {
-        foreach (CombatElement combatElement in CombatElements)
+        foreach (CombatElement combatElement in combatElements)
         {
             if (combatElement is BaseCombatant combatant)
             {

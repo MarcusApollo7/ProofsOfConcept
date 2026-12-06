@@ -1,18 +1,17 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Microsoft.Xna.Framework.Input;
 using TheUnbornQueen.CoreSystems;
+using TheUnbornQueen.CoreSystems.Graphics.GUI;
 using TheUnbornQueen.GamePlaySystems;
 
 namespace TheUnbornQueen
 {
     public class TheUnbornQueen : Core
     {
-        private GraphicsDeviceManager _graphics;
         private SpriteBatch _spriteBatch;
-        private SceneManager _sceneManager;
-        private const int ScreenWidth = 1280;
-        private const int ScreenHeight = 720;
+        private SceneManager _sceneManager = new();
+        public const int ScreenWidth = 1280;
+        public const int ScreenHeight = 720;
         internal const float MapScreenFraction = 0.7f;
         private const int MapTileSize = 20;
         internal const int MapColumns = 16;
@@ -25,14 +24,13 @@ namespace TheUnbornQueen
 
         protected override void Initialize()
         {
-            _sceneManager = new();
+            _sceneManager.Initialize(new());
 
             base.Initialize();
         }
 
         protected override void LoadContent()
         {
-            _sceneManager.LoadContent();
             // TODO: use this.Content to load your game content here
         }
 
@@ -40,16 +38,12 @@ namespace TheUnbornQueen
         {
 
 
-            // TODO: Add your update logic here
-
             base.Update(gameTime);
         }
 
         protected override void Draw(GameTime gameTime)
         {
             GraphicsDevice.Clear(Color.CornflowerBlue);
-
-            // TODO: Add your drawing code here
 
             base.Draw(gameTime);
         }

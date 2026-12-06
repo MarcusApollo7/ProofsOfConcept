@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using TheUnbornQueen.GamePlaySystems.OverworldMap;
-using TheUnbornQueen.GamePlaySystems.OverworldMap.Paths;
 
 namespace TheUnbornQueen.GamePlaySystems.Combat.TurnLogic;
 

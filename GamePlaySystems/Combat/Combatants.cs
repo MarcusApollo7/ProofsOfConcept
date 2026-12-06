@@ -7,8 +7,8 @@ using TheUnbornQueen.GamePlaySystems.Combat.TurnLogic;
 using TheUnbornQueen.GamePlaySystems.Character.Items;
 using TheUnbornQueen.GamePlaySystems.OverworldMap;
 using TheUnbornQueen.CoreSystems.Graphics;
-using TheUnbornQueen.GamePlaySystems.Graphics.ScreenElements;
 using TheUnbornQueen.GamePlaySystems.OverworldMap.Paths;
+using TheUnbornQueen.CoreSystems.Graphics.ScreenElements;
 
 namespace TheUnbornQueen.GamePlaySystems.Combat;
 
@@ -78,13 +78,13 @@ public abstract class BaseCombatant: CombatElement
     public abstract MoveAction Move {get; }
     public PhantomElement Phantom {get; }
     public ConnectionLine PhantomLine {get; }
-    public BaseCombatant(string SpriteName, string atlasName, float health, float str, float dex, float eva, float tgh, TileLocation tileLocation, IPathfinder pathfinder): base(SpriteName, atlasName, health, tileLocation)
+    public BaseCombatant(string SpriteName, string atlasName, float health, float str, float dex, float eva, float tgh, TileLocation tileLocation, IPathfinder pathfinder): base(health, tileLocation)
     {
         Str = new(str, CharacterConstants.Str);
         Dex = new(dex, CharacterConstants.Dex);
         Eva = new(eva);
         Tgh = new(tgh);
-        Phantom = new(tileLocation, SpriteName, atlasName);
+        Phantom = new(this);
         PhantomLine = new(5, Color.Black);
     }
     public override void Update(GameTime gameTime)
@@ -100,25 +100,6 @@ public abstract class BaseCombatant: CombatElement
             Phantom.Draw(spriteBatch);
         }
         base.Draw(spriteBatch);
-    }
-    public void MoveToNewLocation(TileLocation newTileLocation)
-    {
-        if (newTileLocation != null)
-        {
-            TileLocation = newTileLocation;
-            ScreenPosition = newTileLocation.ToScreenPosition();
-            MovePhantomToNewLocation(newTileLocation);
-        }
-    }
-    public void MovePhantomToNewLocation(TileLocation newTileLocation)
-    {
-        if (newTileLocation != null)
-        {
-            Phantom.TileLocation = newTileLocation;
-            Phantom.ScreenPosition = newTileLocation.ToScreenPosition();
-            // List<TileLocation> path = Pathfinder.FindPath(TileLocation, newTileLocation);
-            // PhantomLine.SetSegments(path);
-        }
     }
     public void Equip(ItemBase item, EquipableLocation location)
     {

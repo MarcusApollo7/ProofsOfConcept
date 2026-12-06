@@ -6,10 +6,11 @@ using System;
 using TheUnbornQueen.GamePlaySystems.Graphics;
 using TheUnbornQueen.GamePlaySystems.OverworldMap;
 using TheUnbornQueen.CoreSystems.Graphics;
+using TheUnbornQueen.CoreSystems.Graphics.GUI;
 
 namespace TheUnbornQueen.GamePlaySystems.Combat.TurnLogic;
 
-public abstract class Act: ScreenElement
+public abstract class Act : GUIComponent
 {
     public readonly int TurnNum;
     public IAction Action {get; }
@@ -52,7 +53,15 @@ public abstract class Act: ScreenElement
         UpdateRectangles();
         for(int i = 0; i < TileNumber; i++)
         {
-            spriteBatch.Draw(SceneManager._combatManager._CombatUI._whiteRectangle, _rectangles[i], null, ActColor * 0.4f, 0f, new(0, 0), SpriteEffects.None, GameGraphicsConstants.ActDepth);
+            spriteBatch.Draw(
+                GUIManager._whiteRectangle, 
+                _rectangles[i], 
+                null, 
+                ActColor * 0.4f, 
+                0f, 
+                new(0, 0), 
+                SpriteEffects.None, 
+                GameGraphicsConstants.ActDepth);
         }
     }
 }

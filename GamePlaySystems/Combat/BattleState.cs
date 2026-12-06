@@ -1,26 +1,12 @@
 using System.Collections.Generic;
 using TheUnbornQueen.CoreSystems.Graphics;
-using TheUnbornQueen.GamePlaySystems.OverworldMap;
 
 namespace TheUnbornQueen.GamePlaySystems.Combat;
 
 public class BattleState
 {
     public int TurnNum {get; }
-    public List<ScreenElement> ScreenElements {get; set; }
-    public List<CombatElement> CombatElements
-    {
-        get
-        {
-            List<CombatElement> output = [];
-            foreach(ScreenElement element in ScreenElements)
-            {
-                if (element is CombatElement ce)
-                    output.Add(ce);
-            }
-            return output;
-        }
-    }
+    public List<CombatElement> CombatElements { get; }
     public List<BaseCombatant> Combatants {get
         {
             List<BaseCombatant> output = [];

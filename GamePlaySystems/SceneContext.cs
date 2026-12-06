@@ -1,13 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Collections.Generic;
 using TheUnbornQueen.CoreSystems.Graphics;
+using TheUnbornQueen.GamePlaySystems.Character;
+using TheUnbornQueen.GamePlaySystems.Combat;
 
 namespace TheUnbornQueen.GamePlaySystems;
 
-public interface IContext
+public class SceneContext
 {
-    public List<ScreenElement> ScreenElements { get;  }
+
 }
