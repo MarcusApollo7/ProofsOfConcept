@@ -1,9 +1,6 @@
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
-using TheUnbornQueen.GamePlaySystems.Character.Items;
 using TheUnbornQueen.GamePlaySystems.Combat.TurnLogic;
-using TheUnbornQueen.GamePlaySystems.OverworldMap;
 
 namespace TheUnbornQueen.GamePlaySystems.Combat;
 
@@ -12,7 +9,6 @@ public class CombatManager
     public bool Initialized { get; set; } = false;
     public bool Awake { get; set; } = false;
     internal TurnManager _TurnManager = new();
-    internal GameMap _map;
     internal List<CombatElement> CombatElements { get; private set; }
     public void Initialize()
     {

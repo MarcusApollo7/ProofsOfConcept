@@ -1,9 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using TheUnbornQueen.CoreSystems.Graphics.GUI;
+using TheUnbornQueen.CoreSystems.OverworldMap;
 using TheUnbornQueen.GamePlaySystems.Combat;
 using TheUnbornQueen.GamePlaySystems.Input;
-using TheUnbornQueen.GamePlaySystems.OverworldMap;
 using TheUnbornQueen.GamePlaySystems.OverworldMap.Paths;
 using static TheUnbornQueen.CoreSystems.Core;
 
@@ -27,7 +25,7 @@ public class SceneManager: ISceneManager
     {
 
     }
-    public void InitializePathfinder(GameMap gamemap)
+    public void InitializePathfinder(BaseGameMap gamemap)
     {
         Pathfinder.Initialize(gamemap);
     }

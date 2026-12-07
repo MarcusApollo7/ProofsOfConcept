@@ -15,8 +15,4 @@ public class PhantomElement: GUIComponent
         Sprite.Color = Color.White * 0.5f;
         Sprite.LayerDepth = GameGraphicsConstants.PhantomDepth;
     }
-    public void ResetScreenPosition()
-    {
-        LocalPosition = TileLocation.ToLocalScreenPosition();
-    }
 }

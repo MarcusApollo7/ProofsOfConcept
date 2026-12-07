@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using TheUnbornQueen.CoreSystems.Graphics.GUI;
-using TheUnbornQueen.GamePlaySystems;
 using TheUnbornQueen.GamePlaySystems.Graphics;
 using TheUnbornQueen.GamePlaySystems.OverworldMap;
 

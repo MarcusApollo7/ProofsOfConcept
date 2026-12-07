@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using TheUnbornQueen.CoreSystems.OverworldMap;
 using TheUnbornQueen.GamePlaySystems.Combat;
 
 namespace TheUnbornQueen.GamePlaySystems.OverworldMap.Paths;
@@ -24,7 +25,7 @@ public class AStar: IPathfinder
     {
         
     }
-    public void Initialize(GameMap gameMap)
+    public void Initialize(BaseGameMap gameMap)
     {
         _map = new(gameMap);
     }

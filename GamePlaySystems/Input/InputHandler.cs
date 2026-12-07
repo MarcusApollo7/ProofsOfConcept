@@ -1,5 +1,4 @@
 ﻿using Microsoft.Xna.Framework;
-using TheUnbornQueen.CoreSystems.Graphics;
 using TheUnbornQueen.CoreSystems.Graphics.GUI;
 
 namespace TheUnbornQueen.GamePlaySystems.Input;

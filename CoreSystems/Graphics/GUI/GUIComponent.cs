@@ -2,6 +2,7 @@
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using TheUnbornQueen.CoreSystems.Input;
 using TheUnbornQueen.GamePlaySystems;
 
@@ -12,7 +13,7 @@ public interface IGUIComponent
     GUIComponent Parent { get;  }
     bool IsVisible { get; set; }
     Point LocalPosition { get; }
-    Point Size { get; }
+    Vector2 Size { get; }
     Rectangle Rectangle { get;  }
     Sprite Sprite { get; }
     List<GUIComponent> Children { get; }
@@ -20,7 +21,7 @@ public interface IGUIComponent
     void Unload();
     void Update(GameTime gameTime);
     void Draw(SpriteBatch spriteBatch);
-    void Hover();
+    bool Hover();
 }
 
 public delegate void OnSelectEventHandler<SelectEventArgs>(GUIComponent sender, SelectEventArgs e);
@@ -32,15 +33,16 @@ public class SelectEventArgs(string message) : EventArgs
 public abstract class GUIComponent: IGUIComponent
 {
     public GUIComponent Parent { get; private set; }
-    public bool IsVisible { get; set; }
+    public bool IsVisible { get; set; } = true;
     public Point LocalPosition { get; protected set;  }
-    public Point Size { get; protected set; }
+    public Vector2 Size { get; protected set; }
     public Rectangle Rectangle  
     {
         get
         {
             Point parentPOS = Parent?.Rectangle.Location ?? Point.Zero;
-            return new(parentPOS.X + LocalPosition.X, parentPOS.Y + LocalPosition.Y, Size.X, Size.Y);
+            Point parentSize = Parent?.Rectangle.Size ?? new(TheUnbornQueen.ScreenWidth, TheUnbornQueen.ScreenHeight);
+            return new(parentPOS.X + LocalPosition.X, parentPOS.Y + LocalPosition.Y, (int)(Size.X * parentSize.X), (int)(Size.Y * parentSize.Y));
         } 
     }
     public Sprite Sprite { get; protected set; }
@@ -52,17 +54,15 @@ public abstract class GUIComponent: IGUIComponent
         LocalPosition = Point.Zero;
         Size = new(TheUnbornQueen.ScreenWidth, TheUnbornQueen.ScreenHeight); 
     }
-    public GUIComponent(Point position, Point dimensions) : this()
+    public GUIComponent(Point position, Vector2 scale) : this()
     {
         OnSelect += SceneManager._inputHandler.SubscribeToSelect;
         LocalPosition = position;
-        Size = dimensions;
+        Size = scale;
     }
-    public GUIComponent(GUIComponent parent, Point position, Point dimensions) : this(position, dimensions)
+    public GUIComponent(GUIComponent parent, Point position, Vector2 scale) : this(position, scale)
     {
         Parent = parent;
-        LocalPosition = position;
-        Size = dimensions;
     }
     public void AddChild(GUIComponent child)
     {
@@ -110,13 +110,13 @@ public abstract class GUIComponent: IGUIComponent
             OnSelect?.Invoke(this, args);
         }
     }
-    public virtual void Hover()
+    public virtual bool Hover()
     {
         if (Rectangle.Contains(Core.Input.Mouse.CurrentState.Position))
         {
-            Sprite.Color = Color.Green;
+            return true;
         }
         else
-            Sprite.Color = Color.White;
+            return false;
     }
 }
