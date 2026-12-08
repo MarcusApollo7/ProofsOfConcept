@@ -1,8 +1,10 @@
 using System;
+using System.Diagnostics;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using TheUnbornQueen.CoreSystems.Graphics.GUI;
 using TheUnbornQueen.CoreSystems.Input;
 
 namespace TheUnbornQueen.CoreSystems;
@@ -43,6 +45,18 @@ public class Core : Game
     /// Gets or Sets a value that indicates if the game should exit when the esc key on the keyboard is pressed.
     /// </summary>
     public static bool ExitOnEscape { get; set; }
+    /// <summary>
+    /// The width of the screen in pixels
+    /// </summary>
+    public static int ScreenWidth => GraphicsDevice.Viewport.Width;
+    /// <summary>
+    /// The height of the screen in pixels
+    /// </summary>
+    public static int ScreenHeight => GraphicsDevice.Viewport.Height;
+
+    private static SceneComponent ActiveScene;
+
+    private static SceneComponent NextScene;
 
     /// <summary>
     /// Creates a new Core instance.
@@ -89,12 +103,14 @@ public class Core : Game
 
     protected override void Initialize()
     {
-        base.Initialize();
+
 
         // Set the core's graphics device to a reference of the base Game's
         // graphics device.
         GraphicsDevice = base.GraphicsDevice;
-        
+
+
+        base.Initialize();
         // Create the sprite batch instance.
         SpriteBatch = new SpriteBatch(GraphicsDevice);
 
@@ -110,8 +126,67 @@ public class Core : Game
         {
             Exit();
         }
+        // if there is a next scene waiting to be switch to, then transition
+        // to that scene.
+        if (NextScene != null)
+        {
+            TransitionScene();
+        }
+
+        // If there is an active scene, update it.
+        if (ActiveScene != null)
+        {
+            ActiveScene.Update(gameTime);
+        }
+
 
         base.Update(gameTime);
+    }
+    protected override void Draw(GameTime gameTime)
+    {
+        // If there is an active scene, draw it.
+        if (ActiveScene != null)
+        {
+            ActiveScene.Draw(gameTime);
+        }
+
+        base.Draw(gameTime);
+    }
+
+    public static void ChangeScene(SceneComponent next)
+    {
+        // Only set the next scene value if it is not the same
+        // instance as the currently active scene.
+        if (ActiveScene != next)
+        {
+            NextScene = next;
+        }
+    }
+
+    private static void TransitionScene()
+    {
+        // If there is an active scene, dispose of it.
+        if (ActiveScene != null)
+        {
+            ActiveScene.Dispose();
+        }
+
+        // Force the garbage collector to collect to ensure memory is cleared.
+        GC.Collect();
+
+        // Change the currently active scene to the new scene.
+        ActiveScene = NextScene;
+
+        // Null out the next scene value so it does not trigger a change over and over.
+        NextScene = null;
+
+        // If the active scene now is not null, initialize it.
+        // Remember, just like with Game, the Initialize call also calls the
+        // Scene.LoadContent
+        if (ActiveScene != null)
+        {
+            ActiveScene.Initialize();
+        }
     }
 }
 

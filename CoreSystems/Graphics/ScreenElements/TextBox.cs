@@ -10,7 +10,7 @@ public class TextBox : GUIComponent
     private SpriteFont Font { get; set; }
     private Color TextColor { get; set; } = Color.Black;
     private Color BackgroundColor { get; set; } = Color.White;
-    public TextBox(Vector2 position, string text, SpriteFont font, int width, int height)
+    public TextBox(GUIComponent parent, Point position, string text, SpriteFont font, int width, int height) : base(parent, position, new Point(width, height))
     {
         Font = font;
         Text = text;

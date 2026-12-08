@@ -9,36 +9,28 @@ namespace TheUnbornQueen
 {
     public class TheUnbornQueen : Core
     {
-        private GUICombatRoot CombatRoot;
-        private SceneManager _sceneManager = new();
-        public const int ScreenWidth = 1280;
-        public const int ScreenHeight = 720;
+        private CombatScene CombatScene;
         protected Vector2 Scale;
-        public TheUnbornQueen() : base("The Unborn Queen", ScreenWidth, ScreenHeight, false)
+        public TheUnbornQueen() : base("The Unborn Queen", 1280, 720, false)
         {
             
         }
-
         protected override void Initialize()
         {
-            _sceneManager.Initialize(new());
             base.Initialize();
         }
-
         protected override void LoadContent()
         {
-
-            CombatRoot = new(null, Point.Zero, new Vector2(.7f, .7f));
-            CombatRoot.Initialize();
+            base.LoadContent();
+            CombatScene = new(ScreenWidth, ScreenHeight, "tilemap-walk-definition.xml");
+            CombatScene.Initialize();
         }
-
         protected override void Update(GameTime gameTime)
         {
 
-            CombatRoot.Update(gameTime);
+            CombatScene.Update(gameTime);
             base.Update(gameTime);
         }
-
         protected override void Draw(GameTime gameTime)
         {
             GraphicsDevice.Clear(Color.CornflowerBlue);
@@ -46,7 +38,7 @@ namespace TheUnbornQueen
             base.Draw(gameTime);
             SpriteBatch.Begin();
 
-            CombatRoot.Draw(SpriteBatch);
+            CombatScene.Draw(SpriteBatch);
 
             SpriteBatch.End();
         }

@@ -15,7 +15,15 @@ namespace TheUnbornQueen.CoreSystems.OverworldMap;
 
 public class BaseGameMap: GUIComponent
 {
-    private struct GameTile(BaseGameMap map, int tilesetindex, int X, int Y)
+    /// <summary>
+    /// Nested struct that stores data about Map tiles
+    /// </summary>
+    /// <param name="map">The enclosing map</param>
+    /// <param name="tilesetindex">The index of the tile in question</param>
+    /// <param name="X">The x position of the tile on the grid</param>
+    /// <param name="Y">The y position of the tile on the grid</param>
+    /// <remarks>(0, 0) is the top left and x increases to the right of the while y increase down the screen</remarks>
+    public struct GameTile(BaseGameMap map, int tilesetindex, int X, int Y)
     {
         public int XPos = X;
         public int YPos = Y;
@@ -38,7 +46,7 @@ public class BaseGameMap: GUIComponent
     /// Gets or sets the number of tiles
     /// </summary>
     public int Count { get; set; }
-    private Vector2 Scale => (Parent.Rectangle.Size.ToVector2() / new Vector2(Columns, Rows)) / new Vector2(_tileset.TileWidth, _tileset.TileHeight);
+    private Vector2 Scale => ((Parent.Rectangle.Size / new Point(Columns, Rows)).ToVector2() / new Vector2(_tileset.TileWidth, _tileset.TileHeight) * SizeRelativetoParent);
     /// <summary>
     /// Gets the width, in pixels, each tile is drawn at.
     /// </summary>
@@ -48,8 +56,9 @@ public class BaseGameMap: GUIComponent
     /// </summary>
     public float TileHeight => _tileset.TileHeight * Scale.Y;
 
-    public BaseGameMap(Tileset tileset, int columns, int rows, GUIComponent parent) : base(parent, Point.Zero, Vector2.One)
+    public BaseGameMap(Tileset tileset, int columns, int rows, GUIComponent parent, Vector2 MapScaleFactor) : base(parent, Point.Zero, MapScaleFactor)
     {
+        Name = "Map";
         _tileset = tileset;
         Columns = columns;
         Rows = rows;
@@ -111,10 +120,13 @@ public class BaseGameMap: GUIComponent
     /// </summary>
     /// <param name="content">The content manager used to load the texture for the tileset.</param>
     /// <param name="filename">The path to the xml file, relative to the content root directory.</param>
+    /// <param name="parent">The parent GUIComponent</param>
+    /// <param name="MapScaleDims">The Scale Factor the map should be draw in relative to the screen</param>
     /// <returns>The tilemap created by this method.</returns>
-    public static BaseGameMap FromFile(ContentManager content, string filename, GUIComponent parent)
+    public static BaseGameMap FromFile(ContentManager content, string filename, GUIComponent parent, Vector2 MapScaleDims)
     {
-        string filePath = Path.Combine(content.RootDirectory, filename);
+        string fn2 = Path.Combine("Tilesets", filename);
+        string filePath = Path.Combine(content.RootDirectory, fn2);
         using (Stream stream = TitleContainer.OpenStream(filePath))
         {
             using (XmlReader reader = XmlReader.Create(stream))
@@ -182,7 +194,7 @@ public class BaseGameMap: GUIComponent
                 int columnCount = rows[0].Split(" ", StringSplitOptions.RemoveEmptyEntries).Length;
 
                 // Create the tilemap
-                BaseGameMap tilemap = new(tileset, columnCount, rows.Length, parent);
+                BaseGameMap tilemap = new(tileset, columnCount, rows.Length, parent, MapScaleDims);
 
                 // Process each row
                 for (int row = 0; row < rows.Length; row++)
@@ -221,9 +233,7 @@ public class BaseGameMap: GUIComponent
 
             int x = i % Columns;
             int y = i / Columns;
-
-            Vector2 position = new Vector2(x * TileWidth, y * TileHeight) + LocalPosition.ToVector2();            
-            
+            Vector2 position = new Vector2(x * TileWidth, y * TileHeight) + LocalPosition.ToVector2();
             if (_tiles[i].Hovered == true)
                 tile.Draw(spriteBatch, position, Color.Green, 0.0f, Vector2.Zero, Scale, SpriteEffects.None, GameGraphicsConstants.MapDepth);
             else

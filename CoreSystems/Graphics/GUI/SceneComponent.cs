@@ -1,10 +1,112 @@
-﻿namespace TheUnbornQueen.CoreSystems.Graphics.GUI;
+﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Content;
+using System;
 
-public class SceneComponent: GUIComponent
+namespace TheUnbornQueen.CoreSystems.Graphics.GUI;
+
+public class SceneComponent: GUIComponent, IDisposable
 {
-    protected IGUIContext Context { get; }
-    public SceneComponent(IGUIContext context) : base()
+    /// <summary>
+    /// Gets the ContentManager used for loading scene-specific assets.
+    /// </summary>
+    /// <remarks>
+    /// Assets loaded through this ContentManager will be automatically unloaded when this scene ends.
+    /// </remarks>
+    protected ContentManager Content { get; }
+
+    /// <summary>
+    /// Gets a value that indicates if the scene has been disposed of.
+    /// </summary>
+    public bool IsDisposed { get; private set; }
+    public override Rectangle Rectangle
     {
-        Context = context;
+        get
+        {
+            return new(0, 0, AbsoluteSize.X, AbsoluteSize.Y);
+        }
+    }
+    private SceneComponent() : base(null, Point.Zero, Vector2.One)
+    {
+        Name = "Scene";
+    }
+    public SceneComponent(int width, int height) : this()
+    {
+        // Create a content manager for the scene
+        Content = new ContentManager(Core.Content.ServiceProvider);
+
+        // Set the root directory for content to the same as the root directory
+        // for the game's content.
+        Content.RootDirectory = Core.Content.RootDirectory;
+        SizeMode = SizeMode.Absolute;
+        AbsoluteSize = new(width, height);
+        IsVisible = true;
+    }
+    // Finalizer, called when object is cleaned up by garbage collector.
+    ~SceneComponent() => Dispose(false);
+    /// <summary>
+    /// Initializes the scene.
+    /// </summary>
+    /// <remarks>
+    /// When overriding this in a derived class, ensure that base.Initialize()
+    /// still called as this is when LoadContent is called.
+    /// </remarks>
+    public override void Initialize()
+    {
+        LoadContent();
+    }
+
+    /// <summary>
+    /// Override to provide logic to load content for the scene.
+    /// </summary>
+    public virtual void LoadContent() { }
+
+    /// <summary>
+    /// Unloads scene-specific content.
+    /// </summary>
+    public override void Unload()
+    {
+        Content.Unload();
+    }
+
+    /// <summary>
+    /// Updates this scene.
+    /// </summary>
+    /// <param name="gameTime">A snapshot of the timing values for the current frame.</param>
+    public override void Update(GameTime gameTime) { }
+
+    /// <summary>
+    /// Draws this scene.
+    /// </summary>
+    /// <param name="gameTime">A snapshot of the timing values for the current frame.</param>
+    public virtual void Draw(GameTime gameTime) { }
+    /// <summary>
+    /// Disposes of this scene.
+    /// </summary>
+    public void Dispose()
+    {
+        Dispose(true);
+        GC.SuppressFinalize(this);
+    }
+
+    /// <summary>
+    /// Disposes of this scene.
+    /// </summary>
+    /// <param name="disposing">'
+    /// Indicates whether managed resources should be disposed.  This value is only true when called from the main
+    /// Dispose method.  When called from the finalizer, this will be false.
+    /// </param>
+    protected virtual void Dispose(bool disposing)
+    {
+        if (IsDisposed)
+        {
+            return;
+        }
+
+        if (disposing)
+        {
+            Unload();
+            Content.Dispose();
+        }
+        IsDisposed = true;
     }
 }

@@ -9,7 +9,7 @@ using TheUnbornQueen.CoreSystems.Graphics.GUI;
 
 namespace TheUnbornQueen.GamePlaySystems.Combat.TurnLogic;
 
-public abstract class Act : GUIComponent
+public abstract class Act
 {
     public readonly int TurnNum;
     public IAction Action {get; }
@@ -47,7 +47,7 @@ public abstract class Act : GUIComponent
                 (int)MathF.Ceiling(bottom) - y);
         }
     }
-    public override void Draw(SpriteBatch spriteBatch)
+    public void Draw(SpriteBatch spriteBatch)
     {
         UpdateRectangles();
         for(int i = 0; i < TileNumber; i++)

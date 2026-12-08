@@ -18,8 +18,9 @@ public interface ICombatElement
     TileLocation TileLocation {get; set; }
     void ChangeHealth(float dmg);
 }
-public abstract class CombatElement: GUIComponent, ICombatElement
+public abstract class CombatElement: ICombatElement
 {
+    public Sprite Sprite {get; set; }
     public Stat MaxHealth {get; }
     public float CurHealth {get; set; }
     public abstract float DefenseRating {get; }
@@ -37,9 +38,9 @@ public abstract class CombatElement: GUIComponent, ICombatElement
         Debug.WriteLine($"Oh No! Element has been hit for {-dmg} damage");
         CurHealth += dmg;
     }
-    public override void Update(GameTime gameTime)
+    public virtual void Update(GameTime gameTime)
     {
-        base.Update(gameTime);
+       
     }
 }
 

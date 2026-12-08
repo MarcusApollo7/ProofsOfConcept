@@ -11,7 +11,6 @@ public class SceneManager: ISceneManager
     public bool Initialized { get; set; } = false;
     public bool Awake { get; set; } = false;
     internal static InputHandler _inputHandler = new();
-    internal static CombatManager _combatManager = new();
     internal static AStar Pathfinder = new();
     public void Initialize(SceneContext context)
     {

@@ -76,7 +76,7 @@ public abstract class BaseCombatant: CombatElement
     };
     public int TilesPerMove {get; set; }
     public abstract MoveAction Move {get; }
-    public PhantomElement Phantom {get; }
+    //public PhantomElement Phantom {get; }
     public ConnectionLine PhantomLine {get; }
     public BaseCombatant(string SpriteName, string atlasName, float health, float str, float dex, float eva, float tgh, TileLocation tileLocation, IPathfinder pathfinder): base(health, tileLocation)
     {
@@ -84,7 +84,7 @@ public abstract class BaseCombatant: CombatElement
         Dex = new(dex, CharacterConstants.Dex);
         Eva = new(eva);
         Tgh = new(tgh);
-        Phantom = new(this);
+        //Phantom = new(this);
         PhantomLine = new(5, Color.Black);
     }
     public override void Update(GameTime gameTime)
@@ -92,14 +92,16 @@ public abstract class BaseCombatant: CombatElement
         base.Update(gameTime);
         AnimatedSprite.Update(gameTime);
     }
-    public override void Draw(SpriteBatch spriteBatch)
+    public void Draw(SpriteBatch spriteBatch)
     {
+        /*
         if (Phantom.TileLocation.X != TileLocation.X || Phantom.TileLocation.Y != TileLocation.Y)
         {
             PhantomLine.Draw(spriteBatch);
             Phantom.Draw(spriteBatch);
         }
-        base.Draw(spriteBatch);
+        */
+        Sprite.Draw(spriteBatch, Vector2.One);
     }
     public void Equip(ItemBase item, EquipableLocation location)
     {

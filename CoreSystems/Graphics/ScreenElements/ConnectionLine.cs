@@ -8,7 +8,7 @@ using TheUnbornQueen.GamePlaySystems.OverworldMap;
 
 namespace TheUnbornQueen.CoreSystems.Graphics.ScreenElements;
 
-public class ConnectionLine: GUIComponent
+public class ConnectionLine
 {
     private List<Rectangle> _segments; 
     private readonly int _lineWidth;
@@ -23,7 +23,7 @@ public class ConnectionLine: GUIComponent
     {
         AddSegment(start, end);
     }
-    public override void Draw(SpriteBatch spriteBatch)
+    public void Draw(SpriteBatch spriteBatch)
     {
         foreach(Rectangle segment in _segments)
         {
