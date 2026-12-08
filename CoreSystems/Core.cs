@@ -54,6 +54,7 @@ public class Core : Game
     /// </summary>
     public static int ScreenHeight => GraphicsDevice.Viewport.Height;
 
+    public static Texture2D WhiteRectangle;
     private static SceneComponent ActiveScene;
 
     private static SceneComponent NextScene;
@@ -117,6 +118,11 @@ public class Core : Game
         // Create a new input manager.
         Input = new InputManager();
     }
+    protected override void LoadContent()
+    {
+        WhiteRectangle = new Texture2D(Core.GraphicsDevice, 1, 1);
+        WhiteRectangle.SetData([Color.White]);
+    }
     protected override void Update(GameTime gameTime)
     {
         // Update the input manager.
@@ -134,10 +140,7 @@ public class Core : Game
         }
 
         // If there is an active scene, update it.
-        if (ActiveScene != null)
-        {
-            ActiveScene.Update(gameTime);
-        }
+        ActiveScene?.Update(gameTime);
 
 
         base.Update(gameTime);
@@ -145,10 +148,7 @@ public class Core : Game
     protected override void Draw(GameTime gameTime)
     {
         // If there is an active scene, draw it.
-        if (ActiveScene != null)
-        {
-            ActiveScene.Draw(gameTime);
-        }
+        ActiveScene?.Draw(gameTime);
 
         base.Draw(gameTime);
     }
@@ -160,16 +160,14 @@ public class Core : Game
         if (ActiveScene != next)
         {
             NextScene = next;
+            NextScene.Initialize();
         }
     }
 
     private static void TransitionScene()
     {
         // If there is an active scene, dispose of it.
-        if (ActiveScene != null)
-        {
-            ActiveScene.Dispose();
-        }
+        ActiveScene?.Dispose();
 
         // Force the garbage collector to collect to ensure memory is cleared.
         GC.Collect();

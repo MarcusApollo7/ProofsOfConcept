@@ -1,5 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
+using Microsoft.Xna.Framework.Graphics;
 using System;
 
 namespace TheUnbornQueen.CoreSystems.Graphics.GUI;
@@ -25,9 +26,9 @@ public class SceneComponent: GUIComponent, IDisposable
             return new(0, 0, AbsoluteSize.X, AbsoluteSize.Y);
         }
     }
-    private SceneComponent() : base(null, Point.Zero, Vector2.One)
+    private SceneComponent() : base(null, Point.Zero, new Point(Core.ScreenWidth, Core.ScreenHeight))
     {
-        Name = "Scene";
+
     }
     public SceneComponent(int width, int height) : this()
     {
@@ -53,6 +54,10 @@ public class SceneComponent: GUIComponent, IDisposable
     public override void Initialize()
     {
         LoadContent();
+        foreach(GUIComponent child in Children)
+        {
+            child.Initialize();
+        }
     }
 
     /// <summary>
@@ -78,6 +83,7 @@ public class SceneComponent: GUIComponent, IDisposable
     /// Draws this scene.
     /// </summary>
     /// <param name="gameTime">A snapshot of the timing values for the current frame.</param>
+    /// <remarks>Do not use Draw(SpriteBatch) from GUIComponent for consistences sake</remarks>
     public virtual void Draw(GameTime gameTime) { }
     /// <summary>
     /// Disposes of this scene.

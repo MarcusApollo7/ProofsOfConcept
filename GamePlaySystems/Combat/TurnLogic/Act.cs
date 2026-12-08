@@ -5,7 +5,7 @@ using System;
 
 using TheUnbornQueen.GamePlaySystems.Graphics;
 using TheUnbornQueen.GamePlaySystems.OverworldMap;
-using TheUnbornQueen.CoreSystems.Graphics.GUI;
+using TheUnbornQueen.CoreSystems;
 
 namespace TheUnbornQueen.GamePlaySystems.Combat.TurnLogic;
 
@@ -53,7 +53,7 @@ public abstract class Act
         for(int i = 0; i < TileNumber; i++)
         {
             spriteBatch.Draw(
-                GUIManager._whiteRectangle, 
+                Core.WhiteRectangle, 
                 _rectangles[i], 
                 null, 
                 ActColor * 0.4f, 

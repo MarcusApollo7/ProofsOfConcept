@@ -58,7 +58,6 @@ public class BaseGameMap: GUIComponent
 
     public BaseGameMap(Tileset tileset, int columns, int rows, GUIComponent parent, Vector2 MapScaleFactor) : base(parent, Point.Zero, MapScaleFactor)
     {
-        Name = "Map";
         _tileset = tileset;
         Columns = columns;
         Rows = rows;
@@ -225,8 +224,9 @@ public class BaseGameMap: GUIComponent
     /// Draws this tilemap using the given sprite batch.
     /// </summary>
     /// <param name="spriteBatch">The sprite batch used to draw this tilemap.</param>
-    public override void Draw(SpriteBatch spriteBatch)
+    public override RenderTarget2D Draw(SpriteBatch spriteBatch)
     {
+        GraphicsDevice.SetRenderTarget(RenderTarget);
         for (int i = 0; i < Count; i++)
         {
             TextureRegion tile = _tileset.GetTile(_tiles[i].TilesetIndex);
@@ -239,5 +239,7 @@ public class BaseGameMap: GUIComponent
             else
                 tile.Draw(spriteBatch, position, Color.White, 0.0f, Vector2.Zero, Scale, SpriteEffects.None, GameGraphicsConstants.MapDepth);
         }
+        GraphicsDevice.SetRenderTarget(null);
+        return RenderTarget;
     }
 }

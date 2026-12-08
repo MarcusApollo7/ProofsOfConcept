@@ -15,8 +15,4 @@ public class CombatScene(int ScreenWidth, int ScreenHeight, string tileMapXML): 
         BaseGameMap.FromFile(Content, tileMapXML, this, new Vector2(0.7f, 0.7f));
         
     }
-    public override void Draw(SpriteBatch spriteBatch)
-    {
-        base.Draw(spriteBatch);
-    }
 }

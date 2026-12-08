@@ -5,7 +5,6 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using TheUnbornQueen.CoreSystems.Input;
 using TheUnbornQueen.GamePlaySystems;
-using static TheUnbornQueen.CoreSystems.Core;
 
 namespace TheUnbornQueen.CoreSystems.Graphics.GUI;
 
@@ -19,7 +18,7 @@ public enum SizeMode
 
 public interface IGUIComponent
 {
-    string Name { get; set;  }
+    GraphicsDevice GraphicsDevice { get; set; }
     GUIComponent Parent { get;  }
     bool IsVisible { get; set; }
     Point LocalPosition { get; }
@@ -30,7 +29,7 @@ public interface IGUIComponent
     void Initialize();
     void Unload();
     void Update(GameTime gameTime);
-    void Draw(SpriteBatch spriteBatch);
+    RenderTarget2D Draw(SpriteBatch spriteBatch);
 }
 
 public delegate void OnSelectEventHandler<SelectEventArgs>(GUIComponent sender, SelectEventArgs e);
@@ -41,11 +40,8 @@ public class SelectEventArgs(string message) : EventArgs
 
 public abstract class GUIComponent: IGUIComponent
 {
-    public string Name { get; set;  }
-    /// <summary>
-    /// Gets the Parent of the GUIComponent
-    /// </summary>
     public GUIComponent Parent { get; private set; }
+    public GraphicsDevice GraphicsDevice { get; set; }
     /// <summary>
     /// Gets or sets if the GUIComponent is visible
     /// </summary>
@@ -62,7 +58,7 @@ public abstract class GUIComponent: IGUIComponent
     /// <summary>
     /// Gets or sets the AbsoluteSize of the Component in pixels
     /// </summary>
-    public Point AbsoluteSize { get; protected set; } = new(ScreenWidth, ScreenHeight);
+    public Point AbsoluteSize { get; protected set; } = new(Core.ScreenWidth, Core.ScreenHeight);
     private SizeMode _sizeMode;
     /// <summary>
     /// Gets or sets how the component determines its size.
@@ -80,7 +76,6 @@ public abstract class GUIComponent: IGUIComponent
             if (SizeMode == SizeMode.RelativeToParent)
             {
                 Point parentSize = Parent?.Rectangle.Size ?? AbsoluteSize;
-                Debug.WriteLine(new Rectangle(parentPOS.X + LocalPosition.X, parentPOS.Y + LocalPosition.Y, (int)(SizeRelativetoParent.X * parentSize.X), (int)(SizeRelativetoParent.Y * parentSize.Y)));
                 return new(parentPOS.X + LocalPosition.X, parentPOS.Y + LocalPosition.Y, (int)(SizeRelativetoParent.X * parentSize.X), (int)(SizeRelativetoParent.Y * parentSize.Y));
             }
 
@@ -101,13 +96,34 @@ public abstract class GUIComponent: IGUIComponent
     /// The List of the children of the GUIComponent
     /// </summary>
     public List<GUIComponent> Children { get; } = [];
+    /// <summary>
+    /// Gets or sets the background color.
+    /// </summary>
+    public Color BackgroundColor { get; set; } = Color.Black;
+    /// <summary>
+    /// Gets or sets the BackgroundOpacity
+    /// </summary>
+    /// <remarks>1 is totally opaque and 0 is totally transparent</remarks>
+    public float BackgroundOpacity { get; set; } = 1f;
+    protected RenderTarget2D RenderTarget;
     private GUIComponent() 
     {
+        GraphicsDevice = Core.GraphicsDevice;
         Sprite = null;
         Parent = null;
         LocalPosition = Point.Zero;
+        RenderTarget = new RenderTarget2D(
+            Core.GraphicsDevice,
+            Rectangle.Width,
+            Rectangle.Height,
+            false,
+            SurfaceFormat.Color,
+            DepthFormat.None,
+            0,
+            RenderTargetUsage.PreserveContents);
+        BackgroundOpacity = 1f;
     }
-    internal GUIComponent(GUIComponent parent) : base()
+    internal GUIComponent(GUIComponent parent) : this()
     {
         Parent = parent;
         Parent?.AddChild(this);
@@ -151,7 +167,8 @@ public abstract class GUIComponent: IGUIComponent
     /// </summary>
     public virtual void Initialize()
     {
-        foreach(GUIComponent child in Children)
+        
+        foreach (GUIComponent child in Children)
         {
             child.Initialize();
         }
@@ -183,14 +200,79 @@ public abstract class GUIComponent: IGUIComponent
     /// Draws the component and all children using the given SpriteBatch
     /// </summary>
     /// <param name="spriteBatch"></param>
-    public virtual void Draw(SpriteBatch spriteBatch)
+    public virtual RenderTarget2D Draw(SpriteBatch spriteBatch)
     {
-        if (!IsVisible) return;
-        Sprite?.Draw(spriteBatch, Rectangle.Location.ToVector2());
+        if (!IsVisible) return null;
+
+        EnsureRenderTarget();
+
+        RenderTargetBinding[] previousTargets = GraphicsDevice.GetRenderTargets();
+        RenderTarget2D previousTarget = previousTargets.Length > 0
+            ? previousTargets[0].RenderTarget as RenderTarget2D
+            : null;
+
+        GraphicsDevice.SetRenderTarget(RenderTarget);
+        GraphicsDevice.Clear(Color.Transparent);
+
+        spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend);
+        if (Sprite != null)
+        {
+            Sprite.LayerDepth = 0;
+            Sprite.Draw(spriteBatch, Vector2.Zero);
+        }
+
+        spriteBatch.Draw(
+            Core.WhiteRectangle,
+            new Rectangle(Point.Zero, new Point(RenderTarget.Width, RenderTarget.Height)),
+            null,
+            BackgroundColor * BackgroundOpacity,
+            0f,
+            Vector2.Zero,
+            SpriteEffects.None,
+            0.1f);
+        spriteBatch.End();
+
         foreach (GUIComponent child in Children)
         {
-            child.Draw(spriteBatch);
+            RenderTarget2D childTarget = child.Draw(spriteBatch);
+            if (childTarget == null) continue;
+
+            GraphicsDevice.SetRenderTarget(RenderTarget);
+            spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend);
+            spriteBatch.Draw(
+                childTarget,
+                new Rectangle(child.LocalPosition, new Point(childTarget.Width, childTarget.Height)),
+                null,
+                Color.White,
+                0f,
+                Vector2.Zero,
+                SpriteEffects.None,
+                0.05f);
+            spriteBatch.End();
         }
+
+        GraphicsDevice.SetRenderTarget(previousTarget);
+        return RenderTarget;
+    }
+
+    private void EnsureRenderTarget()
+    {
+        int width = Math.Max(1, Rectangle.Width);
+        int height = Math.Max(1, Rectangle.Height);
+
+        if (RenderTarget != null && RenderTarget.Width == width && RenderTarget.Height == height)
+            return;
+
+        RenderTarget?.Dispose();
+        RenderTarget = new RenderTarget2D(
+            GraphicsDevice,
+            width,
+            height,
+            false,
+            SurfaceFormat.Color,
+            DepthFormat.None,
+            0,
+            RenderTargetUsage.PreserveContents);
     }
     public SizeMode ChangeSizeMode(SizeMode sizeMode)
     {
@@ -203,7 +285,7 @@ public abstract class GUIComponent: IGUIComponent
             if (sizeMode == SizeMode.RelativeToParent)
             {
                 // Take AbsoluteSize and relativize it
-                SizeRelativetoParent = (Rectangle.Size / Parent?.Rectangle.Size ?? new(ScreenWidth, ScreenHeight)).ToVector2();
+                SizeRelativetoParent = (Rectangle.Size / Parent?.Rectangle.Size ?? new(Core.ScreenWidth, Core.ScreenHeight)).ToVector2();
             }
             else if (sizeMode == SizeMode.Absolute)
             {
