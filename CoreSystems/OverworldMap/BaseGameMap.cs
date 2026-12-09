@@ -28,7 +28,9 @@ public class BaseGameMap: GUIComponent
         public int XPos = X;
         public int YPos = Y;
         public int TilesetIndex = tilesetindex;
-        public Rectangle Rectangle = new(new Point((int)(X * map.TileWidth), (int)(Y * map.TileHeight)) + map.LocalPosition, new Point((int)map.TileWidth, (int)map.TileHeight));
+        public Rectangle Rectangle => new(
+            new Point((int)(XPos * map.TileWidth), (int)(YPos * map.TileHeight)) + map.Rectangle.Location,
+            new Point((int)map.TileWidth, (int)map.TileHeight));
         public bool Hovered => Rectangle.Contains(Core.Input.Mouse.Position);
     }
     private readonly Tileset _tileset;
@@ -46,7 +48,9 @@ public class BaseGameMap: GUIComponent
     /// Gets or sets the number of tiles
     /// </summary>
     public int Count { get; set; }
-    private Vector2 Scale => ((Parent.Rectangle.Size / new Point(Columns, Rows)).ToVector2() / new Vector2(_tileset.TileWidth, _tileset.TileHeight) * SizeRelativetoParent);
+    private Vector2 Scale => new(
+                    Rectangle.Width / ((float)Columns * _tileset.TileWidth),
+                    Rectangle.Height / ((float)Rows * _tileset.TileHeight));
     /// <summary>
     /// Gets the width, in pixels, each tile is drawn at.
     /// </summary>
@@ -224,22 +228,22 @@ public class BaseGameMap: GUIComponent
     /// Draws this tilemap using the given sprite batch.
     /// </summary>
     /// <param name="spriteBatch">The sprite batch used to draw this tilemap.</param>
-    public override RenderTarget2D Draw(SpriteBatch spriteBatch)
+    protected override void DrawContent(SpriteBatch spriteBatch)
     {
-        GraphicsDevice.SetRenderTarget(RenderTarget);
+        spriteBatch.Begin();
+
         for (int i = 0; i < Count; i++)
         {
             TextureRegion tile = _tileset.GetTile(_tiles[i].TilesetIndex);
-
             int x = i % Columns;
             int y = i / Columns;
-            Vector2 position = new Vector2(x * TileWidth, y * TileHeight) + LocalPosition.ToVector2();
-            if (_tiles[i].Hovered == true)
-                tile.Draw(spriteBatch, position, Color.Green, 0.0f, Vector2.Zero, Scale, SpriteEffects.None, GameGraphicsConstants.MapDepth);
-            else
-                tile.Draw(spriteBatch, position, Color.White, 0.0f, Vector2.Zero, Scale, SpriteEffects.None, GameGraphicsConstants.MapDepth);
+            Vector2 position = new(x * TileWidth, y * TileHeight);
+            Color color = _tiles[i].Hovered ? Color.Green : Color.White;
+
+            tile.Draw(spriteBatch, position, color, 0f, Vector2.Zero, Scale,
+                SpriteEffects.None, GameGraphicsConstants.MapDepth);
         }
-        GraphicsDevice.SetRenderTarget(null);
-        return RenderTarget;
+
+        spriteBatch.End();
     }
 }

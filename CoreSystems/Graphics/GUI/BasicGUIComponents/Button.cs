@@ -1,18 +1,19 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using System.Diagnostics;
+using System;
 
 namespace TheUnbornQueen.CoreSystems.Graphics.GUI.BasicGUIComponents;
 
 public class Button: GUIComponent
 {
-    TextBox Text;
+    private readonly TextBox _text;
+    public Action OnButtonAction { get; set; }
     public Button(GUIComponent parent, Point point, string text, SpriteFont spriteFont, int width, int height) : base(parent, point, new Point(width, height))
     {
-        Text = new TextBox(this, Point.Zero, text, spriteFont, width, height)
+        _text = new TextBox(this, Point.Zero, text, spriteFont, width, height)
         {
-            BackgroundColor = Color.White,
-            BackgroundOpacity = 0f
+            BackgroundOpacity = 0f,
+            TextAlignment = HorizontalAlignment.Center
         };
     }
 
@@ -22,12 +23,19 @@ public class Button: GUIComponent
         if (Hover())
         {
             BackgroundColor = Color.Black;
-            Text.TextColor = Color.White;
+            _text.TextColor = Color.White;
         }
         else
         {
             BackgroundColor = Color.White;
-            Text.TextColor = Color.Black;
+            _text.TextColor = Color.Black;
         }
+
+        if (OnSelect())
+            OnClick();
+    }
+    protected void OnClick()
+    {
+        OnButtonAction?.Invoke();
     }
 }

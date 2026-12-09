@@ -87,6 +87,10 @@ public class Core : Game
         // Set the window title.
         Window.Title = title;
 
+        // Allow and handle Resizing
+        Window.AllowUserResizing = true;
+        Window.ClientSizeChanged += new EventHandler<EventArgs>(Window_ClientSizeChanged);
+
         // Set the core's content manager to a reference of the base Game's
         // content manager.
         Content = base.Content;
@@ -159,7 +163,6 @@ public class Core : Game
         if (ActiveScene != next)
         {
             NextScene = next;
-            NextScene.Initialize();
         }
     }
 
@@ -184,6 +187,13 @@ public class Core : Game
         {
             ActiveScene.Initialize();
         }
+    }
+    private void Window_ClientSizeChanged(object sender, EventArgs e)
+    {
+        Graphics.PreferredBackBufferWidth = Window.ClientBounds.Width;
+        Graphics.PreferredBackBufferHeight = Window.ClientBounds.Height;
+        Graphics.ApplyChanges();
+        ActiveScene?.ResizeGUI();
     }
 }
 

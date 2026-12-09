@@ -5,33 +5,30 @@ using TheUnbornQueen.CoreSystems;
 using TheUnbornQueen.GamePlaySystems;
 using TheUnbornQueen.GamePlaySystems.Graphics.GUI;
 
-namespace TheUnbornQueen
+namespace TheUnbornQueen;
+
+public class TheUnbornQueen : Core
 {
-    public class TheUnbornQueen : Core
+    static public readonly Vector2 MapScale = new(0.7f, 0.7f);
+    public TheUnbornQueen() : base("The Unborn Queen", 1280, 720, false)
     {
         
-        public TheUnbornQueen() : base("The Unborn Queen", 1280, 720, false)
-        {
-            
-        }
-        protected override void Initialize()
-        {
-            base.Initialize();
-            ChangeScene(new MainMenuScene(1280, 720));
-        }
-        protected override void LoadContent()
-        {
-            base.LoadContent();
-        }
-        protected override void Update(GameTime gameTime)
-        {
-            base.Update(gameTime);
-        }
-        protected override void Draw(GameTime gameTime)
-        {
-            GraphicsDevice.Clear(Color.CornflowerBlue);
-
-            base.Draw(gameTime);
-        }
+    }
+    protected override void Initialize()
+    {
+        base.Initialize();
+        ChangeScene(new MainMenuScene());
+    }
+    protected override void LoadContent()
+    {
+        base.LoadContent();
+    }
+    protected override void Update(GameTime gameTime)
+    {
+        base.Update(gameTime);
+    }
+    protected override void Draw(GameTime gameTime)
+    {
+        base.Draw(gameTime);
     }
 }

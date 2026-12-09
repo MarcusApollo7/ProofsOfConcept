@@ -1,5 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Text;
@@ -22,36 +23,19 @@ public sealed class TextBox : GUIComponent
     /// </summary>
     /// <remarks>Default is White</remarks>
     public Color TextColor { get; set; } = Color.White;
+    /// <summary>
+    /// Gets or sets the horizontal alignment of the text within this box.
+    /// </summary>
+    public HorizontalAlignment TextAlignment { get; set; } = HorizontalAlignment.Left;
+    private int _scrollOffset;
     private TextOverflowMode _textOverflowMode;
-    private float LineHeight;
     private readonly List<string> _lines = [];
     public TextOverflowMode TextOverflowMode { 
         get => _textOverflowMode;
         set {
             _textOverflowMode = value;
             if (value == TextOverflowMode.Wrap)
-            {
-                Point TextSize = Font.MeasureString(Text).ToPoint();
-                if (TextSize.X <= AbsoluteSize.X && TextSize.Y <= AbsoluteSize.Y)
-                {
-                    _lines.Add(Text);
-                }
-                else
-                {
-                    string[] words = Text.Split(' ');
-                    StringBuilder line = new();
-                    foreach(string word in words)
-                    {
-                        if (Font.MeasureString(line + word).X <= AbsoluteSize.X)
-                        {
-                            if ((_lines.Count + 1) * LineHeight <= AbsoluteSize.Y)
-                            {
-                                _lines.Add((line + word).ToString());
-                            }
-                        }
-                    }
-                }
-            }
+                RenderTextLines();
         }
     }
     public TextBox(GUIComponent parent, Point position, string text, SpriteFont font, int width, int height) : base(parent, position, new Point(width, height))
@@ -59,41 +43,83 @@ public sealed class TextBox : GUIComponent
         IsVisible = true;
         Font = font;
         Text = text;
-        LineHeight = Font.MeasureString(Text).Y;
         TextOverflowMode = TextOverflowMode.Wrap;
     }
-    public override RenderTarget2D Draw(SpriteBatch spriteBatch)
+    protected override void DrawContent(SpriteBatch spriteBatch)
     {
-        base.Draw(spriteBatch);
+        float textHeight = _lines.Count * Font.LineSpacing;
+        float y = Math.Max(0f, (RenderTarget.Height - textHeight) / 2f);
+        _scrollOffset = ClampScrollOffset(_scrollOffset);
 
-        RenderTargetBinding[] previousTargets = GraphicsDevice.GetRenderTargets();
-        RenderTarget2D previousTarget = previousTargets.Length > 0
-            ? previousTargets[0].RenderTarget as RenderTarget2D
-            : null;
-
-        GraphicsDevice.SetRenderTarget(RenderTarget);
         spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend);
-        string text = string.Join("\n", _lines);
-        Vector2 textSize = Font.MeasureString(text);
-        Vector2 textPosition = (new Vector2(RenderTarget.Width, RenderTarget.Height) - textSize);
-        spriteBatch.DrawString(
-            Font,
-            text,
-            textPosition,
-            TextColor,
-            0f,
-            Vector2.Zero,
-            Vector2.One,
-            SpriteEffects.None,
-            0.2f);
+        for (int lineNum = 0; lineNum < _lines.Count; lineNum++)
+        {
+            Vector2 lineSize = Font.MeasureString(_lines[lineNum]);
+            (float x, Vector2 origin) = TextAlignment switch
+            {
+                HorizontalAlignment.Center => (RenderTarget.Width / 2f, new Vector2(lineSize.X / 2f, 0f)),
+                HorizontalAlignment.Right => (RenderTarget.Width, new Vector2(lineSize.X, 0f)),
+                _ => (0f, Vector2.Zero)
+            };
+
+            Vector2 linePosition = new(x, y + _scrollOffset * Font.LineSpacing);
+            if (RenderTarget.Height > linePosition.Y && linePosition.Y >= 0)
+                spriteBatch.DrawString(Font, _lines[lineNum], linePosition, TextColor, 0f, origin, Vector2.One, SpriteEffects.None, 0.2f);
+            y += Font.LineSpacing;
+        }
         spriteBatch.End();
-        GraphicsDevice.SetRenderTarget(previousTarget);
-        return RenderTarget;
     }
+    public override void Update(GameTime gameTime)
+    {
+        base.Update(gameTime);
+        if (Hover())
+        {
+            _scrollOffset = ClampScrollOffset(
+                _scrollOffset + Core.Input.Mouse.ScrollWheelDelta / Font.LineSpacing);
+        }
+    }
+    private int ClampScrollOffset(int scrollOffset)
+    {
+        int contentHeight = _lines.Count * Font.LineSpacing;
+        int viewportHeight = Math.Max(1, Rectangle.Height);
+        int maxScrollLines = Math.Max(
+            0,
+            (int)Math.Ceiling((contentHeight - (double)viewportHeight) / Font.LineSpacing));
+
+        return Math.Clamp(scrollOffset, -maxScrollLines, 0);
+    }
+    private void RenderTextLines()
+    {
+        _lines.Clear();
+        foreach (string paragraph in Text.Split('\n'))
+            {
+                StringBuilder line = new();
+                foreach (string word in paragraph.Split(' ', StringSplitOptions.RemoveEmptyEntries))
+                {
+                    string candidate = line.Length == 0 ? word : $"{line} {word}";
+                    if (line.Length > 0 && Font.MeasureString(candidate).X > AbsoluteSize.X)
+                    {
+                        _lines.Add(line.ToString());
+                        line.Clear();
+                        line.Append(word);
+                    }
+                    else
+                    {
+                        line.Clear();
+                        line.Append(candidate);
+                    }
+                }
+                if (line.Length > 0)
+                {
+                    _lines.Add(line.ToString());
+                }
+            }
+        }
 }
 
 public enum TextOverflowMode
 {
-    Wrap,
-    AdjustSize
+    Wrap
 }
+
+

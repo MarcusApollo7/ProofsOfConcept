@@ -1,5 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 using System.Diagnostics;
 using TheUnbornQueen.CoreSystems;
 using TheUnbornQueen.CoreSystems.Graphics.GUI;
@@ -7,10 +8,10 @@ using TheUnbornQueen.CoreSystems.Graphics.GUI.BasicGUIComponents;
 
 namespace TheUnbornQueen.GamePlaySystems.Graphics.GUI;
 
-internal class MainMenuScene(int ScreenWidth, int ScreenHeight) : SceneComponent(ScreenWidth, ScreenHeight)
+internal class MainMenuScene() : SceneComponent()
 {
     SpriteFont DisplayFont;
-    const string TitleText = "THE UNBORN QUEEN";
+    const string TitleText = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.";
     TextBox TitleBox;
     const string CombatButtonText = "I AM A BUTTON";
     Button CombatButton;
@@ -26,17 +27,24 @@ internal class MainMenuScene(int ScreenWidth, int ScreenHeight) : SceneComponent
         // Load Font
         DisplayFont = Content.Load<SpriteFont>("Fonts/Roboto-Regular");
 
-        // Create Title TextBox
         Point titleSize = DisplayFont.MeasureString(TitleText).ToPoint();
-        TitleBox = new(this, Point.Zero, TitleText, DisplayFont, titleSize.X, titleSize.Y);
-        TitleBox.MoveToPositionRelativeToParent(0.5f, 0.25f);
-        TitleBox.BackgroundOpacity = 0f;
+        int titleWidth = Math.Min(titleSize.X, Core.ScreenWidth);
+        TitleBox = new(this, Point.Zero, TitleText, DisplayFont, (int)(Core.ScreenWidth * .4f), titleSize.Y * 2)
+        {
+            TextAlignment = HorizontalAlignment.Center,
+            AlignmentToParentX = HorizontalAlignment.Center
+        };
+        TitleBox.MoveToPositionRelativeToParent(.5f, 0.25f);
         // Create Buttons
         // Create Button to enter combat
         Point CombatButtonSize = DisplayFont.MeasureString(CombatButtonText).ToPoint();
-        CombatButton = new(this, Point.Zero, CombatButtonText, DisplayFont, CombatButtonSize.X, CombatButtonSize.Y);
+        CombatButton = new(this, Point.Zero, CombatButtonText, DisplayFont, CombatButtonSize.X, CombatButtonSize.Y)
+        {
+            AlignmentToParentX = HorizontalAlignment.Center,
+            AlignmentToParentY = VerticalAlignment.Center
+        };
         CombatButton.MoveToPositionRelativeToParent(.25f, .75f);
-        Debug.WriteLine(CombatButton.Rectangle.Center);
+        CombatButton.OnButtonAction = () => Core.ChangeScene(new CombatScene("tilemap-walk-definition.xml", TheUnbornQueen.MapScale.X, TheUnbornQueen.MapScale.Y));
     }
     public override void Draw(GameTime gameTime)
     {

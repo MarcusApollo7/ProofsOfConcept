@@ -26,11 +26,7 @@ public class SceneComponent: GUIComponent, IDisposable
             return new(0, 0, AbsoluteSize.X, AbsoluteSize.Y);
         }
     }
-    private SceneComponent() : base(null, Point.Zero, new Point(Core.ScreenWidth, Core.ScreenHeight))
-    {
-
-    }
-    public SceneComponent(int width, int height) : this()
+    public SceneComponent() : base(null, Point.Zero, new Point(Core.ScreenWidth, Core.ScreenHeight))
     {
         // Create a content manager for the scene
         Content = new ContentManager(Core.Content.ServiceProvider);
@@ -39,7 +35,7 @@ public class SceneComponent: GUIComponent, IDisposable
         // for the game's content.
         Content.RootDirectory = Core.Content.RootDirectory;
         SizeMode = SizeMode.Absolute;
-        AbsoluteSize = new(width, height);
+        AbsoluteSize = new(Core.ScreenWidth, Core.ScreenHeight);
         IsVisible = true;
     }
     // Finalizer, called when object is cleaned up by garbage collector.
@@ -114,5 +110,10 @@ public class SceneComponent: GUIComponent, IDisposable
             Content.Dispose();
         }
         IsDisposed = true;
+    }
+    public override void ResizeGUI()
+    {
+        AbsoluteSize = new(Core.ScreenWidth, Core.ScreenHeight);
+        base.ResizeGUI();
     }
 }

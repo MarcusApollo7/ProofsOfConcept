@@ -2,9 +2,7 @@
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using TheUnbornQueen.CoreSystems.Input;
-using TheUnbornQueen.GamePlaySystems;
 
 namespace TheUnbornQueen.CoreSystems.Graphics.GUI;
 
@@ -14,6 +12,19 @@ public enum SizeMode
     Absolute,
     RelativeToParent,
     Undefined
+}
+
+public enum HorizontalAlignment
+{
+    Left,
+    Center,
+    Right
+}
+public enum VerticalAlignment
+{
+    Top,
+    Center,
+    Bottom
 }
 
 public interface IGUIComponent
@@ -29,7 +40,6 @@ public interface IGUIComponent
     void Initialize();
     void Unload();
     void Update(GameTime gameTime);
-    void OnSelect();
     RenderTarget2D Draw(SpriteBatch spriteBatch);
 }
 
@@ -54,9 +64,18 @@ public abstract class GUIComponent: IGUIComponent
     /// </summary>
     public bool IsVisible { get; set; } = true;
     /// <summary>
-    /// Position in pixels relative to the Parent component
+    /// Position in pixels relative to the center of the parent component
     /// </summary>
     public Point LocalPosition { get; protected set;  }
+    private Vector2? _positionRelativeToParent;
+    /// <summary>
+    /// Gets or sets the Alignment in the x direction
+    /// </summary>
+    public HorizontalAlignment AlignmentToParentX { get; set; } = HorizontalAlignment.Left;
+    /// <summary>
+    /// Gets or sets the Alignment in the y direction
+    /// </summary>
+    public VerticalAlignment AlignmentToParentY { get; set; } = VerticalAlignment.Top;
     /// <summary>
     /// Size relative to the parent's size
     /// </summary>
@@ -75,29 +94,49 @@ public abstract class GUIComponent: IGUIComponent
     /// <summary>
     /// The Rectangle occupied by the GUIComponent
     /// </summary>
-    public virtual Rectangle Rectangle  
+    public virtual Rectangle Rectangle
     {
         get
         {
-            Point parentPOS = Parent?.Rectangle.Location ?? Point.Zero;
-            Point originOffset = Origin.ToPoint();
-            Point componentPosition = new(
-                parentPOS.X + LocalPosition.X - originOffset.X,
-                parentPOS.Y + LocalPosition.Y - originOffset.Y);
-            if (SizeMode == SizeMode.RelativeToParent)
-            {
-                Point parentSize = Parent?.Rectangle.Size ?? new Point(1, 1);
-                return new(componentPosition.X, componentPosition.Y, (int)(SizeRelativetoParent.X * parentSize.X), (int)(SizeRelativetoParent.Y * parentSize.Y));
-            }
+            Point parentLocation = Parent?.Rectangle.Location ?? Point.Zero;
+            Point parentSize = Parent?.Rectangle.Size ?? Point.Zero;
 
-            else if (SizeMode == SizeMode.Absolute)
+            int width = SizeMode switch
             {
-                return new(componentPosition.X, componentPosition.Y, AbsoluteSize.X, AbsoluteSize.Y);
-            }
-                
-            else
-                return new();
-        } 
+                SizeMode.Absolute => AbsoluteSize.X,
+                SizeMode.RelativeToParent => (int)(SizeRelativetoParent.X * parentSize.X),
+                _ => 0
+            };
+
+            int height = SizeMode switch
+            {
+                SizeMode.Absolute => AbsoluteSize.Y,
+                SizeMode.RelativeToParent => (int)(SizeRelativetoParent.Y * parentSize.Y),
+                _ => 0
+            };
+
+            int x = AlignmentToParentX switch
+            {
+                HorizontalAlignment.Left => 0,
+                HorizontalAlignment.Center => (parentSize.X - width) / 2,
+                HorizontalAlignment.Right => parentSize.X - width,
+                _ => 0
+            };
+
+            int y = AlignmentToParentY switch
+            {
+                VerticalAlignment.Top => 0,
+                VerticalAlignment.Center => (parentSize.Y - height) / 2,
+                VerticalAlignment.Bottom => parentSize.Y - height,
+                _ => 0
+            };
+
+            return new(
+                parentLocation.X + x + LocalPosition.X,
+                parentLocation.Y + y + LocalPosition.Y,
+                width,
+                height);
+        }
     }
     /// <summary>
     /// The Gets or Sets the Sprite that forms the background for the GUIComponent
@@ -109,23 +148,6 @@ public abstract class GUIComponent: IGUIComponent
         protected set
         {
             _sprite = value;
-            if (_sprite != null)
-            {
-                _sprite.Origin = _componentOrigin;
-            }
-        }
-    }
-    private Vector2 _componentOrigin;
-    public Vector2 Origin
-    {
-        get => _componentOrigin;
-        set
-        {
-            _componentOrigin = value;
-            if (Sprite != null)
-            {
-                Sprite.Origin = value;
-            }
         }
     }
     /// <summary>
@@ -149,7 +171,6 @@ public abstract class GUIComponent: IGUIComponent
         Parent = null;
         LocalPosition = Point.Zero;
         AbsoluteSize = new Point(1, 1);
-        CenterOrigin();
         RenderTarget = new RenderTarget2D(
             Core.GraphicsDevice,
             Rectangle.Width,
@@ -175,8 +196,8 @@ public abstract class GUIComponent: IGUIComponent
     public GUIComponent(GUIComponent parent, Point position, Vector2 scale) : this(parent)
     {
         LocalPosition = position;
-        SizeRelativetoParent = scale;
         SizeMode = SizeMode.RelativeToParent;
+        SizeRelativetoParent = scale;
     }
     /// <summary>
     /// Constructor for absolutely sized Component
@@ -204,7 +225,6 @@ public abstract class GUIComponent: IGUIComponent
     /// </summary>
     public virtual void Initialize()
     {
-        
         foreach (GUIComponent child in Children)
         {
             child.Initialize();
@@ -234,9 +254,9 @@ public abstract class GUIComponent: IGUIComponent
         }
     }
     /// <summary>
-    /// Draws the component and all children using the given SpriteBatch
+    /// Renders the component background, its custom content, and its children to its render target.
     /// </summary>
-    /// <param name="spriteBatch"></param>
+    /// <param name="spriteBatch">The sprite batch used for rendering.</param>
     public virtual RenderTarget2D Draw(SpriteBatch spriteBatch)
     {
         if (!IsVisible) return null;
@@ -248,6 +268,7 @@ public abstract class GUIComponent: IGUIComponent
             ? previousTargets[0].RenderTarget as RenderTarget2D
             : null;
 
+        // Render the component's background and content before compositing its children.
         GraphicsDevice.SetRenderTarget(RenderTarget);
         GraphicsDevice.Clear(Color.Transparent);
 
@@ -269,6 +290,8 @@ public abstract class GUIComponent: IGUIComponent
             0.1f);
         spriteBatch.End();
 
+        DrawContent(spriteBatch);
+
         foreach (GUIComponent child in Children)
         {
             RenderTarget2D childTarget = child.Draw(spriteBatch);
@@ -276,13 +299,16 @@ public abstract class GUIComponent: IGUIComponent
 
             GraphicsDevice.SetRenderTarget(RenderTarget);
             spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend);
+            // LocalPosition offsets the child center from this component's center.
+            Point childCenter = new(RenderTarget.Width / 2, RenderTarget.Height / 2);
+            Point childTopLeft = child.Rectangle.Location - Rectangle.Location;
             spriteBatch.Draw(
                 childTarget,
-                new Rectangle(child.LocalPosition, new Point(childTarget.Width, childTarget.Height)),
+                new Rectangle(childTopLeft, new Point(childTarget.Width, childTarget.Height)),
                 null,
                 Color.White,
                 0f,
-                child.Origin,
+                Vector2.Zero,
                 SpriteEffects.None,
                 0.05f);
             spriteBatch.End();
@@ -291,21 +317,66 @@ public abstract class GUIComponent: IGUIComponent
         GraphicsDevice.SetRenderTarget(previousTarget);
         return RenderTarget;
     }
-    public void OnSelect()
+    /// <summary>
+    /// Draws component-specific content after the background and before child components.
+    /// The component's render target is active when this method is called.
+    /// </summary>
+    /// <param name="spriteBatch">The sprite batch used for rendering.</param>
+    protected virtual void DrawContent(SpriteBatch spriteBatch)
     {
-        foreach(GUIComponent child in Children)
-        {
-            child.OnSelect();
-        }
+
     }
-    private void CenterOrigin()
+    protected bool OnSelect()
     {
-        Origin = new Vector2(Rectangle.Width / 2f, Rectangle.Height / 2f);
+        if (Hover() && Core.Input.Mouse.WasButtonJustPressed(MouseButton.Left))
+            return true;
+        else
+            return false;
     }
+    /// <summary>
+    /// Moves the Component to relative to its parent
+    /// </summary>
+    /// <param name="xPos">The x position the AlignmentAnchor is place relative to the parent</param>
+    /// <param name="yPos">The y position the AlignmentAnchor is place relative to the parent</param>
+    /// <exception cref="InvalidOperationException"></exception>
+    /// <exception cref="ArgumentOutOfRangeException"></exception>
     public void MoveToPositionRelativeToParent(float xPos, float yPos)
     {
-        CenterOrigin();
-        LocalPosition = (Parent.Rectangle.Size.ToVector2() * new Vector2(xPos, yPos)).ToPoint();
+        if (Parent == null)
+        {
+            throw new InvalidOperationException("The component must have a parent.");
+        }
+
+        _positionRelativeToParent = new(xPos, yPos);
+        UpdatePositionFromRelativeCoordinates();
+    }
+    private void UpdatePositionFromRelativeCoordinates()
+    {
+        if (_positionRelativeToParent is not Vector2 relativePosition || Parent == null)
+        {
+            return;
+        }
+
+        Point parentSize = Parent.Rectangle.Size;
+        float anchorX = AlignmentToParentX switch
+        {
+            HorizontalAlignment.Left => 0f,
+            HorizontalAlignment.Center => 0.5f,
+            HorizontalAlignment.Right => 1f,
+            _ => throw new ArgumentOutOfRangeException()
+        };
+
+        float anchorY = AlignmentToParentY switch
+        {
+            VerticalAlignment.Top => 0f,
+            VerticalAlignment.Center => 0.5f,
+            VerticalAlignment.Bottom => 1f,
+            _ => throw new ArgumentOutOfRangeException()
+        };
+
+        LocalPosition = new(
+            (int)MathF.Round((relativePosition.X - anchorX) * parentSize.X),
+            (int)MathF.Round((relativePosition.Y - anchorY) * parentSize.Y));
     }
     private void EnsureRenderTarget()
     {
@@ -353,5 +424,13 @@ public abstract class GUIComponent: IGUIComponent
             return true;
         else
             return false;
+    }
+    public virtual void ResizeGUI()
+    {
+        UpdatePositionFromRelativeCoordinates();
+        foreach (GUIComponent child in Children)
+        {
+            child.ResizeGUI();
+        }
     }
 }
