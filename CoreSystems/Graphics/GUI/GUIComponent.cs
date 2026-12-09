@@ -29,6 +29,7 @@ public interface IGUIComponent
     void Initialize();
     void Unload();
     void Update(GameTime gameTime);
+    void OnSelect();
     RenderTarget2D Draw(SpriteBatch spriteBatch);
 }
 
@@ -40,7 +41,13 @@ public class SelectEventArgs(string message) : EventArgs
 
 public abstract class GUIComponent: IGUIComponent
 {
+    /// <summary>
+    /// Gets the Parent Component of this component
+    /// </summary>
     public GUIComponent Parent { get; private set; }
+    /// <summary>
+    /// Gets or sets the GraphicsDevice used to render this component
+    /// </summary>
     public GraphicsDevice GraphicsDevice { get; set; }
     /// <summary>
     /// Gets or sets if the GUIComponent is visible
@@ -58,7 +65,7 @@ public abstract class GUIComponent: IGUIComponent
     /// <summary>
     /// Gets or sets the AbsoluteSize of the Component in pixels
     /// </summary>
-    public Point AbsoluteSize { get; protected set; } = new(Core.ScreenWidth, Core.ScreenHeight);
+    public Point AbsoluteSize { get; protected set; }
     private SizeMode _sizeMode;
     /// <summary>
     /// Gets or sets how the component determines its size.
@@ -73,15 +80,19 @@ public abstract class GUIComponent: IGUIComponent
         get
         {
             Point parentPOS = Parent?.Rectangle.Location ?? Point.Zero;
+            Point originOffset = Origin.ToPoint();
+            Point componentPosition = new(
+                parentPOS.X + LocalPosition.X - originOffset.X,
+                parentPOS.Y + LocalPosition.Y - originOffset.Y);
             if (SizeMode == SizeMode.RelativeToParent)
             {
-                Point parentSize = Parent?.Rectangle.Size ?? AbsoluteSize;
-                return new(parentPOS.X + LocalPosition.X, parentPOS.Y + LocalPosition.Y, (int)(SizeRelativetoParent.X * parentSize.X), (int)(SizeRelativetoParent.Y * parentSize.Y));
+                Point parentSize = Parent?.Rectangle.Size ?? new Point(1, 1);
+                return new(componentPosition.X, componentPosition.Y, (int)(SizeRelativetoParent.X * parentSize.X), (int)(SizeRelativetoParent.Y * parentSize.Y));
             }
 
             else if (SizeMode == SizeMode.Absolute)
             {
-                return new(parentPOS.X + LocalPosition.X, parentPOS.Y + LocalPosition.Y, AbsoluteSize.X, AbsoluteSize.Y);
+                return new(componentPosition.X, componentPosition.Y, AbsoluteSize.X, AbsoluteSize.Y);
             }
                 
             else
@@ -91,7 +102,32 @@ public abstract class GUIComponent: IGUIComponent
     /// <summary>
     /// The Gets or Sets the Sprite that forms the background for the GUIComponent
     /// </summary>
-    public Sprite Sprite { get; protected set; }
+    private Sprite _sprite;
+    public Sprite Sprite
+    {
+        get => _sprite;
+        protected set
+        {
+            _sprite = value;
+            if (_sprite != null)
+            {
+                _sprite.Origin = _componentOrigin;
+            }
+        }
+    }
+    private Vector2 _componentOrigin;
+    public Vector2 Origin
+    {
+        get => _componentOrigin;
+        set
+        {
+            _componentOrigin = value;
+            if (Sprite != null)
+            {
+                Sprite.Origin = value;
+            }
+        }
+    }
     /// <summary>
     /// The List of the children of the GUIComponent
     /// </summary>
@@ -112,6 +148,8 @@ public abstract class GUIComponent: IGUIComponent
         Sprite = null;
         Parent = null;
         LocalPosition = Point.Zero;
+        AbsoluteSize = new Point(1, 1);
+        CenterOrigin();
         RenderTarget = new RenderTarget2D(
             Core.GraphicsDevice,
             Rectangle.Width,
@@ -127,7 +165,6 @@ public abstract class GUIComponent: IGUIComponent
     {
         Parent = parent;
         Parent?.AddChild(this);
-        OnSelect += SceneManager._inputHandler.SubscribeToSelect;
     }
     /// <summary>
     /// Constructor for a relatively sized Component 
@@ -138,8 +175,8 @@ public abstract class GUIComponent: IGUIComponent
     public GUIComponent(GUIComponent parent, Point position, Vector2 scale) : this(parent)
     {
         LocalPosition = position;
-        SizeMode = SizeMode.RelativeToParent;
         SizeRelativetoParent = scale;
+        SizeMode = SizeMode.RelativeToParent;
     }
     /// <summary>
     /// Constructor for absolutely sized Component
@@ -245,7 +282,7 @@ public abstract class GUIComponent: IGUIComponent
                 null,
                 Color.White,
                 0f,
-                Vector2.Zero,
+                child.Origin,
                 SpriteEffects.None,
                 0.05f);
             spriteBatch.End();
@@ -254,7 +291,22 @@ public abstract class GUIComponent: IGUIComponent
         GraphicsDevice.SetRenderTarget(previousTarget);
         return RenderTarget;
     }
-
+    public void OnSelect()
+    {
+        foreach(GUIComponent child in Children)
+        {
+            child.OnSelect();
+        }
+    }
+    private void CenterOrigin()
+    {
+        Origin = new Vector2(Rectangle.Width / 2f, Rectangle.Height / 2f);
+    }
+    public void MoveToPositionRelativeToParent(float xPos, float yPos)
+    {
+        CenterOrigin();
+        LocalPosition = (Parent.Rectangle.Size.ToVector2() * new Vector2(xPos, yPos)).ToPoint();
+    }
     private void EnsureRenderTarget()
     {
         int width = Math.Max(1, Rectangle.Width);
@@ -274,7 +326,7 @@ public abstract class GUIComponent: IGUIComponent
             0,
             RenderTargetUsage.PreserveContents);
     }
-    public SizeMode ChangeSizeMode(SizeMode sizeMode)
+    private SizeMode ChangeSizeMode(SizeMode sizeMode)
     {
         if (SizeMode == sizeMode)
         {
@@ -293,15 +345,6 @@ public abstract class GUIComponent: IGUIComponent
 
             }
             return sizeMode;
-        }
-    }
-    protected event OnSelectEventHandler<SelectEventArgs> OnSelect;
-    protected virtual void Select()
-    {
-        if (Rectangle.Contains(Core.Input.Mouse.Position) && Core.Input.Mouse.WasButtonJustPressed(MouseButton.Left))
-        {
-            SelectEventArgs args = new("Hello");
-            OnSelect?.Invoke(this, args);
         }
     }
     protected virtual bool Hover()

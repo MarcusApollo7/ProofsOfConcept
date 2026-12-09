@@ -53,8 +53,7 @@ public class Core : Game
     /// The height of the screen in pixels
     /// </summary>
     public static int ScreenHeight => GraphicsDevice.Viewport.Height;
-
-    public static Texture2D WhiteRectangle;
+    internal static Texture2D WhiteRectangle;
     private static SceneComponent ActiveScene;
 
     private static SceneComponent NextScene;

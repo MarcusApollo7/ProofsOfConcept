@@ -9,7 +9,7 @@ namespace TheUnbornQueen
 {
     public class TheUnbornQueen : Core
     {
-        protected Vector2 Scale;
+        
         public TheUnbornQueen() : base("The Unborn Queen", 1280, 720, false)
         {
             
