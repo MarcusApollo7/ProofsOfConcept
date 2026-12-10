@@ -9,7 +9,6 @@ namespace TheUnbornQueen.GamePlaySystems.Graphics.GUI;
 
 internal class MainMenuScene() : SceneComponent()
 {
-    SpriteFont DisplayFont;
     const string TitleText = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.";
     TextBox TitleBox;
     const string CombatButtonText = "I AM A BUTTON";
@@ -28,20 +27,22 @@ internal class MainMenuScene() : SceneComponent()
 
         Point titleSize = DisplayFont.MeasureString(TitleText).ToPoint();
         int titleWidth = Math.Min(titleSize.X, Core.ScreenWidth);
-        TitleBox = new(this, Point.Zero, TitleText, DisplayFont, (int)(Core.ScreenWidth * .4f), titleSize.Y * 2)
+        TitleBox = new(0, 0, TitleText, DisplayFont, (int)(Core.ScreenWidth * .4f), titleSize.Y * 2)
         {
             TextAlignment = HorizontalAlignment.Center,
             AlignmentToParentX = HorizontalAlignment.Center
         };
+        AddChild(TitleBox);
         TitleBox.MoveToPositionRelativeToParent(.5f, 0.25f);
         // Create Buttons
         // Create Button to enter combat
         Point CombatButtonSize = DisplayFont.MeasureString(CombatButtonText).ToPoint();
-        CombatButton = new(this, Point.Zero, CombatButtonText, DisplayFont, CombatButtonSize.X, CombatButtonSize.Y)
+        CombatButton = new(0, 0, CombatButtonText, DisplayFont, CombatButtonSize.X, CombatButtonSize.Y)
         {
             AlignmentToParentX = HorizontalAlignment.Center,
             AlignmentToParentY = VerticalAlignment.Center
         };
+        AddChild(CombatButton);
         CombatButton.MoveToPositionRelativeToParent(.25f, .75f);
         CombatButton.OnButtonAction = () => Core.ChangeScene(new CombatScene("tilemap-walk-definition.xml", "atlas.xml", TheUnbornQueen.MapScale.X, TheUnbornQueen.MapScale.Y));
     }

@@ -8,13 +8,14 @@ public class Button: GUIComponent
 {
     private readonly TextBox _text;
     public Action OnButtonAction { get; set; }
-    public Button(GUIComponent parent, Point point, string text, SpriteFont spriteFont, int width, int height) : base(parent, point, new Point(width, height))
+    public Button(int xpos, int ypos, string text, SpriteFont spriteFont, int width, int height) : base(xpos, ypos, width, height)
     {
-        _text = new TextBox(this, Point.Zero, text, spriteFont, width, height)
+        _text = new TextBox(0, 0, text, spriteFont, width, height)
         {
             BackgroundOpacity = 0f,
             TextAlignment = HorizontalAlignment.Center
         };
+        AddChild(_text);
     }
 
     public override void Update(GameTime gameTime)

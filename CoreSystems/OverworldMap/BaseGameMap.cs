@@ -59,7 +59,7 @@ public class BaseGameMap: GUIComponent
     /// </summary>
     public float TileHeight => _tileset.TileHeight * Scale.Y;
 
-    public BaseGameMap(Tileset tileset, int columns, int rows, GUIComponent parent, Vector2 MapScaleFactor) : base(parent, Point.Zero, MapScaleFactor)
+    public BaseGameMap(Tileset tileset, int columns, int rows, float xscale, float yscale) : base(0, 0, xscale, yscale)
     {
         _tileset = tileset;
         Columns = columns;
@@ -195,7 +195,7 @@ public class BaseGameMap: GUIComponent
                 int columnCount = rows[0].Split(" ", StringSplitOptions.RemoveEmptyEntries).Length;
 
                 // Create the tilemap
-                BaseGameMap tilemap = new(tileset, columnCount, rows.Length, parent, MapScaleDims);
+                BaseGameMap tilemap = new(tileset, columnCount, rows.Length, MapScaleDims.X, MapScaleDims.Y);
 
                 // Process each row
                 for (int row = 0; row < rows.Length; row++)

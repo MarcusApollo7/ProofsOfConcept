@@ -16,12 +16,11 @@ public class BaseCharacter: ISelectable
         Name = name;
         Sprite = sprite;
     }
-    public bool OnSelect()
+    public event SelectEventHandler<SelectEventArgs> SelectHandler;
+    public void OnSelect()
     {
         if (Sprite.OnSelect())
-            return true;
-        else
-            return false;
+            SelectHandler?.Invoke(this, new("HELLO"));
     }
     public void MoveCharacter(int x, int y)
     {

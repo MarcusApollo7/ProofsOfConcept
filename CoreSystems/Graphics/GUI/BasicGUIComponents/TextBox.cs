@@ -36,7 +36,7 @@ public sealed class TextBox : GUIComponent
                 RenderTextLines();
         }
     }
-    public TextBox(GUIComponent parent, Point position, string text, SpriteFont font, int width, int height) : base(parent, position, new Point(width, height))
+    public TextBox(int xpos, int ypos, string text, SpriteFont font, int width, int height) : base(xpos, ypos, width, height)
     {
         IsVisible = true;
         Font = font;

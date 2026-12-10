@@ -12,9 +12,10 @@ public class SpriteComponent: GUIComponent
     public AnimatedSprite AnimatedSprite;
     public bool Initialized { get; private set; } = false;
     public BaseGameMap Map { get; }
-    public SpriteComponent(AnimatedSprite sprite, BaseGameMap map) : base(map)
+    public SpriteComponent(AnimatedSprite sprite, BaseGameMap map)
     {
         Map = map;
+        Map.AddChild(this);
         AnimatedSprite = sprite;
         IsVisible = true;
         SizeMode = SizeMode.Absolute;

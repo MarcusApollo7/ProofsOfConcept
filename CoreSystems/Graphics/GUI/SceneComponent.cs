@@ -1,5 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
+using Microsoft.Xna.Framework.Graphics;
 using System;
 using TheUnbornQueen.CoreSystems.Input;
 
@@ -14,6 +15,10 @@ public class SceneComponent: GUIComponent, IDisposable
     /// Assets loaded through this ContentManager will be automatically unloaded when this scene ends.
     /// </remarks>
     public override ContentManager Content { get; set; }
+    /// <summary>
+    /// Gets or Sets the spritefont used for rendering all text in this scene
+    /// </summary>
+    public SpriteFont DisplayFont { get; set; }
 
     /// <summary>
     /// Gets a value that indicates if the scene has been disposed of.
@@ -26,7 +31,7 @@ public class SceneComponent: GUIComponent, IDisposable
             return new(0, 0, AbsoluteSize.X, AbsoluteSize.Y);
         }
     }
-    public SceneComponent() : base(null, Point.Zero, new Point(Core.ScreenWidth, Core.ScreenHeight))
+    public SceneComponent() : base(0, 0, Core.ScreenWidth, Core.ScreenHeight)
     {
         // Create a content manager for the scene
         Content = new ContentManager(Core.Content.ServiceProvider);
@@ -66,7 +71,8 @@ public class SceneComponent: GUIComponent, IDisposable
     /// </summary>
     public override void Unload()
     {
-        Content.Unload();
+        base.Unload();
+        Content?.Unload();
     }
 
     /// <summary>

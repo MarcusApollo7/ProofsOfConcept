@@ -6,6 +6,7 @@ using TheUnbornQueen.CoreSystems;
 using TheUnbornQueen.CoreSystems.Graphics;
 using TheUnbornQueen.CoreSystems.Graphics.GUI;
 using TheUnbornQueen.CoreSystems.Graphics.GUI.BasicGUIComponents;
+using TheUnbornQueen.CoreSystems.Input;
 using TheUnbornQueen.CoreSystems.OverworldMap;
 using TheUnbornQueen.GamePlaySystems.Character;
 
@@ -21,7 +22,8 @@ public class CombatScene(string tileMapXML, string textureAtlasXML, float xdim, 
     protected Container DialougeContainer;
     public record SceneInformation
     {
-        public List<BaseCharacter> Characters = [];
+        private readonly List<BaseCharacter> Characters = [];
+        private readonly List<ISelectable> Selectables = [];
         internal BaseCharacter CharacterByName(string characterName)
         {
             foreach(BaseCharacter c in Characters)
@@ -37,40 +39,60 @@ public class CombatScene(string tileMapXML, string textureAtlasXML, float xdim, 
         {
             CharacterByName(characterName).MoveCharacter(x, y);
         }
+        public void Add(object obj)
+        {
+            if (obj is BaseCharacter character)
+            {
+                Characters.Add(character);
+                Selectables.Add(character);
+            }
+        }
     }
     public SceneInformation SceneInfo = new();
+    private ISelectable _selectedItem;
+    public ISelectable SelectedItem
+    {
+        get
+        {
+            return _selectedItem;
+        }
+        set
+        {
+            _selectedItem = value;
+        }
+    }
     public override void Initialize()
     {
         BackgroundColor = Color.White;
         Map = BaseGameMap.FromFile(Content, tileMapXML, this, SpriteScale);
+        AddChild(Map);
         Atlas = TextureAtlas.FromFile(Content, textureAtlasXML);
-        SceneInfo.Characters.Add(new("Hero", Atlas.CreateSpriteComponent("slime-animation", Map)));
+        BaseCharacter slime = new("Hero", Atlas.CreateSpriteComponent("slime-animation", Map));
+        SceneInfo.Add(slime);
         SceneInfo.MoveCharacter("Hero", 4, 4);
 
-        DisplayContainer = new(Color.LightGreen, this, Point.Zero, new Vector2(0.3f, 1f));
+        DisplayContainer = new(Color.LightGreen, 0.3f, 1f);
+        AddChild(DisplayContainer);
         DisplayContainer.MoveToPositionRelativeToParent(.7f, 0f);
+        DisplayContainer.AddChild(new Container(Color.White, 300, 300));
+        
 
-        PotraitContainer = new(Color.Black, DisplayContainer, Point.Zero, new Point(300, 375))
+        PotraitContainer = new(Color.Black, 300, 375)
         {
             AlignmentToParentX = HorizontalAlignment.Center,
             AlignmentToParentY = VerticalAlignment.Bottom
         };
+        DisplayContainer.AddChild(PotraitContainer);
 
-        DialougeContainer = new(Color.Tan, this, Point.Zero, new Vector2(0.7f, 0.3f))
+        DialougeContainer = new(Color.Tan, 0.7f, 0.3f)
         {
             AlignmentToParentY = VerticalAlignment.Bottom
         };
+        AddChild(DialougeContainer);
     }
     public override void Update(GameTime gameTime)
     {
         base.Update(gameTime);
-        foreach (BaseCharacter character in SceneInfo.Characters)
-        {
-            if (character.OnSelect())
-            {
-                return;
-            }
-        }
     }
     public override void Draw(GameTime gameTime)
     {
@@ -81,5 +103,10 @@ public class CombatScene(string tileMapXML, string textureAtlasXML, float xdim, 
         Core.SpriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend);
         Core.SpriteBatch.Draw(sceneTarget, Rectangle, Color.White);
         Core.SpriteBatch.End();
+    }
+    public void OnItemSelected(ISelectable sender, SelectEventArgs e)
+    {
+        SelectedItem = sender;
+
     }
 }

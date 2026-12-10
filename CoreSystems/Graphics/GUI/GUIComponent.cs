@@ -44,11 +44,6 @@ public interface IGUIComponent
     RenderTarget2D Draw(SpriteBatch spriteBatch);
 }
 
-public delegate void OnSelectEventHandler<SelectEventArgs>(GUIComponent sender, SelectEventArgs e);
-public class SelectEventArgs(string message) : EventArgs
-{
-    public string Message { get; init; } = message;
-}
 
 public abstract class GUIComponent: IGUIComponent
 {
@@ -161,54 +156,42 @@ public abstract class GUIComponent: IGUIComponent
     /// </summary>
     /// <remarks>1 is totally opaque and 0 is totally transparent</remarks>
     public float BackgroundOpacity { get; set; } = 1f;
+    /// <summary>
+    /// 
+    /// </summary>
     protected RenderTarget2D RenderTarget;
-    private GUIComponent() 
+    /// <summary>
+    /// Default GUIComponent Constructor
+    /// </summary>
+    public GUIComponent() 
     {
-        GraphicsDevice = Core.GraphicsDevice;
         Sprite = null;
         Parent = null;
         LocalPosition = Point.Zero;
         AbsoluteSize = new Point(1, 1);
-        RenderTarget = new RenderTarget2D(
-            Core.GraphicsDevice,
-            Rectangle.Width,
-            Rectangle.Height,
-            false,
-            SurfaceFormat.Color,
-            DepthFormat.None,
-            0,
-            RenderTargetUsage.PreserveContents);
         BackgroundOpacity = 1f;
-    }
-    internal GUIComponent(GUIComponent parent) : this()
-    {
-        Parent = parent;
-        Parent?.AddChild(this);
-
     }
     /// <summary>
     /// Constructor for a relatively sized Component 
     /// </summary>
-    /// <param name="parent">The Parent for this component</param>
     /// <param name="position">The position relative to the parent</param>
     /// <param name="scale">The Scale relative to the parent</param>
-    public GUIComponent(GUIComponent parent, Point position, Vector2 scale) : this(parent)
+    public GUIComponent(int xpos, int ypos, float xscale, float yscale) : this()
     {
-        LocalPosition = position;
+        LocalPosition = new(xpos, ypos);
         SizeMode = SizeMode.RelativeToParent;
-        SizeRelativetoParent = scale;
+        SizeRelativetoParent = new(xscale, yscale);
     }
     /// <summary>
     /// Constructor for absolutely sized Component
     /// </summary>
-    /// <param name="parent"></param>
     /// <param name="position"></param>
     /// <param name="dimensions"></param>
-    public GUIComponent(GUIComponent parent, Point position, Point dimensions): this(parent)
+    public GUIComponent(int xpos, int ypos, int xdim, int ydim) : this()
     {
-        LocalPosition = position;
-        AbsoluteSize = dimensions;
+        LocalPosition = new(xpos, ypos);
         SizeMode = SizeMode.Absolute;
+        AbsoluteSize = new(xdim, ydim);
     }
     /// <summary>
     /// Adds a given component as a child
@@ -225,6 +208,7 @@ public abstract class GUIComponent: IGUIComponent
     /// </summary>
     public virtual void Initialize()
     {
+        GraphicsDevice = Core.GraphicsDevice;
         foreach (GUIComponent child in Children)
         {
             child.Initialize();
@@ -235,11 +219,13 @@ public abstract class GUIComponent: IGUIComponent
     /// </summary>
     public virtual void Unload()
     {
+        RenderTarget?.Dispose();
+        RenderTarget = null;
+
         foreach (GUIComponent child in Children)
         {
             child.Unload();
         }
-        Children.Clear();
     }
     /// <summary>
     /// Update the Component and all children in reverse order
@@ -380,6 +366,7 @@ public abstract class GUIComponent: IGUIComponent
     }
     private void EnsureRenderTarget()
     {
+        GraphicsDevice ??= Core.GraphicsDevice; 
         int width = Math.Max(1, Rectangle.Width);
         int height = Math.Max(1, Rectangle.Height);
 
