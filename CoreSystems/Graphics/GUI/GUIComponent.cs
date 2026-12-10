@@ -36,7 +36,6 @@ public interface IGUIComponent
     Point LocalPosition { get; }
     Vector2 SizeRelativetoParent { get; }
     Rectangle Rectangle { get;  }
-    Sprite Sprite { get; }
     List<GUIComponent> Children { get; }
     void Initialize();
     void Unload();
@@ -142,7 +141,7 @@ public abstract class GUIComponent: IGUIComponent
     /// <summary>
     /// The Gets or Sets the Sprite that forms the background for the GUIComponent
     /// </summary>
-    public virtual Sprite Sprite { get; protected set; }
+    private Sprite Sprite { get; set; }
     /// <summary>
     /// The List of the children of the GUIComponent
     /// </summary>
@@ -286,7 +285,6 @@ public abstract class GUIComponent: IGUIComponent
             GraphicsDevice.SetRenderTarget(RenderTarget);
             spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend);
             // LocalPosition offsets the child center from this component's center.
-            Point childCenter = new(RenderTarget.Width / 2, RenderTarget.Height / 2);
             Point childTopLeft = child.Rectangle.Location - Rectangle.Location;
             spriteBatch.Draw(
                 childTarget,

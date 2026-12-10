@@ -34,11 +34,12 @@ public class SceneComponent: GUIComponent, IDisposable
     public SceneComponent() : base(0, 0, Core.ScreenWidth, Core.ScreenHeight)
     {
         // Create a content manager for the scene
-        Content = new ContentManager(Core.Content.ServiceProvider);
-
-        // Set the root directory for content to the same as the root directory
-        // for the game's content.
-        Content.RootDirectory = Core.Content.RootDirectory;
+        Content = new ContentManager(Core.Content.ServiceProvider)
+        {
+            // Set the root directory for content to the same as the root directory
+            // for the game's content.
+            RootDirectory = Core.Content.RootDirectory
+        };
         SizeMode = SizeMode.Absolute;
         AbsoluteSize = new(Core.ScreenWidth, Core.ScreenHeight);
         IsVisible = true;

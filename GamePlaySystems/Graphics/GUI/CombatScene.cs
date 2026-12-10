@@ -2,6 +2,7 @@
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
 using System.Diagnostics;
+using Microsoft.Xna.Framework.Input;
 using TheUnbornQueen.CoreSystems;
 using TheUnbornQueen.CoreSystems.Graphics;
 using TheUnbornQueen.CoreSystems.Graphics.GUI;
@@ -64,7 +65,8 @@ public class CombatScene(string tileMapXML, string textureAtlasXML, float xdim, 
     public override void Initialize()
     {
         BackgroundColor = Color.White;
-        Map = BaseGameMap.FromFile(Content, tileMapXML, this, SpriteScale);
+        Map = BaseGameMap.FromFile(Content, tileMapXML, SpriteScale);
+        Debug.WriteLine($"Columns: {Map.Columns}, Rows: {Map.Rows}");
         AddChild(Map);
         Atlas = TextureAtlas.FromFile(Content, textureAtlasXML);
         BaseCharacter slime = new("Hero", Atlas.CreateSpriteComponent("slime-animation", Map));
@@ -89,10 +91,15 @@ public class CombatScene(string tileMapXML, string textureAtlasXML, float xdim, 
             AlignmentToParentY = VerticalAlignment.Bottom
         };
         AddChild(DialougeContainer);
+        base.Initialize();
     }
     public override void Update(GameTime gameTime)
     {
         base.Update(gameTime);
+        if (Core.Input.Keyboard.WasKeyJustPressed(Keys.Space))
+        {
+            Map.Camera.ZoomCamera(CameraZoomDirection.ZoomIn);
+        }
     }
     public override void Draw(GameTime gameTime)
     {

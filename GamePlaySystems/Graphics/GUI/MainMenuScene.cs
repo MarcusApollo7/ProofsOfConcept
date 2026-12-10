@@ -9,7 +9,7 @@ namespace TheUnbornQueen.GamePlaySystems.Graphics.GUI;
 
 internal class MainMenuScene() : SceneComponent()
 {
-    const string TitleText = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.";
+    const string TitleText = "THE UNBORN QUEEN";
     TextBox TitleBox;
     const string CombatButtonText = "I AM A BUTTON";
     Button CombatButton;

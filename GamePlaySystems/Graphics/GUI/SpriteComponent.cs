@@ -18,14 +18,14 @@ public class SpriteComponent: GUIComponent
         Map.AddChild(this);
         AnimatedSprite = sprite;
         IsVisible = true;
-        SizeMode = SizeMode.Absolute;
-        AbsoluteSize = new( (int)map.TileWidth, (int)map.TileHeight);
         AnimatedSprite.Scale = map.Scale;
         BackgroundOpacity = 0f;
     }
     public override void Initialize()
     {
-
+        base.Initialize();
+        SizeMode = SizeMode.RelativeToParent;
+        SizeRelativetoParent = new Vector2(1f / Map.Columns, 1f / Map.Rows);
     }
     public override void Update(GameTime gameTime)
     {
@@ -41,8 +41,11 @@ public class SpriteComponent: GUIComponent
     }
     public void Move(int x, int y)
     {
-        LocalPosition = new Point(
-            (int)MathF.Round(x * Map.TileWidth),
-            (int)MathF.Round(y * Map.TileHeight));
+        MoveToPositionRelativeToParent(x / (float)Map.Columns, y / (float)Map.Rows);
+    }
+    public override void ResizeGUI()
+    {
+        base.ResizeGUI();
+        AnimatedSprite.Scale = Map.Scale;  
     }
 }
