@@ -32,6 +32,9 @@
 /processorParam:TextureFormat=Color
 /build:Images/atlas.png
 
+#begin Images/atlas.xml
+/copy:Images/atlas.xml
+
 #begin Tilesets/tilemap-walk-definition.xml
 /copy:Tilesets/tilemap-walk-definition.xml
 

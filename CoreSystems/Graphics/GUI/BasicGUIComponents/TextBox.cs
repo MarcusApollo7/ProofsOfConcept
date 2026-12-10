@@ -2,9 +2,7 @@
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Text;
-using TheUnbornQueen.CoreSystems.Graphics.GUI;
 
 namespace TheUnbornQueen.CoreSystems.Graphics.GUI.BasicGUIComponents;
 

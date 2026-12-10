@@ -1,7 +1,6 @@
 using System.Diagnostics;
 using Microsoft.Xna.Framework;
 using TheUnbornQueen.CoreSystems.Graphics;
-using TheUnbornQueen.CoreSystems.Graphics.GUI;
 using TheUnbornQueen.GamePlaySystems.Character;
 using TheUnbornQueen.GamePlaySystems.Graphics;
 using TheUnbornQueen.GamePlaySystems.OverworldMap;

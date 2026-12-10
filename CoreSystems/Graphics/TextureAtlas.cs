@@ -6,6 +6,9 @@ using System.Xml.Linq;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
+using TheUnbornQueen.CoreSystems.Graphics.GUI;
+using TheUnbornQueen.CoreSystems.OverworldMap;
+using TheUnbornQueen.GamePlaySystems.Graphics.GUI;
 
 namespace TheUnbornQueen.CoreSystems.Graphics;
 
@@ -135,9 +138,8 @@ public class TextureAtlas
     public static TextureAtlas FromFile(ContentManager content, string fileName)
     {
         TextureAtlas atlas = new TextureAtlas();
-
-        string filePath = Path.Combine(content.RootDirectory, fileName);
-
+        string filePath = Path.Combine(content.RootDirectory, Path.Combine("Images", fileName));
+        
         using (Stream stream = TitleContainer.OpenStream(filePath))
         {
             using (XmlReader reader = XmlReader.Create(stream))
@@ -239,5 +241,16 @@ public class TextureAtlas
         return new AnimatedSprite(animation);
     }
 
+    public SpriteComponent CreateSpriteComponent(string spriteComponentName, GUIComponent parent)
+    {
+        AnimatedSprite sprite = CreateAnimatedSprite(spriteComponentName);
+        if (parent is BaseGameMap map)
+        {
+            return new(sprite, map);
+        }
+        else
+            return null;
+        
+    }
 
 }

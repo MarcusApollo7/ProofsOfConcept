@@ -1,7 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
-using System.Diagnostics;
 using TheUnbornQueen.CoreSystems;
 using TheUnbornQueen.CoreSystems.Graphics.GUI;
 using TheUnbornQueen.CoreSystems.Graphics.GUI.BasicGUIComponents;
@@ -44,7 +43,7 @@ internal class MainMenuScene() : SceneComponent()
             AlignmentToParentY = VerticalAlignment.Center
         };
         CombatButton.MoveToPositionRelativeToParent(.25f, .75f);
-        CombatButton.OnButtonAction = () => Core.ChangeScene(new CombatScene("tilemap-walk-definition.xml", TheUnbornQueen.MapScale.X, TheUnbornQueen.MapScale.Y));
+        CombatButton.OnButtonAction = () => Core.ChangeScene(new CombatScene("tilemap-walk-definition.xml", "atlas.xml", TheUnbornQueen.MapScale.X, TheUnbornQueen.MapScale.Y));
     }
     public override void Draw(GameTime gameTime)
     {

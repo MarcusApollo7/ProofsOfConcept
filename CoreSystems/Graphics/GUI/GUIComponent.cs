@@ -1,4 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
@@ -59,6 +60,11 @@ public abstract class GUIComponent: IGUIComponent
     /// Gets or sets the GraphicsDevice used to render this component
     /// </summary>
     public GraphicsDevice GraphicsDevice { get; set; }
+    public virtual ContentManager Content { get; set; }
+    /// <summary>
+    /// Gets or sets the TextureAtlas used by the sprite
+    /// </summary>
+    public TextureAtlas Atlas { get; set; }
     /// <summary>
     /// Gets or sets if the GUIComponent is visible
     /// </summary>
@@ -141,15 +147,7 @@ public abstract class GUIComponent: IGUIComponent
     /// <summary>
     /// The Gets or Sets the Sprite that forms the background for the GUIComponent
     /// </summary>
-    private Sprite _sprite;
-    public Sprite Sprite
-    {
-        get => _sprite;
-        protected set
-        {
-            _sprite = value;
-        }
-    }
+    public virtual Sprite Sprite { get; protected set; }
     /// <summary>
     /// The List of the children of the GUIComponent
     /// </summary>
@@ -186,6 +184,7 @@ public abstract class GUIComponent: IGUIComponent
     {
         Parent = parent;
         Parent?.AddChild(this);
+
     }
     /// <summary>
     /// Constructor for a relatively sized Component 
@@ -219,6 +218,7 @@ public abstract class GUIComponent: IGUIComponent
     {
         child.Parent = this;
         Children.Add(child);
+        child.Content = Content;
     }
     /// <summary>
     /// Initialize the GUIComponent and all children
@@ -326,7 +326,7 @@ public abstract class GUIComponent: IGUIComponent
     {
 
     }
-    protected bool OnSelect()
+    public bool OnSelect()
     {
         if (Hover() && Core.Input.Mouse.WasButtonJustPressed(MouseButton.Left))
             return true;
@@ -432,5 +432,9 @@ public abstract class GUIComponent: IGUIComponent
         {
             child.ResizeGUI();
         }
+    }
+    public void AddSprite(string spriteName)
+    {
+        Sprite = Atlas?.CreateSprite(spriteName);
     }
 }

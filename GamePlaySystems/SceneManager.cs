@@ -1,6 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
 using TheUnbornQueen.CoreSystems.OverworldMap;
-using TheUnbornQueen.GamePlaySystems.Combat;
 using TheUnbornQueen.GamePlaySystems.Input;
 using TheUnbornQueen.GamePlaySystems.OverworldMap.Paths;
 using static TheUnbornQueen.CoreSystems.Core;

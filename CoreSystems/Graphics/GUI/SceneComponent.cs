@@ -1,7 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
-using Microsoft.Xna.Framework.Graphics;
 using System;
+using TheUnbornQueen.CoreSystems.Input;
 
 namespace TheUnbornQueen.CoreSystems.Graphics.GUI;
 
@@ -13,7 +13,7 @@ public class SceneComponent: GUIComponent, IDisposable
     /// <remarks>
     /// Assets loaded through this ContentManager will be automatically unloaded when this scene ends.
     /// </remarks>
-    protected ContentManager Content { get; }
+    public override ContentManager Content { get; set; }
 
     /// <summary>
     /// Gets a value that indicates if the scene has been disposed of.
@@ -73,7 +73,10 @@ public class SceneComponent: GUIComponent, IDisposable
     /// Updates this scene.
     /// </summary>
     /// <param name="gameTime">A snapshot of the timing values for the current frame.</param>
-    public override void Update(GameTime gameTime) { }
+    public override void Update(GameTime gameTime) 
+    {
+        base.Update(gameTime);
+    }
 
     /// <summary>
     /// Draws this scene.
@@ -107,7 +110,7 @@ public class SceneComponent: GUIComponent, IDisposable
         if (disposing)
         {
             Unload();
-            Content.Dispose();
+            Content?.Dispose();
         }
         IsDisposed = true;
     }

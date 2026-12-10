@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using TheUnbornQueen.CoreSystems.Graphics.GUI;
 using TheUnbornQueen.GamePlaySystems.Graphics;
 using TheUnbornQueen.GamePlaySystems.OverworldMap;
 
@@ -28,7 +27,7 @@ public class ConnectionLine
         foreach(Rectangle segment in _segments)
         {
             spriteBatch.Draw(
-                GUIManager._whiteRectangle,
+                Core.WhiteRectangle,
                 segment,
                 null,
                 _color,

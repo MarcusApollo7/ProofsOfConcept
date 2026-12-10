@@ -3,7 +3,6 @@ using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.IO;
 using System.Xml;
 using System.Xml.Linq;
@@ -48,7 +47,7 @@ public class BaseGameMap: GUIComponent
     /// Gets or sets the number of tiles
     /// </summary>
     public int Count { get; set; }
-    private Vector2 Scale => new(
+    public Vector2 Scale => new(
                     Rectangle.Width / ((float)Columns * _tileset.TileWidth),
                     Rectangle.Height / ((float)Rows * _tileset.TileHeight));
     /// <summary>
@@ -128,8 +127,7 @@ public class BaseGameMap: GUIComponent
     /// <returns>The tilemap created by this method.</returns>
     public static BaseGameMap FromFile(ContentManager content, string filename, GUIComponent parent, Vector2 MapScaleDims)
     {
-        string fn2 = Path.Combine("Tilesets", filename);
-        string filePath = Path.Combine(content.RootDirectory, fn2);
+        string filePath = Path.Combine(content.RootDirectory, Path.Combine("Tilesets", filename));
         using (Stream stream = TitleContainer.OpenStream(filePath))
         {
             using (XmlReader reader = XmlReader.Create(stream))
@@ -245,5 +243,9 @@ public class BaseGameMap: GUIComponent
         }
 
         spriteBatch.End();
+    }
+    public void GetTile(int x, int y)
+    {
+
     }
 }

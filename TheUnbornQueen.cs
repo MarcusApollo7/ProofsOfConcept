@@ -1,8 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using System.Diagnostics;
 using TheUnbornQueen.CoreSystems;
-using TheUnbornQueen.GamePlaySystems;
 using TheUnbornQueen.GamePlaySystems.Graphics.GUI;
 
 namespace TheUnbornQueen;
