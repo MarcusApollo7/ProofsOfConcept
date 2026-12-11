@@ -1,8 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
-using System.Diagnostics;
-using Microsoft.Xna.Framework.Input;
+using System.Linq;
 using TheUnbornQueen.CoreSystems;
 using TheUnbornQueen.CoreSystems.Graphics;
 using TheUnbornQueen.CoreSystems.Graphics.GUI;
@@ -13,18 +12,27 @@ using TheUnbornQueen.GamePlaySystems.Character;
 
 namespace TheUnbornQueen.GamePlaySystems.Graphics.GUI;
 
-public class CombatScene(string tileMapXML, string textureAtlasXML, float xdim, float ydim): SceneComponent()
+/// <summary>
+/// Represents a scene that displays a tile map, character selection details, portraits, and dialogue.
+/// </summary>
+/// <param name="tileMapXML">The path to the tile map XML file.</param>
+/// <param name="textureAtlasXML">The path to the texture atlas XML file.</param>
+/// <param name="xDimMap">The horizontal scale of map sprites.</param>
+/// <param name="yDimMap">The vertical scale of map sprites.</param>
+public class MapScene(string tileMapXML, string textureAtlasXML, float xDimMap, float yDimMap, string sceneName): SceneComponent()
 {
-    public string SceneName;
-    protected Vector2 SpriteScale = new(xdim, ydim);
+    public string Name { get; } = sceneName;
+    protected Vector2 SpriteScale = new(xDimMap, yDimMap);
     protected BaseGameMap Map;
     protected Container DisplayContainer;
     protected Container PotraitContainer;
     protected Container DialougeContainer;
-    public record SceneInformation
+    private TextBox SelectionDetailsText;
+
+    public sealed class SceneInformation(SelectionManager selection)
     {
+        private readonly SelectionManager Selection = selection;
         private readonly List<BaseCharacter> Characters = [];
-        private readonly List<ISelectable> Selectables = [];
         internal BaseCharacter CharacterByName(string characterName)
         {
             foreach(BaseCharacter c in Characters)
@@ -38,35 +46,31 @@ public class CombatScene(string tileMapXML, string textureAtlasXML, float xdim, 
         }
         public void MoveCharacter(string characterName, int x, int y)
         {
-            CharacterByName(characterName).MoveCharacter(x, y);
+            CharacterByName(characterName)?.MoveCharacter(x, y);
         }
-        public void Add(object obj)
+        public void Add(BaseCharacter character)
         {
-            if (obj is BaseCharacter character)
+            Characters.Add(character);
+        }
+        public void Update()
+        {
+            foreach (BaseCharacter character in Characters)
             {
-                Characters.Add(character);
-                Selectables.Add(character);
+                if (character.Sprite.OnSelect())
+                {
+                    Selection.Select(character);
+                    break;
+                }
             }
         }
     }
-    public SceneInformation SceneInfo = new();
-    private ISelectable _selectedItem;
-    public ISelectable SelectedItem
-    {
-        get
-        {
-            return _selectedItem;
-        }
-        set
-        {
-            _selectedItem = value;
-        }
-    }
+    public SceneInformation SceneInfo;
     public override void Initialize()
     {
+        SceneInfo = new(Selection);
         BackgroundColor = Color.White;
+        DisplayFont = Content.Load<SpriteFont>("Fonts/Roboto-Regular");
         Map = BaseGameMap.FromFile(Content, tileMapXML, SpriteScale);
-        Debug.WriteLine($"Columns: {Map.Columns}, Rows: {Map.Rows}");
         AddChild(Map);
         Atlas = TextureAtlas.FromFile(Content, textureAtlasXML);
         BaseCharacter slime = new("Hero", Atlas.CreateSpriteComponent("slime-animation", Map));
@@ -76,8 +80,15 @@ public class CombatScene(string tileMapXML, string textureAtlasXML, float xdim, 
         DisplayContainer = new(Color.LightGreen, 0.3f, 1f);
         AddChild(DisplayContainer);
         DisplayContainer.MoveToPositionRelativeToParent(.7f, 0f);
-        DisplayContainer.AddChild(new Container(Color.White, 300, 300));
-        
+        Container detailsContainer = new(Color.White, 300, 300);
+        DisplayContainer.AddChild(detailsContainer);
+        SelectionDetailsText = new(12, 12, "Nothing selected", DisplayFont, 276, 276)
+        {
+            BackgroundOpacity = 0f,
+            TextColor = Color.Black
+        };
+        detailsContainer.AddChild(SelectionDetailsText);
+        Selection.SelectionChanged += UpdateSelectionPanel;
 
         PotraitContainer = new(Color.Black, 300, 375)
         {
@@ -96,10 +107,7 @@ public class CombatScene(string tileMapXML, string textureAtlasXML, float xdim, 
     public override void Update(GameTime gameTime)
     {
         base.Update(gameTime);
-        if (Core.Input.Keyboard.WasKeyJustPressed(Keys.Space))
-        {
-            Map.Camera.ZoomCamera(CameraZoomDirection.ZoomIn);
-        }
+        SceneInfo?.Update();
     }
     public override void Draw(GameTime gameTime)
     {
@@ -111,9 +119,18 @@ public class CombatScene(string tileMapXML, string textureAtlasXML, float xdim, 
         Core.SpriteBatch.Draw(sceneTarget, Rectangle, Color.White);
         Core.SpriteBatch.End();
     }
-    public void OnItemSelected(ISelectable sender, SelectEventArgs e)
+    private void UpdateSelectionPanel(SelectionData data)
     {
-        SelectedItem = sender;
+        if (data is null)
+        {
+            SelectionDetailsText.Text = "Nothing selected";
+            return;
+        }
 
+        SelectionDetailsText.Text = string.Join(
+            "\n",
+            new[] { data.Name, data.Description }
+                .Concat(data.OtherText)
+                .Where(line => !string.IsNullOrWhiteSpace(line)));
     }
 }

@@ -1,14 +1,18 @@
-﻿using Microsoft.Xna.Framework;
-using System;
-using TheUnbornQueen.CoreSystems.Graphics.GUI;
+﻿using System;
+using System.Collections.Generic;
 
 namespace TheUnbornQueen.CoreSystems.Input;
 
 public interface ISelectable
 {
-    event SelectEventHandler<SelectEventArgs> SelectHandler;
-    protected void OnSelect();
+    SelectionData GetSelectionData();
 }
+
+public sealed record SelectionData(
+    string Name,
+    string Description,
+    IReadOnlyList<string> OtherText);
+
 
 public class SelectEventArgs(string message): EventArgs
 {

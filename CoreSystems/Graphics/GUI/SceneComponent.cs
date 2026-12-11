@@ -1,4 +1,6 @@
-﻿using Microsoft.Xna.Framework;
+﻿# nullable enable
+
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -8,6 +10,21 @@ namespace TheUnbornQueen.CoreSystems.Graphics.GUI;
 
 public class SceneComponent: GUIComponent, IDisposable
 {
+    public sealed class SelectionManager
+    {
+        public ISelectable? SelectedItem { get; private set; }
+        public event Action<SelectionData?>? SelectionChanged;
+
+        public void Select(ISelectable? item)
+        {
+            if (ReferenceEquals(SelectedItem, item))
+                return;
+
+            SelectedItem = item;
+            SelectionChanged?.Invoke(item?.GetSelectionData());
+        }
+    }
+    public SelectionManager Selection { get; } = new();
     /// <summary>
     /// Gets the ContentManager used for loading scene-specific assets.
     /// </summary>
@@ -18,7 +35,7 @@ public class SceneComponent: GUIComponent, IDisposable
     /// <summary>
     /// Gets or Sets the spritefont used for rendering all text in this scene
     /// </summary>
-    public SpriteFont DisplayFont { get; set; }
+    public SpriteFont? DisplayFont { get; set; }
 
     /// <summary>
     /// Gets a value that indicates if the scene has been disposed of.
@@ -127,3 +144,4 @@ public class SceneComponent: GUIComponent, IDisposable
         base.ResizeGUI();
     }
 }
+

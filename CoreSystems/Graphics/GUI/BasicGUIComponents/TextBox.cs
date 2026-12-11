@@ -8,10 +8,16 @@ namespace TheUnbornQueen.CoreSystems.Graphics.GUI.BasicGUIComponents;
 
 public sealed class TextBox : GUIComponent
 {
+    private string _text;
     /// <summary>
     /// Gets or sets the text.
     /// </summary>
-    public string Text { get; set; }
+    public string Text { get => _text; set 
+        {
+            _text = value;
+            RenderTextLines();
+        } 
+    }
     /// <summary>
     /// Gets the font for the text
     /// </summary>

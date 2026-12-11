@@ -1,6 +1,4 @@
 ﻿using Microsoft.Xna.Framework;
-using System.Diagnostics;
-using TheUnbornQueen.CoreSystems.Graphics.GUI;
 using TheUnbornQueen.CoreSystems.Input;
 using TheUnbornQueen.GamePlaySystems.Graphics.GUI;
 
@@ -9,18 +7,18 @@ namespace TheUnbornQueen.GamePlaySystems.Character;
 public class BaseCharacter: ISelectable
 {
     public string Name { get; set; }
+    public string Description { get; }
     public SpriteComponent Sprite { get; set; }
     public Point Location { get; private set; }
-    public BaseCharacter(string name, SpriteComponent sprite)
+    public BaseCharacter(string name, SpriteComponent sprite, string description = "")
     {
         Name = name;
         Sprite = sprite;
+        Description = description;
     }
-    public event SelectEventHandler<SelectEventArgs> SelectHandler;
-    public void OnSelect()
+    public SelectionData GetSelectionData()
     {
-        if (Sprite.OnSelect())
-            SelectHandler?.Invoke(this, new("HELLO"));
+        return new(Name, Description, [$"Location: {Location.X}, {Location.Y}"]);
     }
     public void MoveCharacter(int x, int y)
     {

@@ -164,8 +164,6 @@ public abstract class GUIComponent: IGUIComponent
     /// </summary>
     public GUIComponent() 
     {
-        Sprite = null;
-        Parent = null;
         LocalPosition = Point.Zero;
         AbsoluteSize = new Point(1, 1);
         BackgroundOpacity = 1f;

@@ -44,7 +44,7 @@ internal class MainMenuScene() : SceneComponent()
         };
         AddChild(CombatButton);
         CombatButton.MoveToPositionRelativeToParent(.25f, .75f);
-        CombatButton.OnButtonAction = () => Core.ChangeScene(new CombatScene("tilemap-walk-definition.xml", "atlas.xml", TheUnbornQueen.MapScale.X, TheUnbornQueen.MapScale.Y));
+        CombatButton.OnButtonAction = () => Core.ChangeScene(new MapScene("tilemap-walk-definition.xml", "atlas.xml", TheUnbornQueen.MapScale.X, TheUnbornQueen.MapScale.Y, "TEST"));
     }
     public override void Draw(GameTime gameTime)
     {
