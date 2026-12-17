@@ -54,6 +54,9 @@ public abstract class GUIComponent: IGUIComponent
     /// Gets or sets the GraphicsDevice used to render this component
     /// </summary>
     public GraphicsDevice GraphicsDevice { get; set; }
+    /// <summary>
+    /// Gets or sets the content manager.
+    /// </summary>
     public virtual ContentManager Content { get; set; }
     /// <summary>
     /// Gets or sets the TextureAtlas used by the sprite
@@ -156,7 +159,7 @@ public abstract class GUIComponent: IGUIComponent
     /// <remarks>1 is totally opaque and 0 is totally transparent</remarks>
     public float BackgroundOpacity { get; set; } = 1f;
     /// <summary>
-    /// 
+    /// The RenderTarget for the component
     /// </summary>
     protected RenderTarget2D RenderTarget;
     /// <summary>
@@ -401,7 +404,7 @@ public abstract class GUIComponent: IGUIComponent
             return sizeMode;
         }
     }
-    protected virtual bool Hover()
+    protected bool Hover()
     {
         if (Rectangle.Contains(Core.Input.Mouse.CurrentState.Position))
             return true;

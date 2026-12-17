@@ -20,6 +20,20 @@
 /processorParam:TextureFormat=Compressed
 /build:Fonts/Roboto-Regular.spritefont
 
+#begin Fonts/Roboto-Small.spritefont
+/importer:FontDescriptionImporter
+/processor:FontDescriptionProcessor
+/processorParam:PremultiplyAlpha=True
+/processorParam:TextureFormat=Compressed
+/build:Fonts/Roboto-Small.spritefont
+
+#begin Fonts/Roboto-Small.spritefont
+/importer:FontDescriptionImporter
+/processor:FontDescriptionProcessor
+/processorParam:PremultiplyAlpha=True
+/processorParam:TextureFormat=Compressed
+/build:Fonts/Roboto-Small.spritefont
+
 #begin Images/atlas.png
 /importer:TextureImporter
 /processor:TextureProcessor

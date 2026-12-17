@@ -14,7 +14,6 @@ public class SceneComponent: GUIComponent, IDisposable
     {
         public ISelectable? SelectedItem { get; private set; }
         public event Action<SelectionData?>? SelectionChanged;
-
         public void Select(ISelectable? item)
         {
             if (ReferenceEquals(SelectedItem, item))
@@ -22,6 +21,14 @@ public class SceneComponent: GUIComponent, IDisposable
 
             SelectedItem = item;
             SelectionChanged?.Invoke(item?.GetSelectionData());
+        }
+        public void UpdateSelectedItem()
+        {
+            if (Core.Input.Mouse.WasButtonJustPressed(MouseButton.Right))
+            {
+                SelectedItem = null;
+                SelectionChanged?.Invoke(null);
+            }
         }
     }
     public SelectionManager Selection { get; } = new();
@@ -36,7 +43,6 @@ public class SceneComponent: GUIComponent, IDisposable
     /// Gets or Sets the spritefont used for rendering all text in this scene
     /// </summary>
     public SpriteFont? DisplayFont { get; set; }
-
     /// <summary>
     /// Gets a value that indicates if the scene has been disposed of.
     /// </summary>
@@ -78,12 +84,10 @@ public class SceneComponent: GUIComponent, IDisposable
             child.Initialize();
         }
     }
-
     /// <summary>
     /// Override to provide logic to load content for the scene.
     /// </summary>
     public virtual void LoadContent() { }
-
     /// <summary>
     /// Unloads scene-specific content.
     /// </summary>
@@ -92,7 +96,6 @@ public class SceneComponent: GUIComponent, IDisposable
         base.Unload();
         Content?.Unload();
     }
-
     /// <summary>
     /// Updates this scene.
     /// </summary>
@@ -142,6 +145,10 @@ public class SceneComponent: GUIComponent, IDisposable
     {
         AbsoluteSize = new(Core.ScreenWidth, Core.ScreenHeight);
         base.ResizeGUI();
+    }
+    protected virtual void UpdateSelection(SelectionData data)
+    {
+
     }
 }
 

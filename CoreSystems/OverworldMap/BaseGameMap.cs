@@ -20,6 +20,14 @@ public enum CameraZoomDirection
 
 public class BaseGameMap: GUIComponent
 {
+    private static BaseGameMap s_instance;
+
+    /// <summary>
+    /// Gets the map instance created by the first call to <see cref="FromFile"/>.
+    /// </summary>
+    /// <exception cref="InvalidOperationException">The map has not been loaded yet.</exception>
+    public static BaseGameMap Instance => s_instance ?? throw new InvalidOperationException("BaseGameMap has not been loaded. Call FromFile first.");
+
     /// <summary>
     /// Nested struct that stores data about Map tiles
     /// </summary>
@@ -183,9 +191,14 @@ public class BaseGameMap: GUIComponent
     /// <param name="filename">The path to the xml file, relative to the content root directory.</param>
     /// <param name="parent">The parent GUIComponent</param>
     /// <param name="MapScaleDims">The Scale Factor the map should be draw in relative to the screen</param>
-    /// <returns>The tilemap created by this method.</returns>
+    /// <returns>The singleton tilemap created by the first call to this method.</returns>
     public static BaseGameMap FromFile(ContentManager content, string filename, Vector2 MapScaleDims)
     {
+        if (s_instance is not null)
+        {
+            return s_instance;
+        }
+
         string filePath = Path.Combine(content.RootDirectory, Path.Combine("Tilesets", filename));
         using Stream stream = TitleContainer.OpenStream(filePath);
         using XmlReader reader = XmlReader.Create(stream);
@@ -278,7 +291,9 @@ public class BaseGameMap: GUIComponent
             bool walkable = bool.Parse(tile.Attribute("walkable").Value);
             tilemap._walkable[id] = walkable;
         }
-        return tilemap;
+
+        s_instance = tilemap;
+        return s_instance;
     }
     /// <summary>
     /// Draws this tilemap using the given sprite batch.

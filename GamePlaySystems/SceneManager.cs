@@ -23,7 +23,7 @@ public class SceneManager: ISceneManager
     {
 
     }
-    public void InitializePathfinder(BaseGameMap gamemap)
+    public static void InitializePathfinder(BaseGameMap gamemap)
     {
         Pathfinder.Initialize(gamemap);
     }

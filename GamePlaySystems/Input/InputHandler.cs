@@ -1,5 +1,4 @@
 ﻿using Microsoft.Xna.Framework;
-using TheUnbornQueen.CoreSystems.Graphics.GUI;
 using TheUnbornQueen.CoreSystems.Input;
 
 namespace TheUnbornQueen.GamePlaySystems.Input;
@@ -8,7 +7,6 @@ public class InputHandler
 {
     private InputState _currentInputState;
     public InputState InputState => _currentInputState;
-    private GUIComponent SelectedElement { get; set; }
     public void ChangeState(InputState newState)
     {
         if (newState == null || ReferenceEquals(_currentInputState, newState))
@@ -18,12 +16,8 @@ public class InputHandler
         _currentInputState = newState;
         _currentInputState.EnterState();
     }
-    public void Update(GameTime gameTime)
+    public void Update(GameTime gameTime, ISelectable? selectedItem)
     {
-        _currentInputState?.UpdateState(gameTime);
-    }
-    public void SubscribeToSelect(GUIComponent sender, SelectEventArgs e)
-    {
-        SelectedElement = sender;
+        _currentInputState?.UpdateState(gameTime, selectedItem);
     }
 }

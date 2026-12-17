@@ -6,6 +6,7 @@ namespace TheUnbornQueen.CoreSystems.Input;
 public interface ISelectable
 {
     SelectionData GetSelectionData();
+    void HandleInput();
 }
 
 public sealed record SelectionData(
