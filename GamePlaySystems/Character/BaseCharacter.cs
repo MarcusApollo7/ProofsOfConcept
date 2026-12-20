@@ -31,18 +31,18 @@ public enum CharacterDirection
 
 public class BaseCharacter(string name, string spriteName, TextureAtlas atlas, TeamEnum team = TeamEnum.Party, string description = "") : ISelectable
 {
-    public string Name { get; set; } = name;
-    public string Description { get; } = description;
-    public SpriteComponent Sprite { get; set; } = atlas.CreateSpriteComponent(spriteName, BaseGameMap.Instance);
+    public string Name { get; private set; } = name;
+    public string Description { get; private set; } = description;
+    public SpriteComponent Sprite { get; private set; } = atlas.CreateSpriteComponent(spriteName, BaseGameMap.Instance);
     public Point Location { get; private set; }
-    public TeamEnum Team { get; private set; } = team;
-    public CharacterDirection Facing { get; private set; } = CharacterDirection.Up;
+    public TeamEnum CombatTeam { get; set; } = team;
+    public CharacterDirection Facing { get; set; } = CharacterDirection.Up;
     public float Health { get; private set; } = 30f;
-    public bool IsAlive => Health > 0f;
-    public bool HasAttackedThisTurn { get; private set; }
-    public Func<int, int, bool>? CanEndMoveAt { get; set; }
-    public Func<bool>? CanAcceptPlayerInput { get; set; }
-    public event Action<BaseCharacter>? MoveAccepted;
+    internal bool IsAlive => Health > 0f;
+    internal bool HasAttackedThisTurn { get; private set; }
+    internal Func<int, int, bool>? CanEndMoveAt { get; set; }
+    internal Func<bool>? CanAcceptPlayerInput { get; set; }
+    internal event Action<BaseCharacter>? MoveAccepted;
     public class Skill(BaseCharacter character)
     {
         private BaseCharacter Character = character;
@@ -66,8 +66,8 @@ public class BaseCharacter(string name, string spriteName, TextureAtlas atlas, T
         }
     }
     private readonly Dictionary<AttributeType, float> AttributesValues = [];
-    public List<Skill> Skills = [];
-    private Dictionary<EquipableLocation, IInventoryItem> Equipped = new()
+    public List<Skill> Skills { get; } = [];
+    public Dictionary<EquipableLocation, IInventoryItem> Equipped { get; } = new()
     {
         {  EquipableLocation.Head, null },
         {  EquipableLocation.Neck, null },
@@ -84,24 +84,10 @@ public class BaseCharacter(string name, string spriteName, TextureAtlas atlas, T
     public int TilesPerMove { get; set; } = 3;
     private readonly Queue<TileLocation> _movementPath = new();
     private float _movementAccumulator;
-    private InventoryBase Inventory { get; } = new();
-    public List<TileLocation> ReachableTiles { get; private set; } = [];
-    public bool HasMovedThisTurn { get; private set; }
-    public bool IsMoving => _movementPath.Count > 0;
-    public void ResetMovementForNewTurn()
-    {
-        HasMovedThisTurn = false;
-        HasAttackedThisTurn = false;
-    }
-    public void RefreshReachableTiles()
-    {
-        ReachableTiles = SceneManager.Pathfinder.GetReachableTiles(
-            new TileLocation(Location.X, Location.Y),
-            TilesPerMove);
-
-        ReachableTiles.RemoveAll(tile =>
-            CanEndMoveAt?.Invoke(tile.X, tile.Y) == false);
-    }
+    public InventoryBase Inventory { get; } = new();
+    internal List<TileLocation> ReachableTiles { get; private set; } = [];
+    internal bool HasMovedThisTurn { get; private set; }
+    internal bool IsMoving => _movementPath.Count > 0;
     public void Equip(ItemBase item, EquipableLocation location)
     {
         if (Equipped[location] == null)
@@ -114,33 +100,11 @@ public class BaseCharacter(string name, string spriteName, TextureAtlas atlas, T
             Equipped[location] = item;
         }
     }
-    public void RotateLeft()
-    {
-        Facing = Facing switch
-        {
-            CharacterDirection.Up => CharacterDirection.Left,
-            CharacterDirection.Left => CharacterDirection.Down,
-            CharacterDirection.Down => CharacterDirection.Right,
-            CharacterDirection.Right => CharacterDirection.Up,
-            _ => Facing
-        };
-    }
-    public void RotateRight()
-    {
-        Facing = Facing switch
-        {
-            CharacterDirection.Up => CharacterDirection.Right,
-            CharacterDirection.Right => CharacterDirection.Down,
-            CharacterDirection.Down => CharacterDirection.Left,
-            CharacterDirection.Left => CharacterDirection.Up,
-            _ => Facing
-        };
-    }
     public SelectionData GetSelectionData()
     {
         return new(Name, Description, [$"Location: {Location.X}, {Location.Y}", $"Health: {Health:0}"]);
     }
-    public Attack? GetPrimaryAttack()
+    public Attack? GetAttack()
     {
         foreach (EquipableLocation location in new[]
         {
@@ -161,10 +125,13 @@ public class BaseCharacter(string name, string spriteName, TextureAtlas atlas, T
             throw new ArgumentOutOfRangeException(nameof(damage), "Damage cannot be negative.");
 
         Health = Math.Max(0f, Health - damage);
-    }
-    internal void MarkAttackUsed()
-    {
-        HasAttackedThisTurn = true;
+        if (!IsAlive)
+        {
+            _movementPath.Clear();
+            _movementAccumulator = 0f;
+            ReachableTiles.Clear();
+            Sprite.IsVisible = false;
+        }
     }
     /// <summary>
     /// Moves the character to a specified location on the map.
@@ -178,7 +145,7 @@ public class BaseCharacter(string name, string spriteName, TextureAtlas atlas, T
     }
     public void HandleInput()
     {
-        if (Team != TeamEnum.Party || CanAcceptPlayerInput?.Invoke() != true || HasMovedThisTurn || !Core.Input.Mouse.WasButtonJustPressed(MouseButton.Left))
+        if (!IsAlive || CombatTeam != TeamEnum.Party || CanAcceptPlayerInput?.Invoke() != true || HasMovedThisTurn || !Core.Input.Mouse.WasButtonJustPressed(MouseButton.Left))
             return;
 
         BaseGameMap map = Sprite.Map;
@@ -217,9 +184,68 @@ public class BaseCharacter(string name, string spriteName, TextureAtlas atlas, T
         }
         _movementAccumulator = 0f;
     }
-    public bool TryMoveToward(BaseCharacter target)
+    internal void ResetMovementForNewTurn()
     {
-        if (HasMovedThisTurn || _movementPath.Count > 0)
+        HasMovedThisTurn = false;
+        HasAttackedThisTurn = false;
+    }
+    internal void RefreshReachableTiles()
+    {
+        if (!IsAlive)
+        {
+            ReachableTiles.Clear();
+            return;
+        }
+
+        ReachableTiles = SceneManager.Pathfinder.GetReachableTiles(
+            new TileLocation(Location.X, Location.Y),
+            TilesPerMove);
+
+        ReachableTiles.RemoveAll(tile =>
+            CanEndMoveAt?.Invoke(tile.X, tile.Y) == false);
+    }
+    internal void RotateLeft()
+    {
+        Facing = Facing switch
+        {
+            CharacterDirection.Up => CharacterDirection.Left,
+            CharacterDirection.Left => CharacterDirection.Down,
+            CharacterDirection.Down => CharacterDirection.Right,
+            CharacterDirection.Right => CharacterDirection.Up,
+            _ => Facing
+        };
+    }
+    internal void RotateRight()
+    {
+        Facing = Facing switch
+        {
+            CharacterDirection.Up => CharacterDirection.Right,
+            CharacterDirection.Right => CharacterDirection.Down,
+            CharacterDirection.Down => CharacterDirection.Left,
+            CharacterDirection.Left => CharacterDirection.Up,
+            _ => Facing
+        };
+    }
+    internal void MarkAttackUsed()
+    {
+        HasAttackedThisTurn = true;
+    }
+    internal void FaceToward(BaseCharacter target)
+    {
+        if (!IsAlive || !target.IsAlive)
+            return;
+
+        Point direction = target.Location - Location;
+        if (direction == Point.Zero)
+            return;
+
+        Facing = Math.Abs(direction.X) > Math.Abs(direction.Y)
+            ? (direction.X > 0 ? CharacterDirection.Right : CharacterDirection.Left)
+            : (direction.Y > 0 ? CharacterDirection.Down : CharacterDirection.Up);
+    }
+    internal bool TryMoveToward(BaseCharacter target)
+    {
+        if (!IsAlive || !target.IsAlive || HasMovedThisTurn || _movementPath.Count > 0)
             return false;
 
         List<TileLocation>? path = SceneManager.Pathfinder.FindPath(
@@ -253,8 +279,14 @@ public class BaseCharacter(string name, string spriteName, TextureAtlas atlas, T
         HasMovedThisTurn = true;
         return true;
     }
-    public void UpdateMovement(GameTime gameTime)
+    internal void UpdateMovement(GameTime gameTime)
     {
+        if (!IsAlive)
+        {
+            _movementPath.Clear();
+            return;
+        }
+
         _movementAccumulator += (float)gameTime.ElapsedGameTime.TotalSeconds;
         while (_movementAccumulator >= 0.12f && _movementPath.Count > 0)
         {

@@ -15,8 +15,8 @@ public sealed record SelectionData(
     IReadOnlyList<string> OtherText);
 
 
-public class SelectEventArgs(string message): EventArgs
+internal class SelectEventArgs(string message): EventArgs
 {
     public string Message { get; set; } = message;
 }
-public delegate void SelectEventHandler<SelectEventArgs>(ISelectable sender, SelectEventArgs e);
+internal delegate void SelectEventHandler<SelectEventArgs>(ISelectable sender, SelectEventArgs e);

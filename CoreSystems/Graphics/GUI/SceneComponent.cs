@@ -12,9 +12,9 @@ public class SceneComponent: GUIComponent, IDisposable
 {
     public sealed class SelectionManager
     {
-        public ISelectable? SelectedItem { get; private set; }
+        internal ISelectable? SelectedItem { get; private set; }
         public event Action<SelectionData?>? SelectionChanged;
-        public void Select(ISelectable? item)
+        internal void Select(ISelectable? item)
         {
             if (ReferenceEquals(SelectedItem, item))
                 return;
@@ -32,6 +32,7 @@ public class SceneComponent: GUIComponent, IDisposable
         }
     }
     public SelectionManager Selection { get; } = new();
+    
     /// <summary>
     /// Gets the ContentManager used for loading scene-specific assets.
     /// </summary>
@@ -39,14 +40,20 @@ public class SceneComponent: GUIComponent, IDisposable
     /// Assets loaded through this ContentManager will be automatically unloaded when this scene ends.
     /// </remarks>
     public override ContentManager Content { get; set; }
+    
     /// <summary>
     /// Gets or Sets the spritefont used for rendering all text in this scene
     /// </summary>
     public SpriteFont? DisplayFont { get; set; }
+
     /// <summary>
     /// Gets a value that indicates if the scene has been disposed of.
     /// </summary>
     public bool IsDisposed { get; private set; }
+
+    /// <summary>
+    /// Rectangle for the Scene which is the screen size.
+    /// </summary>
     public override Rectangle Rectangle
     {
         get
@@ -54,6 +61,7 @@ public class SceneComponent: GUIComponent, IDisposable
             return new(0, 0, AbsoluteSize.X, AbsoluteSize.Y);
         }
     }
+
     public SceneComponent() : base(0, 0, Core.ScreenWidth, Core.ScreenHeight)
     {
         // Create a content manager for the scene
@@ -67,8 +75,10 @@ public class SceneComponent: GUIComponent, IDisposable
         AbsoluteSize = new(Core.ScreenWidth, Core.ScreenHeight);
         IsVisible = true;
     }
+
     // Finalizer, called when object is cleaned up by garbage collector.
     ~SceneComponent() => Dispose(false);
+
     /// <summary>
     /// Initializes the scene.
     /// </summary>
@@ -88,6 +98,7 @@ public class SceneComponent: GUIComponent, IDisposable
     /// Override to provide logic to load content for the scene.
     /// </summary>
     public virtual void LoadContent() { }
+
     /// <summary>
     /// Unloads scene-specific content.
     /// </summary>

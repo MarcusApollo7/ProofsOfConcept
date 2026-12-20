@@ -8,9 +8,13 @@ namespace TheUnbornQueen.GamePlaySystems.Combat;
 
 public class TurnManager
 {
-    readonly List<BaseCharacter> _characters = [];
+    private readonly List<BaseCharacter> _characters = [];
     private int _activeIndex;
-    public BaseCharacter ActiveCharacter => _characters[_activeIndex];
+    public BaseCharacter? ActiveCharacter =>
+        _characters.Count > 0 && !IsCombatOver ? _characters[_activeIndex] : null;
+    public bool IsCombatOver =>
+        !_characters.Any(character => character.IsAlive && character.CombatTeam == TeamEnum.Enemy) ||
+        !_characters.Any(character => character.IsAlive && character.CombatTeam != TeamEnum.Enemy);
     public void Start(List<BaseCharacter> characters)
     {
         _characters.Clear();
@@ -20,36 +24,72 @@ public class TurnManager
     }
     public void Update(GameTime gameTime)
     {
-        if (_characters.Count == 0)
+        BaseCharacter? active = ActiveCharacter;
+        if (active == null)
             return;
 
-        BaseCharacter active = ActiveCharacter;
+        if (!active.IsAlive)
+        {
+            EndTurn();
+            return;
+        }
+
         active.UpdateMovement(gameTime);
 
-        // NPCs act once when their turn starts. Advance after their movement ends.
-        if (active.Team == TeamEnum.Enemy && !active.IsMoving)
+        // Enemies attack if a target is within their equipped attack pattern, then end their turn.
+        if (active.CombatTeam == TeamEnum.Enemy && !active.IsMoving)
+        {
+            BaseCharacter? target = _characters.FirstOrDefault(
+                character => character.IsAlive && character.CombatTeam != TeamEnum.Enemy);
+            Attack? attack = active.GetAttack();
+
+            if (target != null && attack != null)
+            {
+                active.FaceToward(target);
+                if (CombatResolver.GetAttackTiles(active, attack).Contains(target.Location))
+                    CombatResolver.TryUseAttack(active, attack, _characters);
+            }
+
             EndTurn();
+        }
     }
     public void EndTurn()
     {
-        if (_characters.Count == 0 || ActiveCharacter.IsMoving)
+        BaseCharacter? active = ActiveCharacter;
+        if (active == null || active.IsMoving)
             return;
 
-        _activeIndex = (_activeIndex + 1) % _characters.Count;
-        BeginTurn();
+        for (int offset = 1; offset <= _characters.Count; offset++)
+        {
+            int nextIndex = (_activeIndex + offset) % _characters.Count;
+            if (!_characters[nextIndex].IsAlive)
+                continue;
+
+            _activeIndex = nextIndex;
+            BeginTurn();
+            return;
+        }
     }
     public void BeginTurn()
     {
-        BaseCharacter active = ActiveCharacter;
+        BaseCharacter? active = ActiveCharacter;
+        if (active == null || !active.IsAlive)
+            return;
+
         active.ResetMovementForNewTurn();
 
-        if (active.Team == TeamEnum.Enemy)
+        if (active.CombatTeam == TeamEnum.Enemy)
         {
-            BaseCharacter target = _characters.FirstOrDefault(character => character.Team == TeamEnum.Party);
+            BaseCharacter? target = _characters.FirstOrDefault(
+                character => character.IsAlive && character.CombatTeam != TeamEnum.Enemy);
 
             if (target != null)
                 active.TryMoveToward(target);
         }
     }
-    public bool CanPlayerMove(BaseCharacter character) => _characters.Count > 0 && ReferenceEquals(ActiveCharacter, character) && character.Team == TeamEnum.Party;
+    public bool CanPlayerMove(BaseCharacter character) =>
+        !IsCombatOver &&
+        ReferenceEquals(ActiveCharacter, character) &&
+        character.IsAlive &&
+        character.CombatTeam == TeamEnum.Party;
 }

@@ -25,7 +25,7 @@ namespace TheUnbornQueen.GamePlaySystems.Graphics.GUI;
 /// <param name="yDimMap">The vertical scale of map sprites.</param>
 public class MapScene(string tileMapXML, string textureAtlasXML, float xDimMap, float yDimMap, string sceneName): SceneComponent()
 {
-    public string Name { get; } = sceneName;
+    protected string Name { get; } = sceneName;
     protected Vector2 SpriteScale = new(xDimMap, yDimMap);
     protected BaseGameMap Map;
     protected Container DisplayContainer;
@@ -35,12 +35,8 @@ public class MapScene(string tileMapXML, string textureAtlasXML, float xDimMap, 
     private Button EndTurn;
     private string EndTurnText = "END TURN";
     private SpriteFont TextFont;
-    private readonly TurnManager _turnManager = new();
-    private BaseCharacter? _pendingAttacker;
-    private Attack? _pendingAttack;
-    private Point _pendingAttackerLocation;
-    private CharacterDirection _pendingAttackerFacing;
-    private readonly List<Point> _pendingAttackTiles = [];
+    protected readonly TurnManager _turnManager = new();
+    private CombatActionController _combatActions;
     public sealed class SceneInformation(SelectionManager selection)
     {
         private readonly SelectionManager Selection = selection;
@@ -64,6 +60,7 @@ public class MapScene(string tileMapXML, string textureAtlasXML, float xDimMap, 
         {
             Characters.Add(character);
             character.CanEndMoveAt = (x, y) => !Characters.Any(other =>
+                other.IsAlive &&
                 !ReferenceEquals(other, character) &&
                 other.Location.X == x &&
                 other.Location.Y == y);
@@ -72,7 +69,7 @@ public class MapScene(string tileMapXML, string textureAtlasXML, float xDimMap, 
         {
             foreach (BaseCharacter character in Characters)
             {
-                if (character.Sprite.OnSelect())
+                if (character.IsAlive && character.Sprite.OnSelect())
                 {
                     character.RefreshReachableTiles();
                     Selection.Select(character);
@@ -83,47 +80,14 @@ public class MapScene(string tileMapXML, string textureAtlasXML, float xDimMap, 
     public SceneInformation SceneInfo;
     private void OnCharacterMoveAccepted(BaseCharacter character)
     {
-        ClearAttackPreview();
+        _combatActions.ClearAttackPreview();
         if (ReferenceEquals(Selection.SelectedItem, character))
             Selection.Select(null);
     }
     private void OnAttackPressed(BaseCharacter attacker)
     {
-        if (!_turnManager.CanPlayerMove(attacker) || !attacker.IsAlive || attacker.IsMoving || attacker.HasAttackedThisTurn)
-        {
-            ClearAttackPreview();
-            return;
-        }
-
-        if (ReferenceEquals(_pendingAttacker, attacker) && _pendingAttack != null)
-        {
-            bool usedAttack = CombatResolver.TryUseAttack(attacker, _pendingAttack, SceneInfo.Characters);
-            ClearAttackPreview();
-            if (usedAttack)
-                Selection.Select(null);
-            return;
-        }
-
-        ClearAttackPreview();
-        Attack? attack = attacker.GetPrimaryAttack();
-        if (attack == null)
-            return;
-
-        List<Point> attackTiles = CombatResolver.GetAttackTiles(attacker, attack);
-        if (attackTiles.Count == 0)
-            return;
-
-        _pendingAttacker = attacker;
-        _pendingAttack = attack;
-        _pendingAttackerLocation = attacker.Location;
-        _pendingAttackerFacing = attacker.Facing;
-        _pendingAttackTiles.AddRange(attackTiles.Distinct());
-    }
-    private void ClearAttackPreview()
-    {
-        _pendingAttacker = null;
-        _pendingAttack = null;
-        _pendingAttackTiles.Clear();
+        if (_combatActions.PressPrimaryAttack(attacker))
+            Selection.Select(null);
     }
     /// <summary>
     /// Initializes the map scene, characters, UI containers, selection details, and dialogue display.
@@ -146,21 +110,26 @@ public class MapScene(string tileMapXML, string textureAtlasXML, float xDimMap, 
         Atlas = TextureAtlas.FromFile(Content, textureAtlasXML);
         
         // Create Scene Characters
-        BaseCharacter slime = new("Hero", "bat-animation", Atlas);
-        BaseCharacter slime2 = new("Hero2", "slime-animation", Atlas, TeamEnum.Enemy);
-
+        BaseCharacter bat = new("Hero", "bat-animation", Atlas);
+        BaseCharacter slime1 = new("Enemy", "slime-animation", Atlas, TeamEnum.Enemy);
+        BaseCharacter slime2 = new("Other Enemy", "slime-animation", Atlas, TeamEnum.Enemy);
         var basicStrike = new Attack("Basic Strike", "A Basic Strike", ActionEffect.physical, 10f, new Dictionary<Point, float>
         {
-            [new Point(0, -1)] = 1f
+            [new Point(0, -1)] = 1f,
+            [new Point(0, -2)] = 1f
         });
         Weapon sword = new("sword", [basicStrike]);
-        slime.Equip(sword, EquipableLocation.Right_Hand);
+        bat.Equip(sword, EquipableLocation.Right_Hand);
+        slime2.Equip(sword, EquipableLocation.Right_Hand);
 
-        SceneInfo.Add(slime);
+        SceneInfo.Add(bat);
+        SceneInfo.Add(slime1);
         SceneInfo.Add(slime2);
         SceneInfo.MoveCharacter("Hero", 4, 4);
-        SceneInfo.MoveCharacter("Hero2", 4, 3);
+        SceneInfo.MoveCharacter("Enemy", 4, 3);
+        SceneInfo.MoveCharacter("Other Enemy", 4, 2);
         _turnManager.Start(SceneInfo.Characters);
+        _combatActions = new(_turnManager, SceneInfo.Characters);
         SceneManager._inputHandler.ChangeState(new InputActive(OnAttackPressed));
         foreach (BaseCharacter character in SceneInfo.Characters)
         {
@@ -205,7 +174,7 @@ public class MapScene(string tileMapXML, string textureAtlasXML, float xDimMap, 
         EndTurn = new(0, 0, EndTurnText, DisplayFont, EndTurnTextSize.X, EndTurnTextSize.Y)
         {
             OnButtonAction = () => {
-                ClearAttackPreview();
+                _combatActions.ClearAttackPreview();
                 _turnManager.EndTurn();
                 Selection.Select(null);
             }
@@ -222,15 +191,9 @@ public class MapScene(string tileMapXML, string textureAtlasXML, float xDimMap, 
         base.Update(gameTime);
         SceneInfo?.Update(gameTime);
         Selection.UpdateSelectedItem();
-        if (_pendingAttacker != null &&
-            (!ReferenceEquals(Selection.SelectedItem, _pendingAttacker) ||
-             !_turnManager.CanPlayerMove(_pendingAttacker) ||
-             _pendingAttacker.IsMoving ||
-             _pendingAttacker.Location != _pendingAttackerLocation ||
-             _pendingAttacker.Facing != _pendingAttackerFacing))
-        {
-            ClearAttackPreview();
-        }
+        if (Selection.SelectedItem is BaseCharacter selectedCharacter && !selectedCharacter.IsAlive)
+            Selection.Select(null);
+        _combatActions.UpdatePreview(Selection.SelectedItem as BaseCharacter);
         SceneManager._inputHandler.Update(gameTime, Selection.SelectedItem);
 
         _turnManager.Update(gameTime);
@@ -265,7 +228,7 @@ public class MapScene(string tileMapXML, string textureAtlasXML, float xDimMap, 
             }
         }
 
-        foreach (Point tile in _pendingAttackTiles)
+        foreach (Point tile in _combatActions.PendingAttackTiles)
         {
             var tileBounds = new Rectangle(
                 Map.Rectangle.Left + (int)(tile.X * Map.TileWidth),

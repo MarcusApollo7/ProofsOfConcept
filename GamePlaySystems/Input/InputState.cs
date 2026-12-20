@@ -23,7 +23,7 @@ public class InputActive(Action<BaseCharacter> attackAction): InputState
 {
     public override void UpdateState(GameTime gameTime, ISelectable? selectedItem)
     {
-        if (selectedItem is BaseCharacter character && character.Team == TeamEnum.Party && character.CanAcceptPlayerInput?.Invoke() == true)
+        if (selectedItem is BaseCharacter character && character.CombatTeam == TeamEnum.Party && character.CanAcceptPlayerInput?.Invoke() == true)
         {
             if (Core.Input.Keyboard.WasKeyJustPressed(Keys.Q))
             {

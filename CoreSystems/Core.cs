@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using TheUnbornQueen.CoreSystems.Audio;
 using TheUnbornQueen.CoreSystems.Graphics.GUI;
 using TheUnbornQueen.CoreSystems.Input;
 
@@ -36,25 +37,34 @@ public class Core : Game
     /// Gets the content manager used to load global assets.
     /// </summary>
     public static new ContentManager Content { get; private set; }
+
     /// <summary>
     /// Gets a reference to the input management system.
     /// </summary>
     public static InputManager Input { get; private set; }
+
+    /// <summary>
+    /// Gets a reference to the audio manager.
+    /// </summary>
+    public static AudioManager Audio { get; private set; }
+
     /// <summary>
     /// Gets or Sets a value that indicates if the game should exit when the esc key on the keyboard is pressed.
     /// </summary>
     public static bool ExitOnEscape { get; set; }
+
     /// <summary>
     /// The width of the screen in pixels
     /// </summary>
     public static int ScreenWidth => GraphicsDevice.Viewport.Width;
+
     /// <summary>
     /// The height of the screen in pixels
     /// </summary>
     public static int ScreenHeight => GraphicsDevice.Viewport.Height;
+
     internal static Texture2D WhiteRectangle;
     private static SceneComponent ActiveScene;
-
     private static SceneComponent NextScene;
 
     /// <summary>
@@ -106,12 +116,11 @@ public class Core : Game
 
     protected override void Initialize()
     {
-
-
         // Set the core's graphics device to a reference of the base Game's
         // graphics device.
         GraphicsDevice = base.GraphicsDevice;
 
+        Audio = new AudioManager();
 
         base.Initialize();
         // Create the sprite batch instance.
@@ -119,17 +128,27 @@ public class Core : Game
 
         // Create a new input manager.
         Input = new InputManager();
+
+        // Create a new audio manager.
+        
     }
     protected override void LoadContent()
     {
         WhiteRectangle = new Texture2D(Core.GraphicsDevice, 1, 1);
         WhiteRectangle.SetData([Color.White]);
+        Audio.LoadContent(Content);
+    }
+    protected override void UnloadContent()
+    {
+        Audio.Dispose();
+
+        base.UnloadContent();
     }
     protected override void Update(GameTime gameTime)
     {
         // Update the input manager.
         Input.Update(gameTime);
-
+        Audio.Update(gameTime);
         if (ExitOnEscape && Input.Keyboard.WasKeyJustPressed(Keys.Escape))
         {
             Exit();

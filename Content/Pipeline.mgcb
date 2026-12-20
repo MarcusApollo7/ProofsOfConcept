@@ -13,19 +13,24 @@
 
 #---------------------------------- Content ---------------------------------#
 
+#begin Audio/Sfx/AttackMiss.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/build:Audio/Sfx/AttackMiss.wav
+
+#begin Audio/Sfx/soundza-deep-punch-impact.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/build:Audio/Sfx/soundza-deep-punch-impact.wav;Audio/Sfx/AttackHit.wav
+
 #begin Fonts/Roboto-Regular.spritefont
 /importer:FontDescriptionImporter
 /processor:FontDescriptionProcessor
 /processorParam:PremultiplyAlpha=True
 /processorParam:TextureFormat=Compressed
 /build:Fonts/Roboto-Regular.spritefont
-
-#begin Fonts/Roboto-Small.spritefont
-/importer:FontDescriptionImporter
-/processor:FontDescriptionProcessor
-/processorParam:PremultiplyAlpha=True
-/processorParam:TextureFormat=Compressed
-/build:Fonts/Roboto-Small.spritefont
 
 #begin Fonts/Roboto-Small.spritefont
 /importer:FontDescriptionImporter

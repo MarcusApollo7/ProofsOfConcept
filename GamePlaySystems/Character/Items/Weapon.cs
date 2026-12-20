@@ -13,7 +13,7 @@ public interface IWeapon
 public class Weapon: ItemBase, IWeapon
 {
     
-    public Attack[] Attacks { get; set; }
+    public Attack[] Attacks { get; }
     public Dictionary<string, float> WeaponStats {get; }
     public Weapon(string name, Attack[] attacks)
     {
