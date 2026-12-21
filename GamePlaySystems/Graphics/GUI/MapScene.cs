@@ -109,25 +109,12 @@ public class MapScene(string tileMapXML, string textureAtlasXML, float xDimMap, 
         // Load Atals
         Atlas = TextureAtlas.FromFile(Content, textureAtlasXML);
         
-        // Create Scene Characters
-        BaseCharacter bat = new("Hero", "bat-animation", Atlas);
-        BaseCharacter slime1 = new("Enemy", "slime-animation", Atlas, TeamEnum.Enemy);
-        BaseCharacter slime2 = new("Other Enemy", "slime-animation", Atlas, TeamEnum.Enemy);
-        var basicStrike = new Attack("Basic Strike", "A Basic Strike", ActionEffect.physical, 10f, new Dictionary<Point, float>
-        {
-            [new Point(0, -1)] = 1f,
-            [new Point(0, -2)] = 1f
-        });
-        Weapon sword = new("sword", [basicStrike]);
-        bat.Equip(sword, EquipableLocation.Right_Hand);
-        slime2.Equip(sword, EquipableLocation.Right_Hand);
-
-        SceneInfo.Add(bat);
-        SceneInfo.Add(slime1);
-        SceneInfo.Add(slime2);
-        SceneInfo.MoveCharacter("Hero", 4, 4);
-        SceneInfo.MoveCharacter("Enemy", 4, 3);
-        SceneInfo.MoveCharacter("Other Enemy", 4, 2);
+        // Load Scene Characters
+        AttackCatalog attackCatalog = AttackCatalog.Load(Content, "attacks.json");
+        WeaponCatalog weaponCatalog = WeaponCatalog.Load(Content, "weapons.json", attackCatalog);
+        CharacterCatalog characterCatalog = CharacterCatalog.Load(Content, "characters.json", Atlas, weaponCatalog);
+        foreach (BaseCharacter character in characterCatalog.Characters)
+            SceneInfo.Add(character);
         _turnManager.Start(SceneInfo.Characters);
         _combatActions = new(_turnManager, SceneInfo.Characters);
         SceneManager._inputHandler.ChangeState(new InputActive(OnAttackPressed));

@@ -57,3 +57,12 @@
 #begin Tilesets/tilemap-walk-definition.xml
 /copy:Tilesets/tilemap-walk-definition.xml
 
+#begin Data/weapons.json
+/copy:Data/weapons.json
+
+#begin Data/characters.json
+/copy:Data/characters.json
+
+#begin Data/attacks.json
+/copy:Data/attacks.json
+

@@ -313,7 +313,7 @@ public abstract class GUIComponent: IGUIComponent
     }
     public bool OnSelect()
     {
-        if (Hover() && Core.Input.Mouse.WasButtonJustPressed(MouseButton.Left))
+        if (Hover() && Core.Input.WasActionJustPressed(InputAction.PrimaryClick))
             return true;
         else
             return false;

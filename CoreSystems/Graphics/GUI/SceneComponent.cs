@@ -24,7 +24,7 @@ public class SceneComponent: GUIComponent, IDisposable
         }
         public void UpdateSelectedItem()
         {
-            if (Core.Input.Mouse.WasButtonJustPressed(MouseButton.Right))
+            if (Core.Input.WasActionJustPressed(InputAction.SecondaryClick))
             {
                 SelectedItem = null;
                 SelectionChanged?.Invoke(null);

@@ -149,7 +149,7 @@ public class Core : Game
         // Update the input manager.
         Input.Update(gameTime);
         Audio.Update(gameTime);
-        if (ExitOnEscape && Input.Keyboard.WasKeyJustPressed(Keys.Escape))
+        if (ExitOnEscape && Input.WasActionJustPressed(InputAction.Exit))
         {
             Exit();
         }

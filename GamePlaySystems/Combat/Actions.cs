@@ -61,4 +61,5 @@ public abstract class GameAction(string name, string description, ActionEffect a
 public class Attack(string name, string description, ActionEffect actionType, float baseStrength, Dictionary<Point, float> pattern)
     : GameAction(name, description, actionType, baseStrength, pattern)
 {
+    public string Id { get; init; }
 }

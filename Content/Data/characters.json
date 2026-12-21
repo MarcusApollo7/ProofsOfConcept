@@ -1,0 +1,35 @@
+[
+  {
+    "id": "hero",
+    "name": "Hero",
+    "description": "",
+    "spriteName": "bat-animation",
+    "team": "Party",
+    "x": 4,
+    "y": 4,
+    "equipment": [
+      { "weaponId": "sword", "location": "Right_Hand" }
+    ]
+  },
+  {
+    "id": "enemy",
+    "name": "Enemy",
+    "description": "",
+    "spriteName": "slime-animation",
+    "team": "Enemy",
+    "x": 4,
+    "y": 3
+  },
+  {
+    "id": "other-enemy",
+    "name": "Other Enemy",
+    "description": "",
+    "spriteName": "slime-animation",
+    "team": "Enemy",
+    "x": 4,
+    "y": 2,
+    "equipment": [
+      { "weaponId": "sword", "location": "Right_Hand" }
+    ]
+  }
+]

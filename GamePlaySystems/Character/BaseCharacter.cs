@@ -145,7 +145,7 @@ public class BaseCharacter(string name, string spriteName, TextureAtlas atlas, T
     }
     public void HandleInput()
     {
-        if (!IsAlive || CombatTeam != TeamEnum.Party || CanAcceptPlayerInput?.Invoke() != true || HasMovedThisTurn || !Core.Input.Mouse.WasButtonJustPressed(MouseButton.Left))
+        if (!IsAlive || CombatTeam != TeamEnum.Party || CanAcceptPlayerInput?.Invoke() != true || HasMovedThisTurn || !Core.Input.WasActionJustPressed(InputAction.PrimaryClick))
             return;
 
         BaseGameMap map = Sprite.Map;

@@ -1,0 +1,12 @@
+[
+  {
+    "id": "sword",
+    "name": "Sword",
+    "description": "A basic sword.",
+    "stats": {
+      "str": 1.75,
+      "dex": 1.75
+    },
+    "attackIds": [ "basic-strike" ]
+  }
+]

@@ -12,13 +12,16 @@ public interface IWeapon
 
 public class Weapon: ItemBase, IWeapon
 {
-    
+    public string Id { get; }
     public Attack[] Attacks { get; }
-    public Dictionary<string, float> WeaponStats {get; }
-    public Weapon(string name, Attack[] attacks)
+    public Dictionary<string, float> WeaponStats { get; }
+
+    public Weapon(string id, string name, string description, Attack[] attacks, Dictionary<string, float> weaponStats)
     {
+        Id = id;
         Name = name;
+        Description = description;
         Attacks = attacks;
-        WeaponStats = CharacterItemsConstants.BasicSwordStats;
+        WeaponStats = weaponStats;
     }
 }

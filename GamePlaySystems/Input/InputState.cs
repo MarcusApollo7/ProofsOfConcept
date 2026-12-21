@@ -1,6 +1,5 @@
 ﻿using System;
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Input;
 using TheUnbornQueen.CoreSystems;
 using TheUnbornQueen.CoreSystems.Input;
 using TheUnbornQueen.GamePlaySystems.Character;
@@ -25,19 +24,19 @@ public class InputActive(Action<BaseCharacter> attackAction): InputState
     {
         if (selectedItem is BaseCharacter character && character.CombatTeam == TeamEnum.Party && character.CanAcceptPlayerInput?.Invoke() == true)
         {
-            if (Core.Input.Keyboard.WasKeyJustPressed(Keys.Q))
+            if (Core.Input.WasActionJustPressed(InputAction.RotateLeft))
             {
                 character.RotateLeft();
                 return;
             }
 
-            if (Core.Input.Keyboard.WasKeyJustPressed(Keys.E))
+            if (Core.Input.WasActionJustPressed(InputAction.RotateRight))
             {
                 character.RotateRight();
                 return;
             }
 
-            if (Core.Input.Keyboard.WasKeyJustPressed(Keys.Space))
+            if (Core.Input.WasActionJustPressed(InputAction.Attack))
             {
                 attackAction(character);
                 return;
