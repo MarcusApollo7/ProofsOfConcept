@@ -13,17 +13,38 @@
 
 #---------------------------------- Content ---------------------------------#
 
+#begin Audio/sfx/AttackHit.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/build:Audio/sfx/AttackHit.wav;Audio/Sfx/AttackHit
+
 #begin Audio/Sfx/AttackMiss.wav
 /importer:WavImporter
 /processor:SoundEffectProcessor
 /processorParam:Quality=Best
 /build:Audio/Sfx/AttackMiss.wav
 
-#begin Audio/Sfx/soundza-deep-punch-impact.wav
-/importer:WavImporter
-/processor:SoundEffectProcessor
-/processorParam:Quality=Best
-/build:Audio/Sfx/soundza-deep-punch-impact.wav;Audio/Sfx/AttackHit.wav
+#begin Data/attacks.json
+/copy:Data/attacks.json
+
+#begin Data/characters.json
+/copy:Data/characters.json
+
+#begin Data/EconConnections.json
+/copy:Data/EconConnections.json
+
+#begin Data/EconNodes.json
+/copy:Data/EconNodes.json;Data/econNodes.json
+
+#begin Data/Settlements.json
+/copy:Data/Settlements.json
+
+#begin Data/TradeGoods.json
+/copy:Data/TradeGoods.json
+
+#begin Data/weapons.json
+/copy:Data/weapons.json
 
 #begin Fonts/Roboto-Regular.spritefont
 /importer:FontDescriptionImporter
@@ -56,13 +77,4 @@
 
 #begin Tilesets/tilemap-walk-definition.xml
 /copy:Tilesets/tilemap-walk-definition.xml
-
-#begin Data/weapons.json
-/copy:Data/weapons.json
-
-#begin Data/characters.json
-/copy:Data/characters.json
-
-#begin Data/attacks.json
-/copy:Data/attacks.json
 

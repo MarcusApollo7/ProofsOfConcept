@@ -23,10 +23,9 @@ namespace TheUnbornQueen.GamePlaySystems.Graphics.GUI;
 /// <param name="textureAtlasXML">The path to the texture atlas XML file.</param>
 /// <param name="xDimMap">The horizontal scale of map sprites.</param>
 /// <param name="yDimMap">The vertical scale of map sprites.</param>
-public class MapScene(string tileMapXML, string textureAtlasXML, float xDimMap, float yDimMap, string sceneName): SceneComponent()
+public class MapScene(string tileMapXML, string textureAtlasXML, float xDimMap, float yDimMap): SceneComponent()
 {
-    protected string Name { get; } = sceneName;
-    protected Vector2 SpriteScale = new(xDimMap, yDimMap);
+    private Vector2 SpriteScale = new(xDimMap, yDimMap);
     protected BaseGameMap Map;
     protected Container DisplayContainer;
     protected Container PotraitContainer;

@@ -1,0 +1,21 @@
+{
+  "Settlements": [
+    {
+      "NodeId": "ara",
+      "Buildings": {
+        "FarmBasic": {
+          "Level": 5,
+          "pm": "FarmBasic"
+        },
+        "FarmLivestockBasic": {
+          "Level": 5,
+          "pm": "FarmLivestockBasic"
+        },
+        "OrchardBasic": {
+          "Level": 5,
+          "pm": "OrchardBasic"
+        }
+      }
+    }
+  ]
+}

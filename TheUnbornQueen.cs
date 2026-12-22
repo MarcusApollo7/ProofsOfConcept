@@ -14,7 +14,7 @@ public class TheUnbornQueen : Core
     protected override void Initialize()
     {
         base.Initialize();
-        ChangeScene(new MainMenuScene());
+        ChangeScene(new EconomicMapScene());
     }
     protected override void LoadContent()
     {
