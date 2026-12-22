@@ -162,6 +162,8 @@ public abstract class GUIComponent: IGUIComponent
     /// The RenderTarget for the component
     /// </summary>
     protected RenderTarget2D RenderTarget;
+    private DepthFormat _renderTargetDepthFormat;
+    protected virtual DepthFormat RenderTargetDepthFormat => DepthFormat.None;
     /// <summary>
     /// Default GUIComponent Constructor
     /// </summary>
@@ -368,9 +370,15 @@ public abstract class GUIComponent: IGUIComponent
         GraphicsDevice ??= Core.GraphicsDevice; 
         int width = Math.Max(1, Rectangle.Width);
         int height = Math.Max(1, Rectangle.Height);
+        DepthFormat depthFormat = RenderTargetDepthFormat;
 
-        if (RenderTarget != null && RenderTarget.Width == width && RenderTarget.Height == height)
+        if (RenderTarget != null &&
+            RenderTarget.Width == width &&
+            RenderTarget.Height == height &&
+            _renderTargetDepthFormat == depthFormat)
+        {
             return;
+        }
 
         RenderTarget?.Dispose();
         RenderTarget = new RenderTarget2D(
@@ -379,9 +387,10 @@ public abstract class GUIComponent: IGUIComponent
             height,
             false,
             SurfaceFormat.Color,
-            DepthFormat.None,
+            depthFormat,
             0,
             RenderTargetUsage.PreserveContents);
+        _renderTargetDepthFormat = depthFormat;
     }
     private SizeMode ChangeSizeMode(SizeMode sizeMode)
     {

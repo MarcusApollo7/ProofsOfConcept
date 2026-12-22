@@ -12,6 +12,11 @@ namespace TheUnbornQueen.GamePlaySystems.Economy;
 public sealed class EconomicMap
 {
     private const float NodeMarkerHalfSize = 0.12f;
+    private readonly Color EconNodeColor  = Color.Yellow;
+    private readonly Color CenterColor = Color.Red;
+    private readonly Color HighlightColor = Color.Cyan;
+    private readonly Color PlaneColor = Color.GreenYellow * 0.5f;
+    private readonly Color SecondaryPlaneColor = Color.Orange * 0.5f;
     private readonly VertexPositionColor[] _connections;
 
     public sealed record EconNode(string Id, string Name, Vector3 Position) : ISelectable
@@ -180,17 +185,40 @@ public sealed class EconomicMap
         foreach (EconNode node in Nodes)
         {
             Color markerColor = string.Equals(node.Id, highlightedNodeId, StringComparison.OrdinalIgnoreCase)
-                ? Color.Cyan
-                : node.Position == Vector3.Zero ? Color.Red : Color.Yellow;
+                ? HighlightColor
+                : node.Position == Vector3.Zero ? CenterColor : EconNodeColor;
             AddMarkerAxis(nodeMarkers, node.Position, Vector3.UnitX, markerColor);
             AddMarkerAxis(nodeMarkers, node.Position, Vector3.UnitY, markerColor);
             AddMarkerAxis(nodeMarkers, node.Position, Vector3.UnitZ, markerColor);
         }
         VertexPositionColor[] markerVertices = nodeMarkers.ToArray();
 
+        VertexPositionColor[] planes =
+        [
+            // Quad at x = -2.5
+            new(new Vector3(-2.5f, -5f, -5f), PlaneColor),
+            new(new Vector3(-2.5f,  5f, -5f), PlaneColor),
+            new(new Vector3(-2.5f,  5f,  5f), PlaneColor),
+            new(new Vector3(-2.5f, -5f, -5f), PlaneColor),
+            new(new Vector3(-2.5f,  5f,  5f), PlaneColor),
+            new(new Vector3(-2.5f, -5f,  5f), PlaneColor),
+
+            // Quad at x = 2.5
+            new(new Vector3( 2.5f, -5f, -5f), SecondaryPlaneColor),
+            new(new Vector3( 2.5f,  5f, -5f), SecondaryPlaneColor),
+            new(new Vector3( 2.5f,  5f,  5f), SecondaryPlaneColor),
+            new(new Vector3( 2.5f, -5f, -5f), SecondaryPlaneColor),
+            new(new Vector3( 2.5f,  5f,  5f), SecondaryPlaneColor),
+            new(new Vector3( 2.5f, -5f,  5f), SecondaryPlaneColor)
+        ];
         foreach (EffectPass pass in effect.CurrentTechnique.Passes)
         {
             pass.Apply();
+            device.DrawUserPrimitives(
+                PrimitiveType.TriangleList,
+                planes,
+                0,
+                4);
             if (_connections.Length > 0)
             {
                 device.DrawUserPrimitives(
