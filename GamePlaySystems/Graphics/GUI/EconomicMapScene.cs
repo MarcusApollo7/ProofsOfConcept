@@ -2,6 +2,9 @@
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
 using TheUnbornQueen.CoreSystems;
 using TheUnbornQueen.CoreSystems.Graphics.GUI;
 using TheUnbornQueen.CoreSystems.Graphics.GUI.BasicGUIComponents;
@@ -26,8 +29,17 @@ public sealed class EconomicMapScene : SceneComponent
     public EconomicWorld EconomicWorld;
     private EconomicMap _economicMap;
     private EconomicMap.EconNode _hoveredNode;
-    private SelectionData _selectedNodeData;
     public TradeGoodCatalog TradeGoods { get; private set; }
+    private Container _economicPanel;
+    private Container _panelAccent;
+    private Container _panelDivider;
+    private TextBox _tradeOrdersTitle;
+    private TextBox _focusedLocationText;
+    private TextBox _tradeOrdersLegend;
+    private TextBox _goodsTitle;
+    private ScrollableTable _goodsTable;
+    private ScrollableTable _tradeOrderTable;
+    private string _displayedTradeOrderNodeId;
     private Button EndTurn;
     private string EndTurnText = "END TURN";
 
@@ -44,18 +56,109 @@ public sealed class EconomicMapScene : SceneComponent
         {
             VertexColorEnabled = true
         };
+        Viewport viewport = Core.GraphicsDevice.Viewport;
+        _economicPanel = new Container(new Color(40, 35, 48), viewport.Width, Math.Max(1, viewport.Height - (int)(viewport.Height * MapHeightRatio)));
+        _panelAccent = new Container(Color.Tan, viewport.Width, 3);
+        _panelDivider = new Container(new Color(105, 92, 82), 2, 1);
+        AddChild(_economicPanel);
+        AddChild(_panelAccent);
+        AddChild(_panelDivider);
+
+        _tradeOrdersTitle = CreateLabel("LOCATION TRADE ORDERS", DisplayFont);
+        _focusedLocationText = CreateLabel("Hover over or select a location to inspect its orders", TextFont);
+        _tradeOrdersLegend = CreateLabel("SELL = surplus    BUY = unmet target stock", TextFont);
+        _tradeOrdersLegend.TextColor = Color.Wheat;
+        _goodsTitle = CreateLabel("GOODS & BASE PRICES", DisplayFont);
+        AddChild(_tradeOrdersTitle);
+        AddChild(_focusedLocationText);
+        AddChild(_tradeOrdersLegend);
+        AddChild(_goodsTitle);
+
         Point EndTurnTextSize = DisplayFont.MeasureString(EndTurnText).ToPoint();
-        EndTurn = new(0, 0, EndTurnText, DisplayFont, EndTurnTextSize.X, EndTurnTextSize.Y)
+        EndTurn = new(0, 0, EndTurnText, DisplayFont, EndTurnTextSize.X + 24, EndTurnTextSize.Y + 12)
         {
-            AlignmentToParentX = HorizontalAlignment.Right,
-            AlignmentToParentY = VerticalAlignment.Bottom,
             OnButtonAction = () => {
                 EconomicWorld.Tick();
                 Selection.Select(null);
+                RefreshTradeOrderTable(force: true);
             }
         };
         AddChild(EndTurn);
+
+        _goodsTable = new ScrollableTable(
+            0,
+            0,
+            1,
+            1,
+            TextFont,
+            new[] { "GOOD", "BASE PRICE" },
+            TradeGoods.Goods
+                .OrderBy(good => good.Type)
+                .Select(good => new[]
+                {
+                    good.Type.ToString(),
+                    good.BasePrice.ToString("0.##", CultureInfo.InvariantCulture)
+                }))
+        {
+            BackgroundColor = new Color(40, 35, 48)
+        };
+        AddChild(_goodsTable);
+        _tradeOrderTable = new ScrollableTable(
+            0,
+            0,
+            1,
+            1,
+            TextFont,
+            new[] { "SIDE", "GOOD", "QUANTITY" },
+            Array.Empty<string[]>())
+        {
+            BackgroundColor = new Color(40, 35, 48)
+        };
+        AddChild(_tradeOrderTable);
+        UpdateEconomicPanelLayout(viewport);
         UpdateCamera();
+    }
+
+    public override void ResizeGUI()
+    {
+        base.ResizeGUI();
+
+        if (_economicPanel != null)
+            UpdateEconomicPanelLayout(Core.GraphicsDevice.Viewport);
+        if (_effect != null)
+            UpdateCamera();
+    }
+
+    private static TextBox CreateLabel(string text, SpriteFont font) => new(0, 0, text, font, 1, 1)
+    {
+        BackgroundOpacity = 0f
+    };
+
+    private void UpdateEconomicPanelLayout(Viewport viewport)
+    {
+        int mapHeight = (int)(viewport.Height * MapHeightRatio);
+        int panelHeight = Math.Max(1, viewport.Height - mapHeight);
+        int dividerX = (int)(viewport.Width * 0.68f);
+        int leftWidth = Math.Max(1, dividerX - 48);
+        int rightX = dividerX + 24;
+        int rightWidth = Math.Max(1, viewport.Width - rightX - 24);
+        int titleHeight = DisplayFont.LineSpacing + 8;
+        int detailHeight = TextFont.LineSpacing + 6;
+        int tableY = mapHeight + 16 + titleHeight + detailHeight * 2 + 8;
+        int tableHeight = Math.Max(1, viewport.Height - tableY - 16);
+
+        _economicPanel.SetBounds(0, mapHeight, viewport.Width, panelHeight);
+        _panelAccent.SetBounds(0, mapHeight, viewport.Width, 3);
+        _panelDivider.SetBounds(dividerX, mapHeight + 18, 2, Math.Max(1, panelHeight - 36));
+        _tradeOrdersTitle.SetBounds(24, mapHeight + 12, leftWidth, titleHeight);
+        _focusedLocationText.SetBounds(24, mapHeight + 12 + titleHeight, leftWidth, detailHeight);
+        _tradeOrdersLegend.SetBounds(24, mapHeight + 12 + titleHeight + detailHeight, leftWidth, detailHeight);
+        _tradeOrderTable.SetBounds(24, tableY, leftWidth, tableHeight);
+        _goodsTitle.SetBounds(rightX, mapHeight + 12, rightWidth, titleHeight);
+        _goodsTable.SetBounds(rightX, mapHeight + 12 + titleHeight + 8, rightWidth, Math.Max(1, panelHeight - titleHeight - 36));
+
+        int buttonWidth = EndTurn.Rectangle.Width;
+        EndTurn.SetBounds(Math.Max(24, dividerX - buttonWidth - 24), mapHeight + 12, buttonWidth, EndTurn.Rectangle.Height);
     }
 
     public override void Update(GameTime gameTime)
@@ -86,17 +189,20 @@ public sealed class EconomicMapScene : SceneComponent
             _cameraYaw += mouse.XDelta * MouseOrbitSensitivity;
         if (mouse.IsButtonDown(MouseButton.Middle))
             _cameraPitch -= mouse.YDelta * MouseOrbitSensitivity;
-        _cameraDistance -= mouse.ScrollWheelDelta * MouseZoomSensitivity;
+
+        Viewport viewport = Core.GraphicsDevice.Viewport;
+        int mapHeight = (int)(viewport.Height * MapHeightRatio);
+        if (mouse.Position.Y >= 0 && mouse.Position.Y < mapHeight)
+            _cameraDistance -= mouse.ScrollWheelDelta * MouseZoomSensitivity;
 
         _cameraPitch = MathHelper.Clamp(_cameraPitch, -1.4f, 1.4f);
         _cameraDistance = MathHelper.Clamp(_cameraDistance, 5f, 40f);
         UpdateCamera();
 
-        Viewport viewport = Core.GraphicsDevice.Viewport;
-        int mapHeight = (int)(viewport.Height * MapHeightRatio);
         UpdateHoveredNode(Core.Input.Mouse.Position, new Viewport(0, 0, viewport.Width, mapHeight));
         if (_hoveredNode != null && Core.Input.WasActionJustPressed(InputAction.PrimaryClick))
             Selection.Select(_hoveredNode);
+        RefreshTradeOrderTable();
 
         base.Update(gameTime);
         Selection.UpdateSelectedItem();
@@ -165,87 +271,79 @@ public sealed class EconomicMapScene : SceneComponent
         int mapHeight = (int)(fullViewport.Height * MapHeightRatio);
         Viewport mapViewport = new(0, 0, fullViewport.Width, mapHeight);
 
+        RenderTarget2D panelTarget = _economicPanel.Draw(Core.SpriteBatch);
+        RenderTarget2D accentTarget = _panelAccent.Draw(Core.SpriteBatch);
+        RenderTarget2D dividerTarget = _panelDivider.Draw(Core.SpriteBatch);
+        RenderTarget2D tradeOrdersTitleTarget = _tradeOrdersTitle.Draw(Core.SpriteBatch);
+        RenderTarget2D focusedLocationTarget = _focusedLocationText.Draw(Core.SpriteBatch);
+        RenderTarget2D tradeOrdersLegendTarget = _tradeOrdersLegend.Draw(Core.SpriteBatch);
+        RenderTarget2D goodsTitleTarget = _goodsTitle.Draw(Core.SpriteBatch);
+        RenderTarget2D goodsTableTarget = _goodsTable.Draw(Core.SpriteBatch);
+        RenderTarget2D tradeOrderTableTarget = _tradeOrderTable.Draw(Core.SpriteBatch);
+        RenderTarget2D endTurnTarget = EndTurn.Draw(Core.SpriteBatch);
+
         device.SetRenderTarget(null);
         device.Viewport = fullViewport;
         device.Clear(Color.CornflowerBlue);
         device.Viewport = mapViewport;
         device.Clear(ClearOptions.DepthBuffer, Color.Transparent, 1f, 0);
+        device.BlendState = BlendState.Opaque;
         device.DepthStencilState = DepthStencilState.Default;
         device.RasterizerState = RasterizerState.CullNone;
         string highlightedNodeId = _hoveredNode?.Id ?? (Selection.SelectedItem as EconomicMap.EconNode)?.Id;
         _economicMap.Draw(device, _effect, highlightedNodeId);
 
         device.Viewport = fullViewport;
-        DrawEconomicUi(fullViewport, mapHeight);
+        Core.SpriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend);
+        Core.SpriteBatch.Draw(panelTarget, _economicPanel.Rectangle, Color.White);
+        Core.SpriteBatch.Draw(accentTarget, _panelAccent.Rectangle, Color.White);
+        Core.SpriteBatch.Draw(dividerTarget, _panelDivider.Rectangle, Color.White);
+        Core.SpriteBatch.Draw(tradeOrdersTitleTarget, _tradeOrdersTitle.Rectangle, Color.White);
+        Core.SpriteBatch.Draw(focusedLocationTarget, _focusedLocationText.Rectangle, Color.White);
+        Core.SpriteBatch.Draw(tradeOrdersLegendTarget, _tradeOrdersLegend.Rectangle, Color.White);
+        Core.SpriteBatch.Draw(goodsTitleTarget, _goodsTitle.Rectangle, Color.White);
+        Core.SpriteBatch.Draw(goodsTableTarget, _goodsTable.Rectangle, Color.White);
+        Core.SpriteBatch.Draw(tradeOrderTableTarget, _tradeOrderTable.Rectangle, Color.White);
+        Core.SpriteBatch.Draw(endTurnTarget, EndTurn.Rectangle, Color.White);
+        Core.SpriteBatch.End();
     }
 
-    private void DrawEconomicUi(Viewport viewport, int mapHeight)
+    private void RefreshTradeOrderTable(bool force = false)
     {
-        SpriteBatch spriteBatch = Core.SpriteBatch;
-        int panelHeight = viewport.Height - mapHeight;
-        Rectangle panelBounds = new(0, mapHeight, viewport.Width, panelHeight);
-        int dividerX = (int)(viewport.Width * 0.68f);
-        Rectangle dividerBounds = new(dividerX, mapHeight + 18, 2, panelHeight - 36);
+        EconomicMap.EconNode focusedNode = _hoveredNode ?? Selection.SelectedItem as EconomicMap.EconNode;
+        string focusedLocation = focusedNode?.Name ?? "Hover over or select a location to inspect its orders";
+        if (_focusedLocationText.Text != focusedLocation)
+            _focusedLocationText.Text = focusedLocation;
+        if (!force && string.Equals(_displayedTradeOrderNodeId, focusedNode?.Id, StringComparison.OrdinalIgnoreCase))
+            return;
 
-        spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend);
-        spriteBatch.Draw(Core.WhiteRectangle, panelBounds, new Color(40, 35, 48));
-        spriteBatch.Draw(Core.WhiteRectangle, new Rectangle(0, mapHeight, viewport.Width, 3), Color.Tan);
-        spriteBatch.Draw(Core.WhiteRectangle, dividerBounds, new Color(105, 92, 82));
-
-        spriteBatch.DrawString(DisplayFont, "ECONOMIC MAP", new Vector2(24, mapHeight + 16), Color.White);
-        spriteBatch.DrawString(
-            TextFont,
-            $"{_economicMap.Nodes.Count} locations  |  {_economicMap.Connections.Count} trade routes  |  {TradeGoods.Goods.Count} trade goods",
-            new Vector2(24, mapHeight + 82),
-            Color.Wheat);
-        spriteBatch.DrawString(
-            TextFont,
-            "Trade goods: Grain, Fruit, Meat, Iron, Copper, Tools, and more",
-            new Vector2(24, mapHeight + 108),
-            Color.White);
-        spriteBatch.DrawString(
-            TextFont,
-            _hoveredNode == null ? "Point at a location to inspect it" : $"Location: {_hoveredNode.Name}",
-            new Vector2(24, mapHeight + 134),
-            Color.LightSkyBlue);
-        spriteBatch.DrawString(
-            TextFont,
-            _selectedNodeData == null ? "Nothing selected" : $"Selected: {_selectedNodeData.Name}",
-            new Vector2(24, mapHeight + 160),
-            Color.Cyan);
-        if (_selectedNodeData != null)
+        _displayedTradeOrderNodeId = focusedNode?.Id;
+        List<string[]> rows = [];
+        if (focusedNode != null && EconomicWorld.TryGetSettlement(focusedNode.Id, out Settlement settlement))
         {
-            spriteBatch.DrawString(
-                TextFont,
-                string.Join("  |  ", _selectedNodeData.OtherText),
-                new Vector2(24, mapHeight + 186),
-                Color.White);
+            List<(string Side, TradeOrder Order)> orders = [];
+            orders.AddRange(settlement.SellSurplus().Select(order => ("SELL", order)));
+            orders.AddRange(settlement.DemandGoods().Select(order => ("BUY", order)));
+            rows.AddRange(orders
+                .OrderBy(item => item.Order.Good.Type)
+                .ThenBy(item => item.Side)
+                .Select(item => new[]
+                {
+                    item.Side,
+                    item.Order.Good.Type.ToString(),
+                    item.Order.Quantity.ToString("0.##", CultureInfo.InvariantCulture)
+                }));
         }
 
-        int controlsX = dividerX + 24;
-        spriteBatch.DrawString(DisplayFont, "CAMERA", new Vector2(controlsX, mapHeight + 16), Color.White);
-        spriteBatch.DrawString(
-            TextFont,
-            "Drag: orbit    Middle-drag: angle    Wheel: zoom\nWASD / Q,E: move view    Arrows: orbit",
-            new Vector2(controlsX, mapHeight + 82),
-            Color.Wheat);
+        if (rows.Count == 0)
+            rows.Add(["-", "No active orders", "-"]);
 
-        Rectangle endTurnBounds = EndTurn.Rectangle;
-        spriteBatch.Draw(Core.WhiteRectangle, endTurnBounds, EndTurn.BackgroundColor);
-        Vector2 endTurnTextSize = DisplayFont.MeasureString(EndTurnText);
-        spriteBatch.DrawString(
-            DisplayFont,
-            EndTurnText,
-            new Vector2(
-                endTurnBounds.Center.X - endTurnTextSize.X / 2,
-                endTurnBounds.Center.Y - endTurnTextSize.Y / 2),
-            EndTurn.BackgroundColor == Color.Black ? Color.White : Color.Black);
-        spriteBatch.End();
+        _tradeOrderTable.SetRows(rows);
     }
 
     protected override void UpdateSelection(SelectionData data)
     {
-        _selectedNodeData = data;
+        RefreshTradeOrderTable();
     }
 
     protected override void Dispose(bool disposing)

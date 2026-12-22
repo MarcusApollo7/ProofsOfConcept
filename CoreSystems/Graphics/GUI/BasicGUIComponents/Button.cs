@@ -18,6 +18,19 @@ public class Button: GUIComponent
         AddChild(_text);
     }
 
+    public void SetBounds(int x, int y, int width, int height)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(width);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(height);
+
+        SizeMode = SizeMode.Absolute;
+        AlignmentToParentX = HorizontalAlignment.Left;
+        AlignmentToParentY = VerticalAlignment.Top;
+        LocalPosition = new Point(x, y);
+        AbsoluteSize = new Point(width, height);
+        _text.SetBounds(0, 0, width, height);
+    }
+
     public override void Update(GameTime gameTime)
     {
         base.Update(gameTime);

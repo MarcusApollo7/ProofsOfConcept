@@ -49,6 +49,19 @@ public sealed class TextBox : GUIComponent
         Text = text;
         TextOverflowMode = TextOverflowMode.Wrap;
     }
+    public void SetBounds(int x, int y, int width, int height)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(width);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(height);
+
+        SizeMode = SizeMode.Absolute;
+        AlignmentToParentX = HorizontalAlignment.Left;
+        AlignmentToParentY = VerticalAlignment.Top;
+        LocalPosition = new Point(x, y);
+        AbsoluteSize = new Point(width, height);
+        RenderTextLines();
+        _scrollOffset = ClampScrollOffset(_scrollOffset);
+    }
     protected override void DrawContent(SpriteBatch spriteBatch)
     {
         float textHeight = _lines.Count * Font.LineSpacing;

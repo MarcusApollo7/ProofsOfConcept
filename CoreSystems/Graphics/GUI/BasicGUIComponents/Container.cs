@@ -13,4 +13,16 @@ public class Container : GUIComponent
     {
         BackgroundColor = backgroundColor;
     }
+
+    public void SetBounds(int x, int y, int width, int height)
+    {
+        System.ArgumentOutOfRangeException.ThrowIfNegativeOrZero(width);
+        System.ArgumentOutOfRangeException.ThrowIfNegativeOrZero(height);
+
+        SizeMode = SizeMode.Absolute;
+        AlignmentToParentX = HorizontalAlignment.Left;
+        AlignmentToParentY = VerticalAlignment.Top;
+        LocalPosition = new Point(x, y);
+        AbsoluteSize = new Point(width, height);
+    }
 }
