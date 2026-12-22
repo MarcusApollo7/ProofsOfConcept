@@ -46,6 +46,7 @@ public class SceneComponent: GUIComponent, IDisposable
     /// </summary>
     public SpriteFont? DisplayFont { get; set; }
 
+    public SpriteFont TextFont { get; set; }
     /// <summary>
     /// Gets a value that indicates if the scene has been disposed of.
     /// </summary>

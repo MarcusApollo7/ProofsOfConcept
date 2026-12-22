@@ -15,13 +15,10 @@ public class Settlement
     public Dictionary<TradeGood, decimal> DemandedGoods {get; } = [];
     public Dictionary<TradeGood, decimal> SuppliedGoods {get; } = [];
     public Dictionary<TradeGood, decimal> BoughtGoods {get; } = [];
-    public Settlement(string nodeId, FactionEnum faction, decimal treasury, int pop)
+    public Settlement(string nodeId)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(nodeId);
         NodeId = nodeId;
-        Faction = faction;
-        Treasury = treasury;
-        BuyingPower = pop * .1M;
     }
     public void Update()
     {
@@ -30,23 +27,50 @@ public class Settlement
             ConsumeGoods(building.InputQtys);
             AddGoods(building.OutputQtys);
         }
-        
-        foreach(var (good, qty) in Stockpile)
+
+        DemandedGoods.Clear();
+        SuppliedGoods.Clear();
+        HashSet<TradeGood> goods = new(Stockpile.Keys);
+        goods.UnionWith(TargetStock.Keys);
+        foreach (TradeGood good in goods)
         {
-            if (Stockpile[good] < TargetStock[good])
-            {
-                DemandedGoods[good] = TargetStock[good] - Stockpile[good];  
-            }
-            else if (Stockpile[good] > TargetStock[good])
-            {
-                SuppliedGoods[good] = Stockpile[good] - TargetStock[good];
-            }
-            else
-            {
-                continue;
-            }
+            decimal quantity = Stockpile.GetValueOrDefault(good, 0);
+            decimal target = TargetStock.GetValueOrDefault(good, 0);
+            if (quantity < target)
+                DemandedGoods[good] = target - quantity;
+            else if (quantity > target)
+                SuppliedGoods[good] = quantity - target;
         }
     }
+
+    internal decimal TransferSurplusTo(Settlement buyer, TradeGood good)
+    {
+        ArgumentNullException.ThrowIfNull(buyer);
+        ArgumentNullException.ThrowIfNull(good);
+
+        decimal quantity = Math.Min(
+            SuppliedGoods.GetValueOrDefault(good, 0),
+            buyer.DemandedGoods.GetValueOrDefault(good, 0));
+        if (quantity <= 0)
+            return 0;
+
+        Stockpile[good] -= quantity;
+        buyer.Stockpile[good] = buyer.Stockpile.GetValueOrDefault(good, 0) + quantity;
+        ReduceOrder(SuppliedGoods, good, quantity);
+        ReduceOrder(buyer.DemandedGoods, good, quantity);
+        buyer.BoughtGoods[good] = buyer.BoughtGoods.GetValueOrDefault(good, 0) + quantity;
+        return quantity;
+    }
+
+    private static void ReduceOrder(Dictionary<TradeGood, decimal> orders, TradeGood good, decimal quantity)
+    {
+        decimal remaining = orders[good] - quantity;
+        if (remaining > 0)
+            orders[good] = remaining;
+        else
+            orders.Remove(good);
+    }
+
     public IReadOnlyList<TradeOrder> SellSurplus()
     {
         return CreateTradeOrders(SuppliedGoods);

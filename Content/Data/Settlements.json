@@ -2,19 +2,20 @@
   "Settlements": [
     {
       "NodeId": "ara",
-      "Buildings": {
-        "FarmBasic": {
-          "Level": 5,
-          "pm": "FarmBasic"
-        },
-        "FarmLivestockBasic": {
-          "Level": 5,
-          "pm": "FarmLivestockBasic"
-        },
-        "OrchardBasic": {
-          "Level": 5,
-          "pm": "OrchardBasic"
-        }
+      "Stockpile": {
+        "Grain": 30
+      },
+      "TargetStock": {
+        "Grain": 10
+      }
+    },
+    {
+      "NodeId": "khural",
+      "Stockpile": {
+        "Grain": 2
+      },
+      "TargetStock": {
+        "Grain": 10
       }
     }
   ]

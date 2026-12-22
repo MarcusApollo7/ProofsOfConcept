@@ -33,7 +33,6 @@ public class MapScene(string tileMapXML, string textureAtlasXML, float xDimMap, 
     private TextBox SelectionDetailsText;
     private Button EndTurn;
     private string EndTurnText = "END TURN";
-    private SpriteFont TextFont;
     protected readonly TurnManager _turnManager = new();
     private CombatActionController _combatActions;
     public sealed class SceneInformation(SelectionManager selection)

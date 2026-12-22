@@ -5,6 +5,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
+using TheUnbornQueen.CoreSystems.Input;
 
 namespace TheUnbornQueen.GamePlaySystems.Economy;
 
@@ -13,7 +14,17 @@ public sealed class EconomicMap
     private const float NodeMarkerHalfSize = 0.12f;
     private readonly VertexPositionColor[] _connections;
 
-    public sealed record EconNode(string Id, string Name, Vector3 Position);
+    public sealed record EconNode(string Id, string Name, Vector3 Position) : ISelectable
+    {
+        public SelectionData GetSelectionData() => new(
+            Name,
+            "Economic map location",
+            [$"ID: {Id}", $"Position: {Position.X:0.##}, {Position.Y:0.##}, {Position.Z:0.##}"]);
+
+        public void HandleInput()
+        {
+        }
+    }
     public sealed record EconConnection(string FromId, string ToId, bool Bidirectional, float Cost);
 
     public IReadOnlyList<EconNode> Nodes { get; }
