@@ -109,8 +109,8 @@ public class Core : Game
         // Mouse is visible by default.
         IsMouseVisible = true;
 
-        // Exit on Escape is true by default.
-        ExitOnEscape = true;
+        // Exit on Escape is false by default.
+        ExitOnEscape = false;
     }
 
     protected override void Initialize()

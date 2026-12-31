@@ -40,9 +40,13 @@ public sealed class CameraController3D
 
         UpdateKeyboard(keyboard, elapsed);
 
-        UpdateMouseOrbit(mouse, viewport);
+        bool mouseInsideViewport = viewport.Bounds.Contains(mouse.Position);
 
-        UpdateMouseZoom(mouse, viewport);
+        if (mouseInsideViewport)
+        {
+            UpdateMouseOrbit(mouse, viewport);
+            UpdateMouseZoom(mouse, viewport);
+        }
 
         // Update matrices before mouse raycasting.
         _camera.Update(viewport);
@@ -141,6 +145,13 @@ public sealed class CameraController3D
         MouseInfo mouse,
         Viewport viewport)
     {
+        if (!viewport.Bounds.Contains(mouse.Position))
+        {
+            _rightButtonPressedInViewport = false;
+            _rightDragMoved = false;
+            return;
+        }
+
         if (mouse.WasButtonJustPressed(MouseButton.Right))
         {
             _rightPressPosition = mouse.Position;

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.Xna.Framework;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using TheUnbornQueen.GamePlaySystems.Starships.Components;
@@ -108,20 +109,28 @@ public sealed class PlacementValidator
     }
 
     private static bool IsRotationAllowed(
-        ComponentDefinition definition,
-        ComponentPlacement3D placement)
+    ComponentDefinition definition,
+    ComponentPlacement3D placement)
     {
+        Quaternion rotation = placement.Rotation;
+
         return definition.RotationMode switch
         {
             RotationMode.Fixed =>
-                placement.QuarterTurns == 0,
+                rotation.LengthSquared() > 0.000001f &&
+                MathF.Abs(Quaternion.Dot(
+                    Quaternion.Normalize(rotation),
+                    Quaternion.Identity)) > 0.9999f,
 
             RotationMode.NinetyDegrees =>
-                true,
+                IsGridAlignedRotation(rotation),
 
-            // Free rotation will use attachment-point placement later.
             RotationMode.Free =>
-                true,
+                rotation.LengthSquared() > 0.000001f &&
+                float.IsFinite(rotation.X) &&
+                float.IsFinite(rotation.Y) &&
+                float.IsFinite(rotation.Z) &&
+                float.IsFinite(rotation.W),
 
             _ => false
         };
@@ -137,5 +146,43 @@ public sealed class PlacementValidator
         || occupiedCells.Contains(cell + new GridPosition3D(0, -1, 0))
         || occupiedCells.Contains(cell + new GridPosition3D(0, 0, 1))
         || occupiedCells.Contains(cell + new GridPosition3D(0, 0, -1));
+    }
+
+    private static bool IsGridAlignedRotation(Quaternion rotation)
+    {
+        if (rotation.LengthSquared() < 0.000001f)
+            return false;
+
+        rotation = Quaternion.Normalize(rotation);
+
+        Matrix matrix = Matrix.CreateFromQuaternion(rotation);
+
+        const float tolerance = 0.0001f;
+
+        static bool IsAxisAligned(float value, float tolerance)
+        {
+            float absolute = MathF.Abs(value);
+
+            return MathF.Abs(absolute) < tolerance ||
+                   MathF.Abs(absolute - 1f) < tolerance;
+        }
+
+        float[] values =
+        {
+        matrix.M11, matrix.M12, matrix.M13,
+        matrix.M21, matrix.M22, matrix.M23,
+        matrix.M31, matrix.M32, matrix.M33
+    };
+
+        foreach (float value in values)
+        {
+            if (!float.IsFinite(value) ||
+                !IsAxisAligned(value, tolerance))
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 }

@@ -1,4 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
+using System;
 
 namespace TheUnbornQueen.CoreSystems.Graphics.GUI.BasicGUIComponents;
 
@@ -16,13 +17,13 @@ public class Container : GUIComponent
 
     public void SetBounds(int x, int y, int width, int height)
     {
-        System.ArgumentOutOfRangeException.ThrowIfNegativeOrZero(width);
-        System.ArgumentOutOfRangeException.ThrowIfNegativeOrZero(height);
+        int safeWidth = Math.Max(1, width);
+        int safeHeight = Math.Max(1, height);
 
         SizeMode = SizeMode.Absolute;
         AlignmentToParentX = HorizontalAlignment.Left;
         AlignmentToParentY = VerticalAlignment.Top;
         LocalPosition = new Point(x, y);
-        AbsoluteSize = new Point(width, height);
+        AbsoluteSize = new Point(safeWidth, safeHeight);
     }
 }

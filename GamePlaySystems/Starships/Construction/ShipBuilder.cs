@@ -13,17 +13,11 @@ public class ShipBuilder
     private readonly ConstructionGrid3D _grid;
     private readonly PlacementValidator _validator;
 
-    private readonly Dictionary<Guid, (
-        ComponentDefinition Definition,
-        ComponentPlacement3D Placement)> _placements = new();
+    private readonly Dictionary<Guid, (ComponentDefinition Definition, ComponentPlacement3D Placement)> _placements = new();
 
     public StarshipObject Ship => _ship;
 
-    public ShipBuilder(
-        StarshipObject ship,
-        ComponentRegistry registry,
-        ConstructionGrid3D grid,
-        PlacementValidator validator)
+    public ShipBuilder(StarshipObject ship, ComponentRegistry registry, ConstructionGrid3D grid, PlacementValidator validator)
     {
         ArgumentNullException.ThrowIfNull(ship);
         ArgumentNullException.ThrowIfNull(registry);
@@ -37,9 +31,7 @@ public class ShipBuilder
     }
 
     // Adds a new component to the ship.
-    public StarshipComponent AddComponent(
-        string definitionId,
-        ComponentPlacement3D placement)
+    public StarshipComponent AddComponent(string definitionId, ComponentPlacement3D placement)
     {
         ComponentDefinition definition =
             _registry.Get(definitionId);
@@ -86,9 +78,7 @@ public class ShipBuilder
     }
 
     // Moves an existing component.
-    public PlacementResult MoveComponent(
-        Guid componentId,
-        ComponentPlacement3D newPlacement)
+    public PlacementResult MoveComponent(Guid componentId, ComponentPlacement3D newPlacement)
     {
         if (!_placements.TryGetValue(componentId, out var entry))
         {
@@ -127,10 +117,10 @@ public class ShipBuilder
         return PlacementResult.Success();
     }
 
-    // Rotates an existing component by quarter-turns.
     public PlacementResult RotateComponent(
-        Guid componentId,
-        int quarterTurns)
+    Guid componentId,
+    RotationAxis axis,
+    int quarterTurns = 1)
     {
         if (!_placements.TryGetValue(componentId, out var entry))
         {
@@ -139,16 +129,13 @@ public class ShipBuilder
                 "Component was not found.");
         }
 
-        var newPlacement = new ComponentPlacement3D(
-            entry.Placement.GridPosition,
-            entry.Placement.QuarterTurns + quarterTurns);
+        ComponentPlacement3D newPlacement =
+            entry.Placement.Rotate(axis, quarterTurns);
 
         return MoveComponent(componentId, newPlacement);
     }
 
-    public bool TryGetPlacement(
-        Guid componentId,
-        out ComponentPlacement3D placement)
+    public bool TryGetPlacement(Guid componentId, out ComponentPlacement3D placement)
     {
         if (_placements.TryGetValue(componentId, out var entry))
         {
@@ -158,5 +145,15 @@ public class ShipBuilder
 
         placement = default;
         return false;
+    }
+
+    public PlacementResult ValidatePlacement(ComponentDefinition definition, ComponentPlacement3D placement)
+    {
+        ArgumentNullException.ThrowIfNull(definition);
+
+        return _validator.Validate(
+            definition,
+            placement,
+            _placements);
     }
 }

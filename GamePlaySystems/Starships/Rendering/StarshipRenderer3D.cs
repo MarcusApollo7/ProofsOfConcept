@@ -45,6 +45,60 @@ public sealed class StarshipRenderer3D
 
     }
 
+    public void DrawBodies(
+        StarshipObject ship,
+        ConstructionGrid3D grid,
+        OrbitCamera3D camera)
+    {
+        foreach (StarshipComponent component in ship.Components)
+        {
+            Vector3 size = grid.GetPhysicalSize(
+                component.Definition.GridSize);
+
+            Color color = GetComponentColor(component);
+
+            if (SelectedComponentId == component.Id)
+            {
+                color = Color.Lerp(
+                    color,
+                    Color.Yellow,
+                    0.45f);
+            }
+
+            _cubeRenderer.DrawSolid(
+                component.LocalPosition,
+                size,
+                component.Rotation,
+                color,
+                camera.View,
+                camera.Projection);
+        }
+    }
+
+    public void DrawOutlines(
+        StarshipObject ship,
+        ConstructionGrid3D grid,
+        OrbitCamera3D camera)
+    {
+        foreach (StarshipComponent component in ship.Components)
+        {
+            Vector3 size = grid.GetPhysicalSize(
+                component.Definition.GridSize);
+
+            bool selected =
+                SelectedComponentId == component.Id;
+
+            _cubeRenderer.DrawOutline(
+                component.LocalPosition,
+                size,
+                component.Rotation,
+                selected ? Color.Yellow : Color.Black,
+                camera.View,
+                camera.Projection,
+                depthTest: !selected);
+        }
+    }
+
     private void DrawComponent(
         StarshipComponent component,
         ConstructionGrid3D grid,
