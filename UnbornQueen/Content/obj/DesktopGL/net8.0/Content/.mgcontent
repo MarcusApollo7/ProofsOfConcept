@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SourceFileCollection xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Profile>Reach</Profile>
+  <Platform>DesktopGL</Platform>
+  <Config />
+  <SourceFiles>
+    <File>C:/Users/ccwar/OneDrive/Documents/unborn_queen_rpg/ProofsOfConcept/UnbornQueen/Content/Fonts/font.spritefont</File>
+    <File>C:/Users/ccwar/OneDrive/Documents/unborn_queen_rpg/ProofsOfConcept/UnbornQueen/Content/GumUI/ExampleSpriteFrame.png</File>
+    <File>C:/Users/ccwar/OneDrive/Documents/unborn_queen_rpg/ProofsOfConcept/UnbornQueen/Content/GumUI/FontCache/Font10Arial_0.png</File>
+    <File>C:/Users/ccwar/OneDrive/Documents/unborn_queen_rpg/ProofsOfConcept/UnbornQueen/Content/GumUI/FontCache/Font12Arial_0.png</File>
+    <File>C:/Users/ccwar/OneDrive/Documents/unborn_queen_rpg/ProofsOfConcept/UnbornQueen/Content/GumUI/FontCache/Font14Arial_0.png</File>
+    <File>C:/Users/ccwar/OneDrive/Documents/unborn_queen_rpg/ProofsOfConcept/UnbornQueen/Content/GumUI/FontCache/Font14Arial_Bold_0.png</File>
+    <File>C:/Users/ccwar/OneDrive/Documents/unborn_queen_rpg/ProofsOfConcept/UnbornQueen/Content/GumUI/FontCache/Font14Arial_Italic_0.png</File>
+    <File>C:/Users/ccwar/OneDrive/Documents/unborn_queen_rpg/ProofsOfConcept/UnbornQueen/Content/GumUI/FontCache/Font16Arial_Bold_0.png</File>
+    <File>C:/Users/ccwar/OneDrive/Documents/unborn_queen_rpg/ProofsOfConcept/UnbornQueen/Content/GumUI/FontCache/Font18Arial_0.png</File>
+    <File>C:/Users/ccwar/OneDrive/Documents/unborn_queen_rpg/ProofsOfConcept/UnbornQueen/Content/GumUI/FontCache/Font18Arial_Bold_0.png</File>
+    <File>C:/Users/ccwar/OneDrive/Documents/unborn_queen_rpg/ProofsOfConcept/UnbornQueen/Content/GumUI/FontCache/Font22Arial_Bold_0.png</File>
+    <File>C:/Users/ccwar/OneDrive/Documents/unborn_queen_rpg/ProofsOfConcept/UnbornQueen/Content/GumUI/FontCache/Font28Arial_Bold_0.png</File>
+    <File>C:/Users/ccwar/OneDrive/Documents/unborn_queen_rpg/ProofsOfConcept/UnbornQueen/Content/GumUI/Standards/StandardGraphics/Red_BottomCenter.png</File>
+    <File>C:/Users/ccwar/OneDrive/Documents/unborn_queen_rpg/ProofsOfConcept/UnbornQueen/Content/GumUI/Standards/StandardGraphics/Red_BottomLeft.png</File>
+    <File>C:/Users/ccwar/OneDrive/Documents/unborn_queen_rpg/ProofsOfConcept/UnbornQueen/Content/GumUI/Standards/StandardGraphics/Red_BottomRight.png</File>
+    <File>C:/Users/ccwar/OneDrive/Documents/unborn_queen_rpg/ProofsOfConcept/UnbornQueen/Content/GumUI/Standards/StandardGraphics/Red_Center.png</File>
+    <File>C:/Users/ccwar/OneDrive/Documents/unborn_queen_rpg/ProofsOfConcept/UnbornQueen/Content/GumUI/Standards/StandardGraphics/Red_Left.png</File>
+    <File>C:/Users/ccwar/OneDrive/Documents/unborn_queen_rpg/ProofsOfConcept/UnbornQueen/Content/GumUI/Standards/StandardGraphics/Red_Right.png</File>
+    <File>C:/Users/ccwar/OneDrive/Documents/unborn_queen_rpg/ProofsOfConcept/UnbornQueen/Content/GumUI/Standards/StandardGraphics/Red_TopCenter.png</File>
+    <File>C:/Users/ccwar/OneDrive/Documents/unborn_queen_rpg/ProofsOfConcept/UnbornQueen/Content/GumUI/Standards/StandardGraphics/Red_TopLeft.png</File>
+    <File>C:/Users/ccwar/OneDrive/Documents/unborn_queen_rpg/ProofsOfConcept/UnbornQueen/Content/GumUI/Standards/StandardGraphics/Red_TopRight.png</File>
+    <File>C:/Users/ccwar/OneDrive/Documents/unborn_queen_rpg/ProofsOfConcept/UnbornQueen/Content/GumUI/UISpriteSheet.png</File>
+    <File>C:/Users/ccwar/OneDrive/Documents/unborn_queen_rpg/ProofsOfConcept/UnbornQueen/Content/Images/atlas.png</File>
+    <File>C:/Users/ccwar/OneDrive/Documents/unborn_queen_rpg/ProofsOfConcept/UnbornQueen/Content/Images/BasicTileColor.png</File>
+    <File>C:/Users/ccwar/OneDrive/Documents/unborn_queen_rpg/ProofsOfConcept/UnbornQueen/Content/Images/IsoBlockBasic.png</File>
+    <File>C:/Users/ccwar/OneDrive/Documents/unborn_queen_rpg/ProofsOfConcept/UnbornQueen/Content/Images/logo.png</File>
+    <File>C:/Users/ccwar/OneDrive/Documents/unborn_queen_rpg/ProofsOfConcept/UnbornQueen/Content/Images/StationTile.png</File>
+  </SourceFiles>
+  <DestFiles>
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
+    <File>GumUI/FontCache/Font10Arial_0</File>
+    <File>GumUI/FontCache/Font12Arial_0</File>
+    <File>GumUI/FontCache/Font14Arial_0</File>
+    <File>GumUI/FontCache/Font14Arial_Bold_0</File>
+    <File>GumUI/FontCache/Font14Arial_Italic_0</File>
+    <File>GumUI/FontCache/Font16Arial_Bold_0</File>
+    <File>GumUI/FontCache/Font18Arial_0</File>
+    <File>GumUI/FontCache/Font18Arial_Bold_0</File>
+    <File>GumUI/FontCache/Font22Arial_Bold_0</File>
+    <File>GumUI/FontCache/Font28Arial_Bold_0</File>
+    <File>GumUI/Standards/StandardGraphics/Red_BottomCenter</File>
+    <File>GumUI/Standards/StandardGraphics/Red_BottomLeft</File>
+    <File>GumUI/Standards/StandardGraphics/Red_BottomRight</File>
+    <File>GumUI/Standards/StandardGraphics/Red_Center</File>
+    <File>GumUI/Standards/StandardGraphics/Red_Left</File>
+    <File>GumUI/Standards/StandardGraphics/Red_Right</File>
+    <File>GumUI/Standards/StandardGraphics/Red_TopCenter</File>
+    <File>GumUI/Standards/StandardGraphics/Red_TopLeft</File>
+    <File>GumUI/Standards/StandardGraphics/Red_TopRight</File>
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
+    <File xsi:nil="true" />
+  </DestFiles>
+</SourceFileCollection>

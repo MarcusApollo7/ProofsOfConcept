@@ -1,0 +1,22 @@
+{
+  "TreeViewState": {
+    "ExpandedNodes": [
+      "Screens",
+      "Screens/GameScreen",
+      "Screens/GameScreen/SideBarInstance",
+      "Screens/GameScreen/SideBarInstance/SelectedObjectBoxInstance",
+      "Screens/MainScreen",
+      "Screens/MainScreen/RectangleInstance",
+      "Components",
+      "Components/GameScreenComps",
+      "Components/GameScreenComps/BottomBar",
+      "Components/GameScreenComps/GameWindow",
+      "Components/GameScreenComps/SideBar",
+      "Components/SharedComps",
+      "Components/SharedComps/HealthBar",
+      "Components/SharedComps/PotraitBox",
+      "Components/SharedComps/PotraitBox/Background",
+      "Components/SharedComps/SelectedObjectBox"
+    ]
+  }
+}

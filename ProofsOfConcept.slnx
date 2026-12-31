@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="POCLibrary/POCLibrary.csproj" />
+  <Project Path="UnbornQueen/UnbornQueen.csproj" />
+</Solution>

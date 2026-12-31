@@ -1,0 +1,276 @@
+{
+  "reportConfigHash": "348f8798",
+  "createdAtUtc": "2026-12-03T21:08:59.7600314Z",
+  "entries": [
+    {
+      "packageName": "JetBrains.Annotations",
+      "packageVersion": "2020.1.0",
+      "insightsName": "JetBrains.Annotations",
+      "insightsCurrentVersion": "2020.1.0",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "Microsoft.Extensions.Configuration",
+      "packageVersion": "5.0.0",
+      "insightsName": "Microsoft.Extensions.Configuration",
+      "insightsCurrentVersion": "5.0.0",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "Microsoft.Extensions.Configuration.Abstractions",
+      "packageVersion": "5.0.0",
+      "insightsName": "Microsoft.Extensions.Configuration.Abstractions",
+      "insightsCurrentVersion": "5.0.0",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "Microsoft.Extensions.Configuration.Binder",
+      "packageVersion": "5.0.0",
+      "insightsName": "Microsoft.Extensions.Configuration.Binder",
+      "insightsCurrentVersion": "5.0.0",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "Microsoft.Extensions.Primitives",
+      "packageVersion": "5.0.0",
+      "insightsName": "Microsoft.Extensions.Primitives",
+      "insightsCurrentVersion": "5.0.0",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "MonoGame.Framework.DesktopGL",
+      "packageVersion": "3.8.6.1",
+      "insightsName": "MonoGame.Framework.DesktopGL",
+      "insightsCurrentVersion": "3.8.6.1",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "MonoGame.Library.OpenAL",
+      "packageVersion": "1.24.3.4",
+      "insightsName": "MonoGame.Library.OpenAL",
+      "insightsCurrentVersion": "1.24.3.4",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "MonoGame.Library.SDL",
+      "packageVersion": "2.32.10.2",
+      "insightsName": "MonoGame.Library.SDL",
+      "insightsCurrentVersion": "2.32.10.2",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "NVorbis",
+      "packageVersion": "0.10.4",
+      "insightsName": "NVorbis",
+      "insightsCurrentVersion": "0.10.4",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "Serilog",
+      "packageVersion": "2.9.0",
+      "insightsName": "Serilog",
+      "insightsCurrentVersion": "2.9.0",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "Steropes.Tiles",
+      "packageVersion": "2.1.0",
+      "insightsName": "Steropes.Tiles",
+      "insightsCurrentVersion": "2.1.0",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "Steropes.Tiles.Monogame",
+      "packageVersion": "2.1.0",
+      "insightsName": "Steropes.Tiles.Monogame",
+      "insightsCurrentVersion": "2.1.0",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "System.Memory",
+      "packageVersion": "4.5.3",
+      "insightsName": "System.Memory",
+      "insightsCurrentVersion": "4.5.3",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "System.ValueTuple",
+      "packageVersion": "4.5.0",
+      "insightsName": "System.ValueTuple",
+      "insightsCurrentVersion": "4.5.0",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "BrotliSharpLib",
+      "packageVersion": "0.3.3",
+      "insightsName": "BrotliSharpLib",
+      "insightsCurrentVersion": "0.3.3",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "CsvHelper",
+      "packageVersion": "33.1.0",
+      "insightsName": "CsvHelper",
+      "insightsCurrentVersion": "33.1.0",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "FlatRedBall.GumCommon",
+      "packageVersion": "2026.10.1.1",
+      "insightsName": "FlatRedBall.GumCommon",
+      "insightsCurrentVersion": "2026.10.1.1",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "FlatRedBall.InterpolationCore",
+      "packageVersion": "2025.4.22.1",
+      "insightsName": "FlatRedBall.InterpolationCore",
+      "insightsCurrentVersion": "2025.4.22.1",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "Gum.MonoGame",
+      "packageVersion": "2026.10.1.1",
+      "insightsName": "Gum.MonoGame",
+      "insightsCurrentVersion": "2026.10.1.1",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "Microsoft.CSharp",
+      "packageVersion": "4.7.0",
+      "insightsName": "Microsoft.CSharp",
+      "insightsCurrentVersion": "4.7.0",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "Microsoft.Extensions.DependencyInjection.Abstractions",
+      "packageVersion": "7.0.0",
+      "insightsName": "Microsoft.Extensions.DependencyInjection.Abstractions",
+      "insightsCurrentVersion": "7.0.0",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "MonoGame.Content.Builder.Task",
+      "packageVersion": "3.8.6.1",
+      "insightsName": "MonoGame.Content.Builder.Task",
+      "insightsCurrentVersion": "3.8.6.1",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "SharpCompress",
+      "packageVersion": "0.48.0",
+      "insightsName": "SharpCompress",
+      "insightsCurrentVersion": "0.48.0",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "System.Data.DataSetExtensions",
+      "packageVersion": "4.5.0",
+      "insightsName": "System.Data.DataSetExtensions",
+      "insightsCurrentVersion": "4.5.0",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "System.Numerics.Vectors",
+      "packageVersion": "4.5.0",
+      "insightsName": "System.Numerics.Vectors",
+      "insightsCurrentVersion": "4.5.0",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "System.Runtime.CompilerServices.Unsafe",
+      "packageVersion": "4.5.2",
+      "insightsName": "System.Runtime.CompilerServices.Unsafe",
+      "insightsCurrentVersion": "4.5.2",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    },
+    {
+      "packageName": "TextCopy",
+      "packageVersion": "6.2.1",
+      "insightsName": "TextCopy",
+      "insightsCurrentVersion": "6.2.1",
+      "insightsNewVersion": "",
+      "insightsDescription": "",
+      "insightsIsCompatible": true,
+      "insightsProjects": []
+    }
+  ]
+}
