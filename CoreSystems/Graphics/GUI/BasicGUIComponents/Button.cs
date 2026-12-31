@@ -18,6 +18,16 @@ public class Button: GUIComponent
         AddChild(_text);
     }
 
+    public Button(int xpos, int ypos, string text, SpriteFont spriteFont, float width, float height) : base(xpos, ypos, width, height)
+    {
+        _text = new TextBox(0, 0, text, spriteFont, 1f, 1f)
+        {
+            BackgroundOpacity = 0f,
+            TextAlignment = HorizontalAlignment.Center
+        };
+        AddChild(_text);
+    }
+
     public void SetBounds(int x, int y, int width, int height)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(width);

@@ -1,23 +1,19 @@
-﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System.Collections.Generic;
 using System.Linq;
 using TheUnbornQueen.CoreSystems;
 using TheUnbornQueen.CoreSystems.Graphics;
 using TheUnbornQueen.CoreSystems.Graphics.GUI;
-using TheUnbornQueen.CoreSystems.Graphics.GUI.BasicGUIComponents;
-using TheUnbornQueen.CoreSystems.Input;
 using TheUnbornQueen.CoreSystems.OverworldMap;
 using TheUnbornQueen.GamePlaySystems.Character;
 using TheUnbornQueen.GamePlaySystems.Character.Items;
 using TheUnbornQueen.GamePlaySystems.Combat;
-using TheUnbornQueen.GamePlaySystems.Input;
-using TheUnbornQueen.GamePlaySystems.OverworldMap;
 
 namespace TheUnbornQueen.GamePlaySystems.Graphics.GUI;
 
 /// <summary>
-/// Represents a scene that displays a tile map, character selection details, portraits, and dialogue.
+/// Represents a tile-map scene with a tactical HUD, character details, and turn-based combat controls.
 /// </summary>
 /// <param name="tileMapXML">The path to the tile map XML file.</param>
 /// <param name="textureAtlasXML">The path to the texture atlas XML file.</param>
@@ -27,12 +23,7 @@ public class MapScene(string tileMapXML, string textureAtlasXML, float xDimMap, 
 {
     private Vector2 SpriteScale = new(xDimMap, yDimMap);
     protected BaseGameMap Map;
-    protected Container DisplayContainer;
-    protected Container PotraitContainer;
-    protected Container DialougeContainer;
-    private TextBox SelectionDetailsText;
-    private Button EndTurn;
-    private string EndTurnText = "END TURN";
+    private readonly SceneThemeCombat _theme = new();
     protected readonly TurnManager _turnManager = new();
     private CombatActionController _combatActions;
     public sealed class SceneInformation(SelectionManager selection)
@@ -76,29 +67,16 @@ public class MapScene(string tileMapXML, string textureAtlasXML, float xDimMap, 
         }
     }
     public SceneInformation SceneInfo;
-    private void OnCharacterMoveAccepted(BaseCharacter character)
-    {
-        _combatActions.ClearAttackPreview();
-        if (ReferenceEquals(Selection.SelectedItem, character))
-            Selection.Select(null);
-    }
-    private void OnAttackPressed(BaseCharacter attacker)
-    {
-        if (_combatActions.PressPrimaryAttack(attacker))
-            Selection.Select(null);
-    }
     /// <summary>
     /// Initializes the map scene, characters, UI containers, selection details, and dialogue display.
     /// </summary>
     public override void Initialize()
     {
+        LoadFonts();
         // Create SceneInfo
         SceneInfo = new(Selection);
 
-        // Set scene BackgroundColor and DisplayFont
         BackgroundColor = Color.White;
-        DisplayFont = Content.Load<SpriteFont>("Fonts/Roboto-Regular");
-        TextFont = Content.Load<SpriteFont>("Fonts/Roboto-Small");
         // Load Map
         Map = BaseGameMap.FromFile(Content, tileMapXML, SpriteScale);
         AddChild(Map);
@@ -115,56 +93,13 @@ public class MapScene(string tileMapXML, string textureAtlasXML, float xDimMap, 
             SceneInfo.Add(character);
         _turnManager.Start(SceneInfo.Characters);
         _combatActions = new(_turnManager, SceneInfo.Characters);
-        SceneManager._inputHandler.ChangeState(new InputActive(OnAttackPressed));
         foreach (BaseCharacter character in SceneInfo.Characters)
-        {
-            character.CanAcceptPlayerInput =
-                () => _turnManager.CanPlayerMove(character);
-            character.MoveAccepted += OnCharacterMoveAccepted;
-        }
+            character.CanAcceptPlayerInput = () => _turnManager.CanPlayerMove(character);
 
-        // Create containers
-        DisplayContainer = new(Color.LightGreen, 0.3f, 1f);
-        AddChild(DisplayContainer);
-        DisplayContainer.MoveToPositionRelativeToParent(.7f, 0f);
-        Container detailsContainer = new(Color.White, 300, 300)
-        {
-            AlignmentToParentX = HorizontalAlignment.Center
-        };
-        DisplayContainer.AddChild(detailsContainer);
-
-        SelectionDetailsText = new(12, 12, "Nothing selected", TextFont, 276, 276)
-        {
-            BackgroundOpacity = 0f,
-            TextColor = Color.Black,
-            TextAlignment = HorizontalAlignment.Center
-        };
-        detailsContainer.AddChild(SelectionDetailsText);
-
-        Selection.SelectionChanged += UpdateSelection;
-
-        PotraitContainer = new(Color.Black, 300, 375)
-        {
-            AlignmentToParentX = HorizontalAlignment.Center,
-            AlignmentToParentY = VerticalAlignment.Bottom
-        };
-        DisplayContainer.AddChild(PotraitContainer);
-
-        DialougeContainer = new(Color.Tan, 0.7f, 0.3f)
-        {
-            AlignmentToParentY = VerticalAlignment.Bottom
-        };
-        AddChild(DialougeContainer);
-        Point EndTurnTextSize = DisplayFont.MeasureString(EndTurnText).ToPoint();
-        EndTurn = new(0, 0, EndTurnText, DisplayFont, EndTurnTextSize.X, EndTurnTextSize.Y)
-        {
-            OnButtonAction = () => {
-                _combatActions.ClearAttackPreview();
-                _turnManager.EndTurn();
-                Selection.Select(null);
-            }
-        };
-        DialougeContainer.AddChild(EndTurn);
+        _theme.Initialize(this, Map, HeadingFont, BodyFont);
+        _theme.ConfigureCombat(Map, _turnManager, _combatActions, Selection, SceneInfo.Characters);
+        Selection.SelectionChanged += data => _theme.UpdateSelectionData(data);
+        _theme.UpdateTurnStatus();
         base.Initialize();
     }
     /// <summary>
@@ -182,7 +117,16 @@ public class MapScene(string tileMapXML, string textureAtlasXML, float xDimMap, 
         SceneManager._inputHandler.Update(gameTime, Selection.SelectedItem);
 
         _turnManager.Update(gameTime);
+        _theme.UpdateTurnStatus();
+        _theme.UpdateTileHighlight();
     }
+
+    public override void ResizeGUI()
+    {
+        base.ResizeGUI();
+        _theme?.Resize(Map);
+    }
+
     /// <summary>
     /// Draws the map scene and highlights tiles reachable by the selected character.
     /// </summary>
@@ -195,59 +139,7 @@ public class MapScene(string tileMapXML, string textureAtlasXML, float xDimMap, 
         Core.GraphicsDevice.Clear(BackgroundColor);
         Core.SpriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend);
         Core.SpriteBatch.Draw(sceneTarget, Rectangle, Color.White);
-
-        if (Selection.SelectedItem is BaseCharacter character)
-        {
-            foreach (TileLocation tile in character.ReachableTiles)
-            {
-                var tileBounds = new Rectangle(
-                    Map.Rectangle.Left + (int)(tile.X * Map.TileWidth),
-                    Map.Rectangle.Top + (int)(tile.Y * Map.TileHeight),
-                    (int)Map.TileWidth,
-                    (int)Map.TileHeight);
-
-                Core.SpriteBatch.Draw(
-                    Core.WhiteRectangle,
-                    tileBounds,
-                    Color.CornflowerBlue * 0.35f);
-            }
-        }
-
-        foreach (Point tile in _combatActions.PendingAttackTiles)
-        {
-            var tileBounds = new Rectangle(
-                Map.Rectangle.Left + (int)(tile.X * Map.TileWidth),
-                Map.Rectangle.Top + (int)(tile.Y * Map.TileHeight),
-                (int)Map.TileWidth,
-                (int)Map.TileHeight);
-
-            Core.SpriteBatch.Draw(
-                Core.WhiteRectangle,
-                tileBounds,
-                Color.Red * 0.5f);
-        }
-
         Core.SpriteBatch.End();
-    }
-    /// <summary>
-    /// Updates the selection details text from the supplied selection data.
-    /// </summary>
-    /// <remarks>When no selection is supplied, the text displays "Nothing selected". Otherwise, the name,
-    /// description, and non-empty additional text are joined with newline characters.</remarks>
-    /// <param name="data">The selection data to display, or <see langword="null"/> when no selection exists.</param>
-    protected override void UpdateSelection(SelectionData data)
-    {
-        if (data is null)
-        {
-            SelectionDetailsText.Text = "Nothing selected";
-            return;
-        }
-
-        SelectionDetailsText.Text = string.Join(
-            "\n",
-            new[] { data.Name, data.Description }
-                .Concat(data.OtherText)
-                .Where(line => !string.IsNullOrWhiteSpace(line)));
     }
     
 }

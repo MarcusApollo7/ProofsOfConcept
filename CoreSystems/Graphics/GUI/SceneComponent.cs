@@ -12,22 +12,30 @@ public class SceneComponent: GUIComponent, IDisposable
 {
     public sealed class SelectionManager
     {
-        internal ISelectable? SelectedItem { get; private set; }
+        public ISelectable? SelectedItem { get; private set; }
         public event Action<SelectionData?>? SelectionChanged;
-        internal void Select(ISelectable? item)
+        public void Select(ISelectable? item)
         {
             if (ReferenceEquals(SelectedItem, item))
                 return;
 
             SelectedItem = item;
-            SelectionChanged?.Invoke(item?.GetSelectionData());
+
+            SelectionChanged?.Invoke(
+                item?.GetSelectionData());
         }
+
+        public void Clear()
+        {
+            Select(null);
+        }
+
         public void UpdateSelectedItem()
         {
-            if (Core.Input.WasActionJustPressed(InputAction.SecondaryClick))
+            if (Core.Input.WasActionJustPressed(
+                InputAction.SecondaryClick))
             {
-                SelectedItem = null;
-                SelectionChanged?.Invoke(null);
+                Clear();
             }
         }
     }
@@ -42,11 +50,21 @@ public class SceneComponent: GUIComponent, IDisposable
     public override ContentManager Content { get; set; }
     
     /// <summary>
-    /// Gets or Sets the spritefont used for rendering all text in this scene
+    /// Gets or Sets the spritefont used for rendering the heading text in this scene
     /// </summary>
-    public SpriteFont? DisplayFont { get; set; }
-
-    public SpriteFont TextFont { get; set; }
+    public SpriteFont? HeadingFont { get; set; }
+    /// <summary>
+    /// Gets or sets the font used to render label text.
+    /// </summary>
+    public SpriteFont? LabelFont { get; set; }
+    /// <summary>
+    /// Gets or sets the font used to render button text.
+    /// </summary>
+    public SpriteFont? ButtonFont { get; set; }
+    /// <summary>
+    /// Gets or sets the font used for body text.
+    /// </summary>
+    public SpriteFont? BodyFont { get; set; }
     /// <summary>
     /// Gets a value that indicates if the scene has been disposed of.
     /// </summary>
@@ -98,7 +116,15 @@ public class SceneComponent: GUIComponent, IDisposable
     /// <summary>
     /// Override to provide logic to load content for the scene.
     /// </summary>
-    public virtual void LoadContent() { }
+    public virtual void LoadContent() => LoadFonts();
+
+    protected void LoadFonts()
+    {
+        HeadingFont = Content.Load<SpriteFont>("Fonts/Heading");
+        BodyFont = Content.Load<SpriteFont>("Fonts/Body");
+        LabelFont = Content.Load<SpriteFont>("Fonts/Label");
+        ButtonFont = Content.Load<SpriteFont>("Fonts/Button");
+    }
 
     /// <summary>
     /// Unloads scene-specific content.

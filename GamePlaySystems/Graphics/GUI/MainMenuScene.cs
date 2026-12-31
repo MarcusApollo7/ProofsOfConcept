@@ -22,12 +22,10 @@ internal class MainMenuScene() : SceneComponent()
         // Set Background Color to a dark blue
         BackgroundColor = new Color(32, 40, 78, 255);
 
-        // Load Font
-        DisplayFont = Content.Load<SpriteFont>("Fonts/Roboto-Regular");
-
-        Point titleSize = DisplayFont.MeasureString(TitleText).ToPoint();
+        base.LoadContent();
+        Point titleSize = HeadingFont.MeasureString(TitleText).ToPoint();
         int titleWidth = Math.Min(titleSize.X, Core.ScreenWidth);
-        TitleBox = new(0, 0, TitleText, DisplayFont, (int)(Core.ScreenWidth * .4f), titleSize.Y * 2)
+        TitleBox = new(0, 0, TitleText, HeadingFont, (int)(Core.ScreenWidth * .4f), titleSize.Y * 2)
         {
             TextAlignment = HorizontalAlignment.Center,
             AlignmentToParentX = HorizontalAlignment.Center
@@ -36,8 +34,8 @@ internal class MainMenuScene() : SceneComponent()
         TitleBox.MoveToPositionRelativeToParent(.5f, 0.25f);
         // Create Buttons
         // Create Button to enter combat
-        Point CombatButtonSize = DisplayFont.MeasureString(CombatButtonText).ToPoint();
-        CombatButton = new(0, 0, CombatButtonText, DisplayFont, CombatButtonSize.X, CombatButtonSize.Y)
+        Point CombatButtonSize = HeadingFont.MeasureString(CombatButtonText).ToPoint();
+        CombatButton = new(0, 0, CombatButtonText, HeadingFont, CombatButtonSize.X, CombatButtonSize.Y)
         {
             AlignmentToParentX = HorizontalAlignment.Center,
             AlignmentToParentY = VerticalAlignment.Center

@@ -46,19 +46,33 @@
 #begin Data/weapons.json
 /copy:Data/weapons.json
 
-#begin Fonts/Roboto-Regular.spritefont
+#begin Fonts/Body.spritefont
 /importer:FontDescriptionImporter
 /processor:FontDescriptionProcessor
 /processorParam:PremultiplyAlpha=True
 /processorParam:TextureFormat=Compressed
-/build:Fonts/Roboto-Regular.spritefont
+/build:Fonts/Body.spritefont
 
-#begin Fonts/Roboto-Small.spritefont
+#begin Fonts/Button.spritefont
 /importer:FontDescriptionImporter
 /processor:FontDescriptionProcessor
 /processorParam:PremultiplyAlpha=True
 /processorParam:TextureFormat=Compressed
-/build:Fonts/Roboto-Small.spritefont
+/build:Fonts/Button.spritefont
+
+#begin Fonts/Heading.spritefont
+/importer:FontDescriptionImporter
+/processor:FontDescriptionProcessor
+/processorParam:PremultiplyAlpha=True
+/processorParam:TextureFormat=Compressed
+/build:Fonts/Heading.spritefont
+
+#begin Fonts/Label.spritefont
+/importer:FontDescriptionImporter
+/processor:FontDescriptionProcessor
+/processorParam:PremultiplyAlpha=True
+/processorParam:TextureFormat=Compressed
+/build:Fonts/Label.spritefont
 
 #begin Images/atlas.png
 /importer:TextureImporter

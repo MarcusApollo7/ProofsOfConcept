@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using TheUnbornQueen.CoreSystems;
+using TheUnbornQueen.CoreSystems.Graphics.Camera;
 using TheUnbornQueen.CoreSystems.Graphics.GUI;
 using TheUnbornQueen.CoreSystems.Graphics.GUI.BasicGUIComponents;
 using TheUnbornQueen.CoreSystems.Input;
@@ -15,22 +16,11 @@ namespace TheUnbornQueen.GamePlaySystems.Graphics.GUI;
 
 public sealed class EconomicMapScene : SceneComponent
 {
+    private const float MapHeightRatio = 0.7f;
     private BasicEffect _effect;
     protected override DepthFormat RenderTargetDepthFormat => DepthFormat.Depth24Stencil8;
-    private float _cameraYaw = 0.6f;
-    private float _cameraPitch = 0.4f;
-    private float _cameraDistance = 14f;
-    private Vector3 _cameraTarget = Vector3.Zero;
-    private const float CameraSpeed = 1.5f;
-    private const float PanSpeed = 5f;
-    private const float ZoomSpeed = 8f;
-    private const float MousePitchSensitivity = 0.01f;
-    private const float MouseZoomSensitivity = 0.01f;
-    private const float MapHeightRatio = 0.7f;
-    private const float RightDragThreshold = 4f;
-    private bool _rightButtonPressedInMap;
-    private bool _rightDragMoved;
-    private Point _rightPressPosition;
+    private OrbitCamera3D _camera = new();
+    private CameraController3D _cameraController;
     public EconomicWorld EconomicWorld;
     private EconomicMap _economicMap;
     private EconomicMap.EconNode _hoveredNode;
@@ -51,6 +41,7 @@ public sealed class EconomicMapScene : SceneComponent
 
     public override void LoadContent()
     {
+        base.LoadContent();
         BackgroundColor = Color.DarkBlue;
         Selection.SelectionChanged += UpdateSelection;
         TradeGoods = TradeGoodCatalog.Load(Content, "TradeGoods.json");
@@ -58,11 +49,17 @@ public sealed class EconomicMapScene : SceneComponent
         _mapBackground = Content.Load<Texture2D>("Images/SpaceBackground");
         EconomicWorld = new(_economicMap);
         EconomicWorld.LoadContent(Content, TradeGoods);
-        DisplayFont = Content.Load<SpriteFont>("Fonts/Roboto-Regular");
-        TextFont = Content.Load<SpriteFont>("Fonts/Roboto-Small");
         _effect = new BasicEffect(Core.GraphicsDevice)
         {
             VertexColorEnabled = true
+        };
+        _cameraController = new CameraController3D(_camera)
+        {
+            CameraSpeed = 1.5f,
+            PanSpeed = 5f,
+            ZoomSpeed = 8f,
+            MouseZoomSensitivity = 0.01f,
+            RightDragThreshold = 4f
         };
         Viewport viewport = Core.GraphicsDevice.Viewport;
         _economicPanel = new Container(new Color(40, 35, 48), viewport.Width, Math.Max(1, viewport.Height - (int)(viewport.Height * MapHeightRatio)));
@@ -72,18 +69,18 @@ public sealed class EconomicMapScene : SceneComponent
         AddChild(_panelAccent);
         AddChild(_panelDivider);
 
-        _tradeOrdersTitle = CreateLabel("LOCATION TRADE ORDERS", DisplayFont);
-        _focusedLocationText = CreateLabel("Hover over or select a location to inspect its orders", TextFont);
-        _tradeOrdersLegend = CreateLabel("SELL = surplus    BUY = unmet target stock", TextFont);
+        _tradeOrdersTitle = CreateLabel("LOCATION TRADE ORDERS", HeadingFont);
+        _focusedLocationText = CreateLabel("Hover over or select a location to inspect its orders", BodyFont);
+        _tradeOrdersLegend = CreateLabel("SELL = surplus    BUY = unmet target stock", BodyFont);
         _tradeOrdersLegend.TextColor = Color.Wheat;
-        _goodsTitle = CreateLabel("GOODS & BASE PRICES", DisplayFont);
+        _goodsTitle = CreateLabel("GOODS & BASE PRICES", HeadingFont);
         AddChild(_tradeOrdersTitle);
         AddChild(_focusedLocationText);
         AddChild(_tradeOrdersLegend);
         AddChild(_goodsTitle);
 
-        Point EndTurnTextSize = DisplayFont.MeasureString(EndTurnText).ToPoint();
-        EndTurn = new(0, 0, EndTurnText, DisplayFont, EndTurnTextSize.X + 24, EndTurnTextSize.Y + 12)
+        Point endTurnTextSize = HeadingFont.MeasureString(EndTurnText).ToPoint();
+        EndTurn = new(0, 0, EndTurnText, HeadingFont, endTurnTextSize.X + 24, endTurnTextSize.Y + 12)
         {
             OnButtonAction = () => {
                 EconomicWorld.Tick();
@@ -98,7 +95,7 @@ public sealed class EconomicMapScene : SceneComponent
             0,
             1,
             1,
-            TextFont,
+            BodyFont,
             new[] { "GOOD", "BASE PRICE" },
             TradeGoods.Goods
                 .OrderBy(good => good.Type)
@@ -116,7 +113,7 @@ public sealed class EconomicMapScene : SceneComponent
             0,
             1,
             1,
-            TextFont,
+            BodyFont,
             new[] { "SIDE", "GOOD", "QUANTITY" },
             Array.Empty<string[]>())
         {
@@ -150,8 +147,8 @@ public sealed class EconomicMapScene : SceneComponent
         int leftWidth = Math.Max(1, dividerX - 48);
         int rightX = dividerX + 24;
         int rightWidth = Math.Max(1, viewport.Width - rightX - 24);
-        int titleHeight = DisplayFont.LineSpacing + 8;
-        int detailHeight = TextFont.LineSpacing + 6;
+        int titleHeight = HeadingFont.LineSpacing + 8;
+        int detailHeight = BodyFont.LineSpacing + 6;
         int tableY = mapHeight + 16 + titleHeight + detailHeight * 2 + 8;
         int tableHeight = Math.Max(1, viewport.Height - tableY - 16);
 
@@ -172,43 +169,40 @@ public sealed class EconomicMapScene : SceneComponent
     public override void Update(GameTime gameTime)
     {
         var keyboard = Keyboard.GetState();
-        float elapsed = (float)gameTime.ElapsedGameTime.TotalSeconds;
 
-
-        if (keyboard.IsKeyDown(Keys.Left)) _cameraYaw -= CameraSpeed * elapsed;
-        if (keyboard.IsKeyDown(Keys.Right)) _cameraYaw += CameraSpeed * elapsed;
-        if (keyboard.IsKeyDown(Keys.Up)) _cameraPitch += CameraSpeed * elapsed;
-        if (keyboard.IsKeyDown(Keys.Down)) _cameraPitch -= CameraSpeed * elapsed;
-
-        if (keyboard.IsKeyDown(Keys.A)) _cameraTarget.X -= PanSpeed * elapsed;
-        if (keyboard.IsKeyDown(Keys.D)) _cameraTarget.X += PanSpeed * elapsed;
-        if (keyboard.IsKeyDown(Keys.W)) _cameraTarget.Z -= PanSpeed * elapsed;
-        if (keyboard.IsKeyDown(Keys.S)) _cameraTarget.Z += PanSpeed * elapsed;
-        if (keyboard.IsKeyDown(Keys.Q)) _cameraTarget.Y -= PanSpeed * elapsed;
-        if (keyboard.IsKeyDown(Keys.E)) _cameraTarget.Y += PanSpeed * elapsed;
-
-        if (keyboard.IsKeyDown(Keys.OemPlus) || keyboard.IsKeyDown(Keys.Add))
-            _cameraDistance -= ZoomSpeed * elapsed;
-        if (keyboard.IsKeyDown(Keys.OemMinus) || keyboard.IsKeyDown(Keys.Subtract))
-            _cameraDistance += ZoomSpeed * elapsed;
+        float elapsed =
+            (float)gameTime.ElapsedGameTime.TotalSeconds;
 
         Viewport viewport = Core.GraphicsDevice.Viewport;
-        int mapHeight = (int)(viewport.Height * MapHeightRatio);
-        Viewport mapViewport = new(0, 0, viewport.Width, mapHeight);
+
+        int mapHeight = Math.Max(
+            1,
+            (int)(viewport.Height * MapHeightRatio));
+
+        Viewport mapViewport = new(
+            0,
+            0,
+            viewport.Width,
+            mapHeight);
+
+        _cameraController.Update(
+            gameTime,
+            Keyboard.GetState(),
+            Core.Input.Mouse,
+            mapViewport);
+
+        _effect.View = _camera.View;
+        _effect.Projection = _camera.Projection;
         MouseInfo mouse = Core.Input.Mouse;
         if (mouse.IsButtonDown(MouseButton.Middle))
-            ApplyTrackballDrag(
+            _camera.ApplyTrackballDrag(
                 mouse.PreviousState.Position,
                 mouse.Position,
                 new Viewport(0, 0, viewport.Width, mapHeight));
 
         if (mouse.Position.Y >= 0 && mouse.Position.Y < mapHeight)
-            _cameraDistance -= mouse.ScrollWheelDelta * MouseZoomSensitivity;
-
-        _cameraPitch = MathHelper.Clamp(_cameraPitch, -1.4f, 1.4f);
-        _cameraDistance = MathHelper.Clamp(_cameraDistance, 5f, 40f);
+            _camera.Zoom(-mouse.ScrollWheelDelta * _cameraController.MouseZoomSensitivity);
         UpdateCamera();
-        UpdateRightMousePan(mouse, mapViewport);
 
         UpdateHoveredNode(mouse.Position, mapViewport);
         if (_hoveredNode != null && Core.Input.WasActionJustPressed(InputAction.PrimaryClick))
@@ -217,81 +211,6 @@ public sealed class EconomicMapScene : SceneComponent
 
         base.Update(gameTime);
         Selection.SelectedItem?.HandleInput();
-    }
-
-    private void UpdateRightMousePan(MouseInfo mouse, Viewport mapViewport)
-    {
-        if (mouse.WasButtonJustPressed(MouseButton.Right))
-        {
-            _rightPressPosition = mouse.Position;
-            _rightButtonPressedInMap = mapViewport.Bounds.Contains(mouse.Position);
-            _rightDragMoved = false;
-        }
-
-        if (mouse.IsButtonDown(MouseButton.Right) && _rightButtonPressedInMap)
-        {
-            float dx = mouse.Position.X - _rightPressPosition.X;
-            float dy = mouse.Position.Y - _rightPressPosition.Y;
-            bool startedDragging = !_rightDragMoved &&
-                dx * dx + dy * dy >= RightDragThreshold * RightDragThreshold;
-            if (startedDragging)
-                _rightDragMoved = true;
-
-            Point previousPosition = startedDragging
-                ? _rightPressPosition
-                : mouse.PreviousState.Position;
-            if (_rightDragMoved && TryPanMap(previousPosition, mouse.Position, mapViewport))
-                UpdateCamera();
-        }
-
-        if (!mouse.WasButtonJustReleased(MouseButton.Right))
-            return;
-
-        _rightButtonPressedInMap = false;
-        _rightDragMoved = false;
-    }
-
-    private bool TryPanMap(Point previousPosition, Point currentPosition, Viewport mapViewport)
-    {
-        if (!TryGetMapPlanePoint(previousPosition, mapViewport, out Vector3 previousPoint) ||
-            !TryGetMapPlanePoint(currentPosition, mapViewport, out Vector3 currentPoint))
-        {
-            return false;
-        }
-
-        _cameraTarget += previousPoint - currentPoint;
-        return true;
-    }
-
-    private bool TryGetMapPlanePoint(Point screenPosition, Viewport mapViewport, out Vector3 point)
-    {
-        Vector3 nearPoint = mapViewport.Unproject(
-            new Vector3(screenPosition.X, screenPosition.Y, 0f),
-            _effect.Projection,
-            _effect.View,
-            Matrix.Identity);
-        Vector3 farPoint = mapViewport.Unproject(
-            new Vector3(screenPosition.X, screenPosition.Y, 1f),
-            _effect.Projection,
-            _effect.View,
-            Matrix.Identity);
-        Vector3 rayDirection = farPoint - nearPoint;
-        float verticalDirection = rayDirection.Y;
-        if (Math.Abs(verticalDirection) < 0.0001f)
-        {
-            point = Vector3.Zero;
-            return false;
-        }
-
-        float distance = (_cameraTarget.Y - nearPoint.Y) / verticalDirection;
-        if (distance < 0f)
-        {
-            point = Vector3.Zero;
-            return false;
-        }
-
-        point = nearPoint + rayDirection * distance;
-        return true;
     }
 
     private void UpdateHoveredNode(Point mousePosition, Viewport mapViewport)
@@ -309,11 +228,7 @@ public sealed class EconomicMapScene : SceneComponent
 
         foreach (EconomicMap.EconNode node in _economicMap.Nodes)
         {
-            Vector3 screenPosition = mapViewport.Project(
-                node.Position,
-                _effect.Projection,
-                _effect.View,
-                Matrix.Identity);
+            Vector3 screenPosition = _camera.WorldToScreen(node.Position, mapViewport);
             if (screenPosition.Z < 0f || screenPosition.Z > 1f)
                 continue;
 
@@ -330,63 +245,25 @@ public sealed class EconomicMapScene : SceneComponent
         }
     }
 
-    private void ApplyTrackballDrag(Point previousPosition, Point currentPosition, Viewport viewport)
-    {
-        Vector3 start = MapToTrackball(previousPosition, viewport);
-        Vector3 end = MapToTrackball(currentPosition, viewport);
-        Vector3 cameraOffset = new(
-            _cameraDistance * (float)Math.Cos(_cameraPitch) * (float)Math.Sin(_cameraYaw),
-            _cameraDistance * (float)Math.Sin(_cameraPitch),
-            _cameraDistance * (float)Math.Cos(_cameraPitch) * (float)Math.Cos(_cameraYaw));
-        Vector3 cameraDirection = Vector3.Normalize(cameraOffset);
-        Vector3 cameraForward = -cameraDirection;
-        Vector3 cameraRight = Vector3.Normalize(Vector3.Cross(cameraForward, Vector3.Up));
-        Vector3 cameraUp = Vector3.Cross(cameraRight, cameraForward);
-        start = cameraRight * start.X + cameraUp * start.Y + cameraDirection * start.Z;
-        end = cameraRight * end.X + cameraUp * end.Y + cameraDirection * end.Z;
-
-        Vector3 rotationAxis = Vector3.Cross(end, start);
-        float axisLengthSquared = rotationAxis.LengthSquared();
-        if (axisLengthSquared < 0.000001f)
-            return;
-
-        float angle = (float)Math.Acos(MathHelper.Clamp(Vector3.Dot(start, end), -1f, 1f));
-        Quaternion rotation = Quaternion.CreateFromAxisAngle(Vector3.Normalize(rotationAxis), angle);
-        cameraOffset = Vector3.Transform(cameraOffset, rotation);
-        _cameraYaw = (float)Math.Atan2(cameraOffset.X, cameraOffset.Z);
-        _cameraPitch = (float)Math.Asin(MathHelper.Clamp(cameraOffset.Y / _cameraDistance, -1f, 1f));
-    }
-
-    private static Vector3 MapToTrackball(Point position, Viewport viewport)
-    {
-        float radius = Math.Max(1f, Math.Min(viewport.Width, viewport.Height) * 0.5f);
-        float x = (position.X - viewport.Width * 0.5f) / radius;
-        float y = (viewport.Height * 0.5f - position.Y) / radius;
-        float distanceSquared = x * x + y * y;
-        if (distanceSquared <= 1f)
-            return new Vector3(x, y, (float)Math.Sqrt(1f - distanceSquared));
-
-        float inverseDistance = 1f / (float)Math.Sqrt(distanceSquared);
-        return new Vector3(x * inverseDistance, y * inverseDistance, 0f);
-    }
 
     private void UpdateCamera()
     {
-        Vector3 target = _cameraTarget;
-        float horizontalDistance = _cameraDistance * (float)Math.Cos(_cameraPitch);
-        var cameraPosition = target + new Vector3(
-            horizontalDistance * (float)Math.Sin(_cameraYaw),
-            _cameraDistance * (float)Math.Sin(_cameraPitch),
-            horizontalDistance * (float)Math.Cos(_cameraYaw));
+        Viewport viewport = Core.GraphicsDevice.Viewport;
 
-        _effect.View = Matrix.CreateLookAt(cameraPosition, target, Vector3.Up);
-        float mapHeight = Core.GraphicsDevice.Viewport.Height * MapHeightRatio;
-        float mapAspectRatio = Core.GraphicsDevice.Viewport.Width / mapHeight;
-        _effect.Projection = Matrix.CreatePerspectiveFieldOfView(
-            MathHelper.ToRadians(45),
-            mapAspectRatio,
-            0.1f,
-            100f);
+        int mapHeight = Math.Max(
+            1,
+            (int)(viewport.Height * MapHeightRatio));
+
+        Viewport mapViewport = new(
+            0,
+            0,
+            viewport.Width,
+            mapHeight);
+
+        _camera.Update(mapViewport);
+
+        _effect.View = _camera.View;
+        _effect.Projection = _camera.Projection;
     }
 
     public override void Draw(GameTime gameTime)

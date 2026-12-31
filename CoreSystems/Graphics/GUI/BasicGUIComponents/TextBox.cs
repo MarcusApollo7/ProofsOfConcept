@@ -49,6 +49,28 @@ public sealed class TextBox : GUIComponent
         Text = text;
         TextOverflowMode = TextOverflowMode.Wrap;
     }
+
+    public TextBox(int xpos, int ypos, string text, SpriteFont font, float width, float height) : base(xpos, ypos, width, height)
+    {
+        IsVisible = true;
+        Font = font;
+        Text = text;
+        TextOverflowMode = TextOverflowMode.Wrap;
+    }
+
+    public override void Initialize()
+    {
+        base.Initialize();
+        RenderTextLines();
+    }
+
+    public override void ResizeGUI()
+    {
+        base.ResizeGUI();
+        RenderTextLines();
+        _scrollOffset = ClampScrollOffset(_scrollOffset);
+    }
+
     public void SetBounds(int x, int y, int width, int height)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(width);
@@ -114,7 +136,7 @@ public sealed class TextBox : GUIComponent
                 foreach (string word in paragraph.Split(' ', StringSplitOptions.RemoveEmptyEntries))
                 {
                     string candidate = line.Length == 0 ? word : $"{line} {word}";
-                    if (line.Length > 0 && Font.MeasureString(candidate).X > AbsoluteSize.X)
+                    if (line.Length > 0 && Font.MeasureString(candidate).X > Rectangle.Width)
                     {
                         _lines.Add(line.ToString());
                         line.Clear();

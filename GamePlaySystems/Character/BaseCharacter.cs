@@ -3,6 +3,7 @@
 using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using TheUnbornQueen.CoreSystems;
 using TheUnbornQueen.CoreSystems.Graphics;
 using TheUnbornQueen.CoreSystems.Input;
@@ -29,14 +30,81 @@ public enum CharacterDirection
     Left
 }
 
-public class BaseCharacter(string name, string spriteName, TextureAtlas atlas, TeamEnum team = TeamEnum.Party, string description = "") : ISelectable
+public class BaseCharacter : ISelectable
 {
-    public string Name { get; private set; } = name;
-    public string Description { get; private set; } = description;
-    public SpriteComponent Sprite { get; private set; } = atlas.CreateSpriteComponent(spriteName, BaseGameMap.Instance);
+    private static readonly EquipableLocation[] WeaponSlotPriority =
+    [
+        EquipableLocation.Right_Hand,
+        EquipableLocation.Left_Hand,
+        EquipableLocation.TwoHanded
+    ];
+
+    private readonly Dictionary<EquipableLocation, IInventoryItem?> _equipped = new()
+    {
+        { EquipableLocation.Head, null },
+        { EquipableLocation.Neck, null },
+        { EquipableLocation.Body, null },
+        { EquipableLocation.Chest, null },
+        { EquipableLocation.Abdomen, null },
+        { EquipableLocation.Left_Arm, null },
+        { EquipableLocation.Right_Arm, null },
+        { EquipableLocation.Left_Leg, null },
+        { EquipableLocation.Right_Leg, null },
+        { EquipableLocation.Feet, null },
+        { EquipableLocation.TwoHanded, null },
+        { EquipableLocation.Left_Hand, null },
+        { EquipableLocation.Right_Hand, null }
+    };
+
+    public BaseCharacter(
+        string name,
+        string spriteName,
+        TextureAtlas atlas,
+        TeamEnum team = TeamEnum.Party,
+        string description = "")
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(name);
+        ArgumentException.ThrowIfNullOrWhiteSpace(spriteName);
+        ArgumentNullException.ThrowIfNull(atlas);
+        if (!Enum.IsDefined(team))
+            throw new ArgumentOutOfRangeException(nameof(team), "Unknown character team.");
+
+        Name = name;
+        Description = description ?? string.Empty;
+        Sprite = atlas.CreateSpriteComponent(spriteName, BaseGameMap.Instance);
+        CombatTeam = team;
+        Equipped = new ReadOnlyDictionary<EquipableLocation, IInventoryItem?>(_equipped);
+    }
+
+    public string Name { get; private set; }
+    public string Description { get; private set; }
+    public SpriteComponent Sprite { get; }
     public Point Location { get; private set; }
-    public TeamEnum CombatTeam { get; set; } = team;
-    public CharacterDirection Facing { get; set; } = CharacterDirection.Up;
+    private TeamEnum _combatTeam;
+    private CharacterDirection _facing = CharacterDirection.Up;
+    private int _tilesPerMove = 3;
+
+    public TeamEnum CombatTeam
+    {
+        get => _combatTeam;
+        set
+        {
+            if (!Enum.IsDefined(value))
+                throw new ArgumentOutOfRangeException(nameof(value), "Unknown character team.");
+            _combatTeam = value;
+        }
+    }
+
+    public CharacterDirection Facing
+    {
+        get => _facing;
+        set
+        {
+            if (!Enum.IsDefined(value))
+                throw new ArgumentOutOfRangeException(nameof(value), "Unknown character direction.");
+            _facing = value;
+        }
+    }
     public float Health { get; private set; } = 30f;
     internal bool IsAlive => Health > 0f;
     internal bool HasAttackedThisTurn { get; private set; }
@@ -67,53 +135,83 @@ public class BaseCharacter(string name, string spriteName, TextureAtlas atlas, T
     }
     private readonly Dictionary<AttributeType, float> AttributesValues = [];
     public List<Skill> Skills { get; } = [];
-    public Dictionary<EquipableLocation, IInventoryItem> Equipped { get; } = new()
+    public int TilesPerMove
     {
-        {  EquipableLocation.Head, null },
-        {  EquipableLocation.Neck, null },
-        {  EquipableLocation.Body, null },
-        {  EquipableLocation.Left_Arm, null },
-        {  EquipableLocation.Right_Arm, null },
-        {  EquipableLocation.Left_Leg, null },
-        {  EquipableLocation.Right_Leg, null },
-        {  EquipableLocation.Feet, null },
-        {  EquipableLocation.TwoHanded, null },
-        {  EquipableLocation.Left_Hand, null },
-        {  EquipableLocation.Right_Hand, null }
-    };
-    public int TilesPerMove { get; set; } = 3;
+        get => _tilesPerMove;
+        set
+        {
+            if (value <= 0)
+                throw new ArgumentOutOfRangeException(nameof(value), "Tiles per move must be greater than zero.");
+            _tilesPerMove = value;
+        }
+    }
     private readonly Queue<TileLocation> _movementPath = new();
     private float _movementAccumulator;
     public InventoryBase Inventory { get; } = new();
+    public IReadOnlyDictionary<EquipableLocation, IInventoryItem?> Equipped { get; }
     internal List<TileLocation> ReachableTiles { get; private set; } = [];
     internal bool HasMovedThisTurn { get; private set; }
     internal bool IsMoving => _movementPath.Count > 0;
-    public void Equip(ItemBase item, EquipableLocation location)
+
+    public bool TryEquip(IInventoryItem item, EquipableLocation location)
     {
-        if (Equipped[location] == null)
+        ArgumentNullException.ThrowIfNull(item);
+        if (!Enum.IsDefined(location))
+            throw new ArgumentOutOfRangeException(nameof(location), "Unknown equipment location.");
+
+        IInventoryItem? currentlyEquipped = _equipped[location];
+        if (ReferenceEquals(item, currentlyEquipped))
+            return true;
+
+        foreach ((EquipableLocation equippedLocation, IInventoryItem? equippedItem) in _equipped)
         {
-            Equipped[location] = item;
+            if (equippedLocation != location && ReferenceEquals(item, equippedItem))
+                return false;
         }
-        else
+
+        bool removedFromInventory = Inventory.ContainsItem(item);
+        if (removedFromInventory && !Inventory.RemoveItem(item))
+            return false;
+
+        if (currentlyEquipped != null && !Inventory.TryAddItem(currentlyEquipped))
         {
-            Inventory.AddItem(Equipped[location]);
-            Equipped[location] = item;
+            if (removedFromInventory)
+                Inventory.TryAddItem(item);
+            return false;
         }
+
+        _equipped[location] = item;
+        return true;
     }
+
+    public void Equip(IInventoryItem item, EquipableLocation location)
+    {
+        if (!TryEquip(item, location))
+            throw new InvalidOperationException("The item cannot be equipped because the target slot or inventory is unavailable.");
+    }
+
+    public bool TryUnequip(EquipableLocation location)
+    {
+        if (!Enum.IsDefined(location))
+            throw new ArgumentOutOfRangeException(nameof(location), "Unknown equipment location.");
+
+        IInventoryItem? item = _equipped[location];
+        if (item == null || !Inventory.TryAddItem(item))
+            return false;
+
+        _equipped[location] = null;
+        return true;
+    }
+
     public SelectionData GetSelectionData()
     {
         return new(Name, Description, [$"Location: {Location.X}, {Location.Y}", $"Health: {Health:0}"]);
     }
     public Attack? GetAttack()
     {
-        foreach (EquipableLocation location in new[]
+        foreach (EquipableLocation location in WeaponSlotPriority)
         {
-            EquipableLocation.Right_Hand,
-            EquipableLocation.Left_Hand,
-            EquipableLocation.TwoHanded
-        })
-        {
-            if (Equipped[location] is IWeapon weapon && weapon.Attacks.Length > 0)
+            if (_equipped[location] is IWeapon weapon && weapon.Attacks.Length > 0)
                 return weapon.Attacks[0];
         }
 
@@ -121,8 +219,8 @@ public class BaseCharacter(string name, string spriteName, TextureAtlas atlas, T
     }
     public void TakeDamage(float damage)
     {
-        if (damage < 0f)
-            throw new ArgumentOutOfRangeException(nameof(damage), "Damage cannot be negative.");
+        if (!float.IsFinite(damage) || damage < 0f)
+            throw new ArgumentOutOfRangeException(nameof(damage), "Damage must be finite and non-negative.");
 
         Health = Math.Max(0f, Health - damage);
         if (!IsAlive)
@@ -154,8 +252,6 @@ public class BaseCharacter(string name, string spriteName, TextureAtlas atlas, T
 
         if (!mapBounds.Contains(mousePosition))
             return;
-        List<TileLocation> reachable = SceneManager.Pathfinder.GetReachableTiles(
-            new TileLocation(Location.X, Location.Y), TilesPerMove);
         int tileX = (int)((mousePosition.X - mapBounds.Left) / map.TileWidth);
         int tileY = (int)((mousePosition.Y - mapBounds.Top) / map.TileHeight);
 
@@ -166,16 +262,13 @@ public class BaseCharacter(string name, string spriteName, TextureAtlas atlas, T
         if (path == null)
             return;
 
-        _movementPath.Clear();
-        int moveLimit = TilesPerMove > 0 ? TilesPerMove : path.Count - 1;
-        int stepsToMove = Math.Min(moveLimit, path.Count - 1);
+        int stepsToMove = Math.Min(TilesPerMove, path.Count - 1);
         TileLocation endpoint = path[stepsToMove];
 
         if (CanEndMoveAt?.Invoke(endpoint.X, endpoint.Y) == false)
             return;
 
-        _movementPath.Clear();
-        for (int i = 1; i < path.Count && i <= moveLimit; i++)
+        for (int i = 1; i < path.Count && i <= stepsToMove; i++)
             _movementPath.Enqueue(path[i]);
         if (_movementPath.Count > 0)
         {
@@ -257,9 +350,7 @@ public class BaseCharacter(string name, string spriteName, TextureAtlas atlas, T
         if (path == null || path.Count <= 2)
             return false;
 
-        int steps = Math.Min(
-            TilesPerMove > 0 ? TilesPerMove : path.Count - 2,
-            path.Count - 2);
+        int steps = Math.Min(TilesPerMove, path.Count - 2);
 
         for (int i = 1; i <= steps; i++)
         {

@@ -12,14 +12,21 @@ public class EconomicWorld
 {
     public int EconTurnNum { get; private set; }
     public EconomicMap Map { get; }
+    public EconomicTradeService TradeService { get; }
     public IReadOnlyDictionary<string, Settlement> SettlementsByNodeId => _settlements;
 
     private readonly Dictionary<string, Settlement> _settlements = new(StringComparer.OrdinalIgnoreCase);
 
     public EconomicWorld(EconomicMap map)
+        : this(map, new EconomicTradeService())
+    {
+    }
+
+    public EconomicWorld(EconomicMap map, EconomicTradeService tradeService)
     {
         Map = map ?? throw new ArgumentNullException(nameof(map));
-        foreach(EconomicMap.EconNode node in Map.Nodes)
+        TradeService = tradeService ?? throw new ArgumentNullException(nameof(tradeService));
+        foreach (EconomicMap.EconNode node in Map.Nodes)
         {
             AddSettlement(new(node.Id));
         }
@@ -67,22 +74,29 @@ public class EconomicWorld
             if (!TryGetSettlement(settlementData.NodeId, out Settlement settlement))
                 throw new InvalidDataException($"Settlement data file '{fileName}' references unknown map node '{settlementData.NodeId}'.");
 
-            settlement.Stockpile.Clear();
-            settlement.TargetStock.Clear();
-            LoadGoods(settlementData.Stockpile, settlement.Stockpile, tradeGoods, fileName, settlementData.NodeId);
-            LoadGoods(settlementData.TargetStock, settlement.TargetStock, tradeGoods, fileName, settlementData.NodeId);
+            Dictionary<TradeGood, decimal> stockpile = LoadGoods(
+                settlementData.Stockpile,
+                tradeGoods,
+                fileName,
+                settlementData.NodeId);
+            Dictionary<TradeGood, decimal> targetStock = LoadGoods(
+                settlementData.TargetStock,
+                tradeGoods,
+                fileName,
+                settlementData.NodeId);
+            settlement.LoadStockpile(stockpile, targetStock);
         }
     }
 
-    private static void LoadGoods(
+    private static Dictionary<TradeGood, decimal> LoadGoods(
         Dictionary<string, decimal> source,
-        Dictionary<TradeGood, decimal> destination,
         TradeGoodCatalog tradeGoods,
         string fileName,
         string nodeId)
     {
+        Dictionary<TradeGood, decimal> goods = [];
         if (source == null)
-            return;
+            return goods;
 
         foreach ((string goodName, decimal quantity) in source)
         {
@@ -91,13 +105,15 @@ public class EconomicWorld
 
             try
             {
-                destination.Add(tradeGoods.Get(goodType), quantity);
+                goods.Add(tradeGoods.Get(goodType), quantity);
             }
             catch (KeyNotFoundException exception)
             {
                 throw new InvalidDataException($"Settlement '{nodeId}' in '{fileName}' references uncatalogued good '{goodName}'.", exception);
             }
         }
+
+        return goods;
     }
 
     private sealed class SettlementDataFile
@@ -125,25 +141,11 @@ public class EconomicWorld
                 continue;
             }
 
-            TradeAlongRoute(seller, buyer, connection.Cost);
+            TradeService.TradeAlongRoute(seller, buyer, (decimal)connection.Cost);
             if (connection.Bidirectional)
-                TradeAlongRoute(buyer, seller, connection.Cost);
+                TradeService.TradeAlongRoute(buyer, seller, (decimal)connection.Cost);
         }
 
         EconTurnNum++;
-    }
-
-    private static void TradeAlongRoute(Settlement seller, Settlement buyer, float routeCost)
-    {
-        foreach (TradeOrder order in seller.SellSurplus())
-        {
-            if (!buyer.DemandGoods().Any(demand => demand.Good == order.Good) ||
-                !buyer.BuyConditions(seller.GetLocalPrice(order.Good), (decimal)routeCost))
-            {
-                continue;
-            }
-
-            seller.TransferSurplusTo(buyer, order.Good);
-        }
     }
 }

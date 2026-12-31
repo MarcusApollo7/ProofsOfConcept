@@ -1,45 +1,124 @@
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 
 namespace TheUnbornQueen.GamePlaySystems.Economy;
 
-public class Settlement
+public sealed class Settlement
 {
+    private readonly Dictionary<TradeGood, decimal> _stockpile = [];
+    private readonly Dictionary<TradeGood, decimal> _targetStock = [];
+    private readonly Dictionary<TradeGood, decimal> _demandedGoods = [];
+    private readonly Dictionary<TradeGood, decimal> _suppliedGoods = [];
+    private readonly Dictionary<TradeGood, decimal> _boughtGoods = [];
+    private readonly List<Building> _buildings = [];
+
     public string NodeId { get; }
-    public FactionEnum Faction {get; set; }
-    public decimal BuyingPower;
-    public readonly List<Building> Buildings = [];
-    public decimal Treasury {get; private set; }
-    public Dictionary<TradeGood, decimal> Stockpile {get; } = [];
-    public Dictionary<TradeGood, decimal> TargetStock {get; } = [];
-    public Dictionary<TradeGood, decimal> DemandedGoods {get; } = [];
-    public Dictionary<TradeGood, decimal> SuppliedGoods {get; } = [];
-    public Dictionary<TradeGood, decimal> BoughtGoods {get; } = [];
+    public FactionEnum Faction { get; set; }
+    public decimal BuyingPower { get; set; }
+    public decimal Treasury { get; private set; }
+    public IReadOnlyList<Building> Buildings { get; }
+    public IReadOnlyDictionary<TradeGood, decimal> Stockpile { get; }
+    public IReadOnlyDictionary<TradeGood, decimal> TargetStock { get; }
+    public IReadOnlyDictionary<TradeGood, decimal> DemandedGoods { get; }
+    public IReadOnlyDictionary<TradeGood, decimal> SuppliedGoods { get; }
+    public IReadOnlyDictionary<TradeGood, decimal> BoughtGoods { get; }
+
     public Settlement(string nodeId)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(nodeId);
         NodeId = nodeId;
+        Buildings = _buildings.AsReadOnly();
+        Stockpile = new ReadOnlyDictionary<TradeGood, decimal>(_stockpile);
+        TargetStock = new ReadOnlyDictionary<TradeGood, decimal>(_targetStock);
+        DemandedGoods = new ReadOnlyDictionary<TradeGood, decimal>(_demandedGoods);
+        SuppliedGoods = new ReadOnlyDictionary<TradeGood, decimal>(_suppliedGoods);
+        BoughtGoods = new ReadOnlyDictionary<TradeGood, decimal>(_boughtGoods);
+    }
+
+    public void AddBuilding(Building building)
+    {
+        ArgumentNullException.ThrowIfNull(building);
+        _buildings.Add(building);
+    }
+
+    public void SetStockpile(TradeGood good, decimal quantity)
+    {
+        SetQuantity(_stockpile, good, quantity, nameof(quantity));
+    }
+
+    public void SetTargetStock(TradeGood good, decimal quantity)
+    {
+        SetQuantity(_targetStock, good, quantity, nameof(quantity));
+    }
+
+    internal void LoadStockpile(
+        IReadOnlyDictionary<TradeGood, decimal> stockpile,
+        IReadOnlyDictionary<TradeGood, decimal> targetStock)
+    {
+        ArgumentNullException.ThrowIfNull(stockpile);
+        ArgumentNullException.ThrowIfNull(targetStock);
+        ValidateQuantities(stockpile, nameof(stockpile));
+        ValidateQuantities(targetStock, nameof(targetStock));
+
+        _stockpile.Clear();
+        _targetStock.Clear();
+        CopyQuantities(stockpile, _stockpile);
+        CopyQuantities(targetStock, _targetStock);
+    }
+
+    private static void SetQuantity(
+        Dictionary<TradeGood, decimal> quantities,
+        TradeGood good,
+        decimal quantity,
+        string parameterName)
+    {
+        ArgumentNullException.ThrowIfNull(good);
+        if (quantity < 0)
+            throw new ArgumentOutOfRangeException(parameterName, "Settlement quantities cannot be negative.");
+
+        quantities[good] = quantity;
+    }
+
+    private static void ValidateQuantities(
+        IReadOnlyDictionary<TradeGood, decimal> source,
+        string parameterName)
+    {
+        foreach ((TradeGood good, decimal quantity) in source)
+        {
+            ArgumentNullException.ThrowIfNull(good, parameterName);
+            if (quantity < 0)
+                throw new ArgumentOutOfRangeException(parameterName, "Settlement quantities cannot be negative.");
+        }
+    }
+
+    private static void CopyQuantities(
+        IReadOnlyDictionary<TradeGood, decimal> source,
+        Dictionary<TradeGood, decimal> destination)
+    {
+        foreach ((TradeGood good, decimal quantity) in source)
+            destination.Add(good, quantity);
     }
     public void Update()
     {
-        foreach (Building building in Buildings)
+        foreach (Building building in _buildings)
         {
             ConsumeGoods(building.InputQtys);
             AddGoods(building.OutputQtys);
         }
 
-        DemandedGoods.Clear();
-        SuppliedGoods.Clear();
-        HashSet<TradeGood> goods = new(Stockpile.Keys);
-        goods.UnionWith(TargetStock.Keys);
+        _demandedGoods.Clear();
+        _suppliedGoods.Clear();
+        HashSet<TradeGood> goods = new(_stockpile.Keys);
+        goods.UnionWith(_targetStock.Keys);
         foreach (TradeGood good in goods)
         {
-            decimal quantity = Stockpile.GetValueOrDefault(good, 0);
-            decimal target = TargetStock.GetValueOrDefault(good, 0);
+            decimal quantity = _stockpile.GetValueOrDefault(good, 0);
+            decimal target = _targetStock.GetValueOrDefault(good, 0);
             if (quantity < target)
-                DemandedGoods[good] = target - quantity;
+                _demandedGoods[good] = target - quantity;
             else if (quantity > target)
-                SuppliedGoods[good] = quantity - target;
+                _suppliedGoods[good] = quantity - target;
         }
     }
 
@@ -49,16 +128,16 @@ public class Settlement
         ArgumentNullException.ThrowIfNull(good);
 
         decimal quantity = Math.Min(
-            SuppliedGoods.GetValueOrDefault(good, 0),
-            buyer.DemandedGoods.GetValueOrDefault(good, 0));
+            _suppliedGoods.GetValueOrDefault(good, 0),
+            buyer._demandedGoods.GetValueOrDefault(good, 0));
         if (quantity <= 0)
             return 0;
 
-        Stockpile[good] -= quantity;
-        buyer.Stockpile[good] = buyer.Stockpile.GetValueOrDefault(good, 0) + quantity;
-        ReduceOrder(SuppliedGoods, good, quantity);
-        ReduceOrder(buyer.DemandedGoods, good, quantity);
-        buyer.BoughtGoods[good] = buyer.BoughtGoods.GetValueOrDefault(good, 0) + quantity;
+        _stockpile[good] -= quantity;
+        buyer._stockpile[good] = buyer._stockpile.GetValueOrDefault(good, 0) + quantity;
+        ReduceOrder(_suppliedGoods, good, quantity);
+        ReduceOrder(buyer._demandedGoods, good, quantity);
+        buyer._boughtGoods[good] = buyer._boughtGoods.GetValueOrDefault(good, 0) + quantity;
         return quantity;
     }
 
@@ -73,11 +152,11 @@ public class Settlement
 
     public IReadOnlyList<TradeOrder> SellSurplus()
     {
-        return CreateTradeOrders(SuppliedGoods);
+        return CreateTradeOrders(_suppliedGoods);
     }
     public IReadOnlyList<TradeOrder> DemandGoods()
     {
-        return CreateTradeOrders(DemandedGoods);
+        return CreateTradeOrders(_demandedGoods);
     }
     private IReadOnlyList<TradeOrder> CreateTradeOrders(IReadOnlyDictionary<TradeGood, decimal> goods)
     {
@@ -87,34 +166,36 @@ public class Settlement
 
         return orders;
     }
+    public bool HasDemandFor(TradeGood good)
+    {
+        ArgumentNullException.ThrowIfNull(good);
+        return _demandedGoods.ContainsKey(good);
+    }
+
     public decimal GetLocalPrice(TradeGood good)
     {
-        decimal current = Stockpile.GetValueOrDefault(good, 0);
-        decimal target = Math.Max(1, TargetStock.GetValueOrDefault(good, 10));
-        
-        decimal ratio = target / Math.Max(1, current);
-        decimal multipler = Math.Clamp(ratio, 0.35M, 3.5M);
+        ArgumentNullException.ThrowIfNull(good);
 
-        decimal MarketPrice = good.BasePrice * multipler;
-        return MarketPrice;
-    }
-    public bool BuyConditions(decimal localMarketPrice, decimal distanceCost)
-    {
-        decimal purchasePrice = localMarketPrice * (1 + distanceCost);
-        return distanceCost <= 1.5M;
+        decimal current = _stockpile.GetValueOrDefault(good, 0);
+        decimal target = Math.Max(1, _targetStock.GetValueOrDefault(good, 10));
+
+        decimal ratio = target / Math.Max(1, current);
+        decimal multiplier = Math.Clamp(ratio, 0.35M, 3.5M);
+
+        return good.BasePrice * multiplier;
     }
     private void ConsumeGoods(IReadOnlyDictionary<TradeGood, decimal> items)
     {
         foreach (var (good, qty) in items)
         {
-            Stockpile[good] = Math.Max(0, Stockpile.GetValueOrDefault(good, 0) - qty);
+            _stockpile[good] = Math.Max(0, _stockpile.GetValueOrDefault(good, 0) - qty);
         }
     }
     private void AddGoods(IReadOnlyDictionary<TradeGood, decimal> items)
     {
         foreach (var (good, qty) in items)
         {
-            Stockpile[good] = Math.Max(0, Stockpile.GetValueOrDefault(good, 0) + qty);
+            _stockpile[good] = Math.Max(0, _stockpile.GetValueOrDefault(good, 0) + qty);
         }
     }
 }
