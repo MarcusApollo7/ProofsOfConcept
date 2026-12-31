@@ -1,0 +1,64 @@
+﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using System;
+using TheUnbornQueen.CoreSystems;
+using TheUnbornQueen.CoreSystems.Graphics.GUI;
+using TheUnbornQueen.CoreSystems.Graphics.GUI.BasicGUIComponents;
+
+namespace TheUnbornQueen.GamePlaySystems.Graphics.GUI;
+
+internal class MainMenuScene() : SceneComponent()
+{
+    const string TitleText = "THE UNBORN QUEEN";
+    TextBox TitleBox;
+    const string CombatButtonText = "I AM A BUTTON";
+    Button CombatButton;
+    public override void Initialize()
+    {
+        base.Initialize();
+    }
+    public override void LoadContent()
+    {
+        // Set Background Color to a dark blue
+        BackgroundColor = new Color(32, 40, 78, 255);
+
+        base.LoadContent();
+        Point titleSize = HeadingFont.MeasureString(TitleText).ToPoint();
+        int titleWidth = Math.Min(titleSize.X, Core.ScreenWidth);
+        TitleBox = new(0, 0, TitleText, HeadingFont, (int)(Core.ScreenWidth * .4f), titleSize.Y * 2)
+        {
+            TextAlignment = HorizontalAlignment.Center,
+            AlignmentToParentX = HorizontalAlignment.Center
+        };
+        AddChild(TitleBox);
+        TitleBox.MoveToPositionRelativeToParent(.5f, 0.25f);
+        // Create Buttons
+        // Create Button to enter combat
+        Point CombatButtonSize = HeadingFont.MeasureString(CombatButtonText).ToPoint();
+        CombatButton = new(0, 0, CombatButtonText, HeadingFont, CombatButtonSize.X, CombatButtonSize.Y)
+        {
+            AlignmentToParentX = HorizontalAlignment.Center,
+            AlignmentToParentY = VerticalAlignment.Center
+        };
+        AddChild(CombatButton);
+        CombatButton.MoveToPositionRelativeToParent(.25f, .75f);
+        CombatButton.OnButtonAction = () => Core.ChangeScene(new MapScene("tilemap-walk-definition.xml", "atlas.xml", TheUnbornQueen.MapScale.X, TheUnbornQueen.MapScale.Y));
+    }
+    public override void Draw(GameTime gameTime)
+    {
+        RenderTarget2D sceneTarget = base.Draw(Core.SpriteBatch);
+
+        Core.GraphicsDevice.SetRenderTarget(null);
+        Core.GraphicsDevice.Clear(BackgroundColor);
+        Core.SpriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend);
+        Core.SpriteBatch.Draw(sceneTarget, Rectangle, Color.White);
+        Core.SpriteBatch.End();
+    }
+    public override void Update(GameTime gameTime)
+    {
+        foreach(GUIComponent child in Children)
+        {
+            child.Update(gameTime);
+        }
+    }
+}

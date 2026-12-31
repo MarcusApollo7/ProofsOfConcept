@@ -1,0 +1,106 @@
+
+#----------------------------- Global Properties ----------------------------#
+
+/outputDir:bin
+/intermediateDir:obj
+/platform:Windows
+/config:
+/profile:Reach
+/compress:False
+
+#-------------------------------- References --------------------------------#
+
+
+#---------------------------------- Content ---------------------------------#
+
+#begin Audio/sfx/AttackHit.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/build:Audio/sfx/AttackHit.wav;Audio/Sfx/AttackHit
+
+#begin Audio/Sfx/AttackMiss.wav
+/importer:WavImporter
+/processor:SoundEffectProcessor
+/processorParam:Quality=Best
+/build:Audio/Sfx/AttackMiss.wav
+
+#begin Data/attacks.json
+/copy:Data/attacks.json
+
+#begin Data/characters.json
+/copy:Data/characters.json
+
+#begin Data/EconConnections.json
+/copy:Data/EconConnections.json
+
+#begin Data/EconNodes.json
+/copy:Data/EconNodes.json;Data/econNodes.json
+
+#begin Data/Settlements.json
+/copy:Data/Settlements.json
+
+#begin Data/TradeGoods.json
+/copy:Data/TradeGoods.json
+
+#begin Data/weapons.json
+/copy:Data/weapons.json
+
+#begin Fonts/Body.spritefont
+/importer:FontDescriptionImporter
+/processor:FontDescriptionProcessor
+/processorParam:PremultiplyAlpha=True
+/processorParam:TextureFormat=Compressed
+/build:Fonts/Body.spritefont
+
+#begin Fonts/Button.spritefont
+/importer:FontDescriptionImporter
+/processor:FontDescriptionProcessor
+/processorParam:PremultiplyAlpha=True
+/processorParam:TextureFormat=Compressed
+/build:Fonts/Button.spritefont
+
+#begin Fonts/Heading.spritefont
+/importer:FontDescriptionImporter
+/processor:FontDescriptionProcessor
+/processorParam:PremultiplyAlpha=True
+/processorParam:TextureFormat=Compressed
+/build:Fonts/Heading.spritefont
+
+#begin Fonts/Label.spritefont
+/importer:FontDescriptionImporter
+/processor:FontDescriptionProcessor
+/processorParam:PremultiplyAlpha=True
+/processorParam:TextureFormat=Compressed
+/build:Fonts/Label.spritefont
+
+#begin Images/atlas.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:Images/atlas.png
+
+#begin Images/atlas.xml
+/copy:Images/atlas.xml
+
+#begin Images/SpaceBackground.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:Images/SpaceBackground.png
+
+#begin Tilesets/tilemap-walk-definition.xml
+/copy:Tilesets/tilemap-walk-definition.xml
+

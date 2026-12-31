@@ -1,0 +1,22 @@
+{
+  "Settlements": [
+    {
+      "NodeId": "ara",
+      "Stockpile": {
+        "Grain": 30
+      },
+      "TargetStock": {
+        "Grain": 10
+      }
+    },
+    {
+      "NodeId": "khural",
+      "Stockpile": {
+        "Grain": 2
+      },
+      "TargetStock": {
+        "Grain": 10
+      }
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+[
+  {
+    "From": "ara",
+    "To": "khural",
+    "Bidirectional": true,
+    "Cost": 1.0630146
+  },
+  {
+    "From": "khural",
+    "To": "novio",
+    "Bidirectional": true,
+    "Cost": 1.1489125
+  },
+  {
+    "From": "khural",
+    "To": "iaving",
+    "Bidirectional": true,
+    "Cost": 1.0816653
+  },
+  {
+    "From": "khural",
+    "To": "dralo",
+    "Bidirectional": true,
+    "Cost": 0.57445616
+  },
+  {
+    "From": "novio",
+    "To": "tamdel",
+    "Bidirectional": true,
+    "Cost": 1.4525839
+  },
+  {
+    "From": "novio",
+    "To": "dralo",
+    "Bidirectional": true,
+    "Cost": 1.2041595
+  },
+  {
+    "From": "novio",
+    "To": "choprith",
+    "Bidirectional": true,
+    "Cost": 0.8602326
+  },
+  {
+    "From": "tamdel",
+    "To": "taetur",
+    "Bidirectional": true,
+    "Cost": 1.4764823
+  },
+  {
+    "From": "tamdel",
+    "To": "choprith",
+    "Bidirectional": true,
+    "Cost": 1.4456832
+  },
+  {
+    "From": "taetur",
+    "To": "nemusa",
+    "Bidirectional": true,
+    "Cost": 1.3304135
+  },
+  {
+    "From": "taetur",
+    "To": "athegan",
+    "Bidirectional": true,
+    "Cost": 1.2369317
+  },
+  {
+    "From": "nemusa",
+    "To": "lothmar",
+    "Bidirectional": true,
+    "Cost": 1.4696937
+  },
+  {
+    "From": "reka",
+    "To": "zelka",
+    "Bidirectional": true,
+    "Cost": 1.1489125
+  },
+  {
+    "From": "zelka",
+    "To": "iaving",
+    "Bidirectional": true,
+    "Cost": 1.118034
+  },
+  {
+    "From": "iaving",
+    "To": "dralo",
+    "Bidirectional": true,
+    "Cost": 1.174734
+  },
+  {
+    "From": "dralo",
+    "To": "wodwood",
+    "Bidirectional": true,
+    "Cost": 1.0099505
+  },
+  {
+    "From": "dralo",
+    "To": "choprith",
+    "Bidirectional": true,
+    "Cost": 1.2845232
+  },
+  {
+    "From": "wodwood",
+    "To": "choprith",
+    "Bidirectional": true,
+    "Cost": 1.2369317
+  },
+  {
+    "From": "choprith",
+    "To": "aercaster",
+    "Bidirectional": true,
+    "Cost": 1.4071246
+  },
+  {
+    "From": "aercaster",
+    "To": "tul",
+    "Bidirectional": true,
+    "Cost": 1.4764823
+  },
+  {
+    "From": "tul",
+    "To": "strin",
+    "Bidirectional": true,
+    "Cost": 1.462874
+  },
+  {
+    "From": "xarc",
+    "To": "chin",
+    "Bidirectional": true,
+    "Cost": 1.2247448
+  },
+  {
+    "From": "chin",
+    "To": "ylila",
+    "Bidirectional": true,
+    "Cost": 1.0862781
+  },
+  {
+    "From": "kiyton",
+    "To": "ylila",
+    "Bidirectional": true,
+    "Cost": 1.2124355
+  },
+  {
+    "From": "kiyton",
+    "To": "oyane",
+    "Bidirectional": true,
+    "Cost": 1.024695
+  },
+  {
+    "From": "ylila",
+    "To": "oyane",
+    "Bidirectional": true,
+    "Cost": 1.0488087
+  },
+  {
+    "From": "oyane",
+    "To": "credo",
+    "Bidirectional": true,
+    "Cost": 1.4764823
+  },
+  {
+    "From": "credo",
+    "To": "athegan",
+    "Bidirectional": true,
+    "Cost": 1.3038404
+  },
+  {
+    "From": "athegan",
+    "To": "clathe",
+    "Bidirectional": true,
+    "Cost": 1.431782
+  },
+  {
+    "From": "clathe",
+    "To": "nares",
+    "Bidirectional": true,
+    "Cost": 1.4899665
+  },
+  {
+    "From": "clathe",
+    "To": "vlanta",
+    "Bidirectional": true,
+    "Cost": 1.4525839
+  },
+  {
+    "From": "nares",
+    "To": "vlanta",
+    "Bidirectional": true,
+    "Cost": 1.4866068
+  }
+]
