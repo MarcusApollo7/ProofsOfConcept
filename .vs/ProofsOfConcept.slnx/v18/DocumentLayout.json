@@ -1,12 +1,35 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\ccwar\\OneDrive\\Documents\\unborn_queen_rpg\\ProofsOfConcept\\",
+  "WorkspaceRootPath": "C:\\Users\\ccwar\\source\\repos\\MarcusApollo7\\ProofsOfConcept\\",
   "Documents": [],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
       "VerticalTabListWidth": 256,
-      "DocumentGroups": []
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:129:0:{75c83ab3-5264-45e8-ad32-5c8a41ad477d}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{75188d03-9892-4ae2-abf1-207126247ce5}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:231327041:0:{13d02fa5-ef49-41d8-92fc-f7ac2055e9eb}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1489075125:0:{13d02fa5-ef49-41d8-92fc-f7ac2055e9eb}"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
